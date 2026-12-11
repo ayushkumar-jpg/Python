@@ -1,83 +1,81 @@
-"""Tests for todo.py. Run with:  python -m unittest test_todo.py"""
+"""Tests for the menu in todo.py: they type answers in for you and check the result.
 
+Run all tests with:  python -m unittest
+"""
+
+import contextlib
+import io
 import os
 import tempfile
 import unittest
+from unittest import mock
 
+import tasks as core
 import todo
 
 
-class TodoTests(unittest.TestCase):
+class MenuTests(unittest.TestCase):
     def setUp(self):
-        self.tasks = []
+        self.folder = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self.folder.name, "todos.json")
 
-    def test_add_task(self):
-        task = todo.add_task(self.tasks, "  Finish homework  ", "high")
-        self.assertEqual(task["id"], 1)
-        self.assertEqual(task["title"], "Finish homework")
-        self.assertEqual(task["priority"], "high")
-        self.assertFalse(task["done"])
-        self.assertEqual(len(self.tasks), 1)
+    def tearDown(self):
+        self.folder.cleanup()
 
-    def test_ids_keep_increasing_after_delete(self):
-        todo.add_task(self.tasks, "A")
-        todo.add_task(self.tasks, "B")
-        todo.delete_task(self.tasks, 1)
-        task = todo.add_task(self.tasks, "C")
-        self.assertEqual(task["id"], 3)
+    def run_app(self, *answers):
+        """Run the app, typing each answer in turn. Returns what it printed."""
+        output = io.StringIO()
+        with mock.patch("builtins.input", side_effect=list(answers)), \
+                contextlib.redirect_stdout(output):
+            todo.main(self.path)
+        return output.getvalue()
 
-    def test_empty_title_and_bad_priority_rejected(self):
-        with self.assertRaises(ValueError):
-            todo.add_task(self.tasks, "   ")
-        with self.assertRaises(ValueError):
-            todo.add_task(self.tasks, "Read", "urgent")
+    def saved_tasks(self):
+        return core.load_data(self.path)[0]
 
-    def test_mark_done_and_undo(self):
-        todo.add_task(self.tasks, "Read a book")
-        self.assertTrue(todo.mark_done(self.tasks, 1))
-        self.assertTrue(self.tasks[0]["done"])
-        self.assertTrue(todo.mark_done(self.tasks, 1, done=False))
-        self.assertFalse(self.tasks[0]["done"])
-        self.assertFalse(todo.mark_done(self.tasks, 99))
+    def test_add_finish_and_undo(self):
+        self.run_app(
+            # add: title, due, priority, category, repeat, notes, then "press Enter"
+            "9", "Maths homework", "tomorrow", "h", "School", "", "Ex 4.2", "",
+            "9", "Buy milk", "", "", "", "", "", "",
+            "10", "2", "",   # mark task 2 done
+            "16", "",        # undo that
+            "0",
+        )
+        tasks = self.saved_tasks()
+        self.assertEqual([t["title"] for t in tasks], ["Maths homework", "Buy milk"])
+        self.assertEqual(tasks[0]["priority"], "high")
+        self.assertEqual(tasks[0]["category"], "School")
+        self.assertEqual(tasks[0]["notes"], "Ex 4.2")
+        self.assertFalse(tasks[1]["done"])  # the undo worked
 
-    def test_edit_task(self):
-        todo.add_task(self.tasks, "Old")
-        self.assertTrue(todo.edit_task(self.tasks, 1, "New", "low"))
-        self.assertEqual(self.tasks[0]["title"], "New")
-        self.assertEqual(self.tasks[0]["priority"], "low")
-        self.assertFalse(todo.edit_task(self.tasks, 5, "x"))
+    def test_edit_steps_delete_and_views(self):
+        self.run_app(
+            "9", "Project", "", "", "", "", "", "",
+            "12", "1", "Science project", "fri", "", "", "", "none", "",  # edit
+            "13", "1", "a", "Research", "a", "Poster", "1", "d2", "", "",  # steps
+            "1", "", "2", "", "3", "", "4", "", "5", "", "7", "science", "",
+            "8", "1", "", "17", "", "18", "title", "", "19", "text", "",
+            "9", "Temp", "", "", "", "", "", "",
+            "14", "2", "y", "",   # delete task 2
+            "0",
+        )
+        tasks = self.saved_tasks()
+        self.assertEqual(len(tasks), 1)
+        self.assertEqual(tasks[0]["title"], "Science project")
+        self.assertIsNotNone(tasks[0]["due"])
+        self.assertEqual(tasks[0]["subtasks"], [{"title": "Research", "done": True}])
+        self.assertEqual(core.load_data(self.path)[1]["sort"], "title")
+        self.assertTrue(os.path.exists(os.path.join(self.folder.name, "todos_export.txt")))
 
-    def test_clear_completed(self):
-        todo.add_task(self.tasks, "A")
-        todo.add_task(self.tasks, "B")
-        todo.mark_done(self.tasks, 1)
-        self.assertEqual(todo.clear_completed(self.tasks), 1)
-        self.assertEqual([t["title"] for t in self.tasks], ["B"])
-
-    def test_filter_and_sort(self):
-        todo.add_task(self.tasks, "low one", "low")
-        todo.add_task(self.tasks, "high one", "high")
-        todo.add_task(self.tasks, "finished", "high")
-        todo.mark_done(self.tasks, 3)
-        titles = [t["title"] for t in todo.filter_tasks(self.tasks, "all")]
-        self.assertEqual(titles, ["high one", "low one", "finished"])
-        self.assertEqual(len(todo.filter_tasks(self.tasks, "pending")), 2)
-        self.assertEqual(len(todo.filter_tasks(self.tasks, "done")), 1)
-
-    def test_save_and_load(self):
-        todo.add_task(self.tasks, "Saved task")
-        with tempfile.TemporaryDirectory() as folder:
-            path = os.path.join(folder, "todos.json")
-            self.assertEqual(todo.load_tasks(path), [])  # file missing
-            todo.save_tasks(self.tasks, path)
-            self.assertEqual(todo.load_tasks(path), self.tasks)
-
-    def test_load_damaged_file(self):
-        with tempfile.TemporaryDirectory() as folder:
-            path = os.path.join(folder, "todos.json")
-            with open(path, "w") as f:
-                f.write("not json")
-            self.assertEqual(todo.load_tasks(path), [])
+    def test_bad_input_does_not_crash(self):
+        output = self.run_app(
+            "42", "8", "abc", "", "10", "1-x", "", "9", "Task", "someday", "today",
+            "urgent", "high", "", "", "", "", "0",
+        )
+        self.assertIn("That is not an option", output)
+        self.assertIn("I don't understand the date", output)
+        self.assertEqual(self.saved_tasks()[0]["priority"], "high")
 
 
 if __name__ == "__main__":

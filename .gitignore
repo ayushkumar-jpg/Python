@@ -1,2 +1,4 @@
 todo_app/todos.json
+todo_app/todos.json.*
+todo_app/todos_export.*
 __pycache__/
