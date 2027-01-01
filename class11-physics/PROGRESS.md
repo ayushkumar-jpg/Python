@@ -12,7 +12,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 | 5 | Work, Energy and Power | done | https://claude.ai/artifact/G136C7VySYTCXtEmDkGA5o |
 | 6 | System of Particles and Rotational Motion | done | https://claude.ai/artifact/FstvjuxkkjwJtS75jjMfwC |
 | 7 | Gravitation | done | https://claude.ai/artifact/1fyvWcJ3svdhUsKRpxyGPh |
-| 8 | Mechanical Properties of Solids | to do | |
+| 8 | Mechanical Properties of Solids | done | https://claude.ai/artifact/25B9qk2TiKmbzUYHx8a3c9 |
 | 9 | Mechanical Properties of Fluids | to do | |
 | 10 | Thermal Properties of Matter | to do | |
 | 11 | Thermodynamics | to do | |
