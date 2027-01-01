@@ -38,7 +38,7 @@ export default {
     f.rect(230,930,18,150,{f:'#2E140A'}); f.rect(1080,930,18,150,{f:'#2E140A'});
   },[110,612,1110,350]),
   map('Ten stops at the chai stall'),
-  split('10.1','Your hand is a bad thermometer',
+  split('10.1','Your hand is a bad~thermometer',
     'Hold one hand in cold water and the other in hot water for a minute. Then put both into the same lukewarm bowl.|One hand says warm. The other says cold. It is the same water! Physics needs something better than a feeling.',
     {un:'This chapter: what temperature is, what heat does to things, and how heat travels.'},
     f=>{ const bowl=(x,y,r,c,hs)=>{ f.path(`M${x-r} ${y}Q${x-r*.9} ${y+r*.85} ${x} ${y+r*.85}Q${x+r*.9} ${y+r*.85} ${x+r} ${y}Z`,{f:'g1',s:'g4',w:6}); f.ell(x,y,r,r*.2,{f:c,s:'g4',w:5}); for (const [d,fl] of hs) hand(f,x+d,y-34,1,fl); f.path(`M${x-r+3} ${y+2}A${r-3} ${r*.2-3} 0 0 0 ${x+r-3} ${y+2}Z`,{f:c,o:.86}); };

@@ -51,6 +51,16 @@ export function wrap(text,size,weight,width) {
   const n0=fit(width).length; let w=width; while (w>Math.max(...W)&&fit(w-4).length===n0) w-=4;
   return fit(w).map(l=>l.join(' '));
 }
+// a title in as few lines as fit, as even as possible; the viewer ignores text-wrap:balance, so the breaks are written out
+const C7 = opentype.parse(new Uint8Array(fs.readFileSync(new URL('../.fonts/FiraSansCondensed-700.ttf',import.meta.url))).buffer);
+export function titleLines(html,size,width,ls=0) {
+  const W=q=>{ let w=0, k=1; for (const p of q.split(/(<[^>]+>)/)) if (/^<su[bp]>/.test(p)) k=.72; else if (/^<\/su[bp]>/.test(p)) k=1; else if (!p.startsWith('<')) { const t=p.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/\u00a0/g,' ').replace(/\u2060/g,''); w+=C7.getAdvanceWidth(t,size*k)+ls*t.length; } return w; };
+  const words=html.split(/ (?![^<>]*>)/), w=words.map(W), sp=W(' ');
+  const fit=m=>{ const L=[[]]; let c=0; w.forEach((x,i)=>{ if (c&&c+sp+x>m+.01) { L.push([]); c=0; } L.at(-1).push(words[i]); c+=(c?sp:0)+x; }); return L; };
+  const n0=fit(width).length; if (n0<2) return html;
+  const all=[]; w.forEach((_,i)=>{ let c=0; for (let j=i;j<w.length;j++) { c+=(c?sp:0)+w[j]; if (c<=width) all.push(c); } });
+  return fit(all.sort((a,b)=>a-b).find(m=>m>=Math.max(...w)-.01&&fit(m).length===n0)).map(l=>l.join(' ')).join(' <br>');
+}
 // seeded random, so a rebuild never changes a picture
 export const rng = (a=1) => () => { a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
 
