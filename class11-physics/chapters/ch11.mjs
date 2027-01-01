@@ -91,16 +91,16 @@ export default {
     {un:'James Joule measured it: 4.186 J of stirring warms 1 g of water by 1 °C. This amount is called 1 **calorie**.'},
     f=>{ f.beaker(230,600,250,300,.78,{f:W}); f.line(70,606,390,606,{s:'g5',w:10}); f.flame(230,746,1.25); f.thermo(290,560,400,.52,{w:26}); f.t(118,744,'heat',{s:36,b:true,c:'E'}); f.v(118,712,0,-86,'E',null,{w:14}); f.path('M560 290V622H850V290',{s:WOOL,w:38,cap:'butt'}); f.beaker(705,600,250,300,.78,{f:W}); f.line(705,190,705,560,{s:'g4',w:13}); f.at(705,500,()=>f.anim('scale',Array.from({length:25},(_,i)=>`${Math.cos(i/24*2*Math.PI).toFixed(3)} 1`),2.4,()=>{ for (const y of [-70,30]) { f.rect(-82,y,70,46,{f:'g3'}); f.rect(12,y,70,46,{f:'g3'}); } })); f.thermo(806,560,400,.52,{w:26}); f.rect(675,176,60,54,{f:'g5',r:6}); f.pulley(976,200,34); f.line(735,200,976,166,{s:'g4',w:5}); f.line(1010,200,1010,420,{s:'g4',w:5}); f.block(972,420,76,76,'*m*',{s:34}); f.v(1010,510,0,96,'F','*m***g**',{s:32}); f.t(940,330,'work',{s:36,b:true,c:'E'}); f.t(230,828,'flame',{s:34,b:true}); f.t(705,828,'falling weight',{s:34,b:true}); f.t(528,896,'the same rise in temperature',{s:32,b:true}); }),
 
-  think('11.5','You pump up a tyre. Why does the pump get hot?',
+  think('11.5','You pump up a tyre. Why~does the pump get hot?',
     'There is no flame anywhere. You only push.|- the air rubs against the rubber|- your work squeezes the air and heats it|- the tyre sends its heat back',
     'Your work goes into the air as internal energy. Friction helps a little. But the pump is hottest at the bottom, where the air gets squeezed.',
     f=>{ f.ground(800); f.wheel(790,620,178); f.path('M396 764Q560 800 612 700T668 660',{s:'g5',w:14}); f.rect(290,560,106,216,{f:HOT}); f.gas(296,566,94,204,16,9,{seed:6,T:2.6}); f.rect(296,532,94,30,{f:'g5'}); f.line(343,250,343,532,{s:'g3',w:16}); f.path('M285 330V782H401V330',{s:'g4',w:12}); f.rect(228,782,230,20,{f:'g5',r:5}); f.rect(216,228,254,32,{f:'g5',r:16}); f.v(343,92,0,120,'F','**F**',{at:'m',side:-1,s:44,w:16}); f.t(170,690,'hot!',{s:42,b:true,c:RED}); f.t(178,400,'only warm',{s:30}); }),
 
-  law('11.5','First law of thermodynamics','The heat given to a system raises its internal energy and lets it do work.',
+  law('11.5','First law of thermodynamics','The heat given to a system raises its internal~energy and lets it do work.',
     {eq:dQ+'='+dU+'+'+dW,size:58,es:88,note:'This is the conservation of energy with heat on board. {E:Δ*W*} is the work done **by** the system on its surroundings.',
     fig:f=>{ f.rect(170,330,330,300,{f:'g1',s:'K',w:7,r:18}); f.t(335,452,'{E:Δ*U*}',{s:84,b:true}); f.t(335,548,'stays inside',{s:32,b:true}); f.v(335,880,0,-226,'E',null,{w:40}); f.t(450,800,'{E:Δ*Q*}',{s:60,b:true}); f.t(200,800,'heat in',{s:32,b:true}); f.v(516,480,150,0,'E',null,{w:40}); f.t(590,396,'{E:Δ*W*}',{s:60,b:true}); f.t(590,566,'work out',{s:32,b:true}); }}),
 
-  table('11.5','Mind the signs',[['','plus','minus'],['{E:Δ*Q*}','Heat goes in.','Heat comes out.'],['{E:Δ*W*}','The gas expands and pushes something away.','Something pushes the gas together.'],['{E:Δ*U*}','An ideal gas gets hotter.','An ideal gas gets colder.']],
+  table('11.5','Mind the signs',[['','plus','minus'],['{E:Δ*Q*}','Heat goes in.','Heat comes out.'],['{E:Δ*W*}','The gas expands and pushes something~away.','Something pushes the gas together.'],['{E:Δ*U*}','An ideal gas gets hotter.','An ideal gas gets colder.']],
     {cw:[14,45,41],fs:36,after:'In chemistry *w* is the work done **on** the gas, so there you read Δ*U* = *q* + *w*. It is the same physics with the other sign. Use the signs of the subject you are writing.'}),
 
   split('11.5','Work is an area',
@@ -122,7 +122,7 @@ export default {
   wide('11.6','Almost every metal agrees','One mole of atoms, one more kelvin: that costs about 3*R* = 24.9 J, because every atom can swing in three directions.',{topic:'Molar heat capacity of solids'},
     f=>{ const X=v=>560+v*34; [['lead',26.5],['silver',25.5],['tungsten',24.9],['copper',24.5],['aluminium',24.4],['diamond',6.1]].forEach(([n,v],i)=>{ const y=66+i*78; f.t(440,y,n,{s:32,a:'e'}); f.t(536,y,v.toFixed(1),{s:32,b:true,a:'e'}); f.rect(560,y-26,v*34,52,{f:'E'}); }); f.line(X(24.9),16,X(24.9),498,{s:'K',w:4,d:true}); f.t(X(24.9)+8,528,'3*R*',{s:34,b:true}); f.t(X(6.1)+24,456,'only quantum physics explains this one',{s:28,a:'s'}); f.t(930,576,'heat in joules for one mole and one kelvin',{s:28,b:true}); }),
 
-  think('11.6','Same warming. Which one needs more heat?',
+  think('11.6','Same warming. Which~one needs more heat?',
     'Both cylinders hold one mole of air. Both should get 10 °C warmer. One piston is locked, the other can slide.|- the locked one|- the free one|- both the same',
     'The free one. Its heat has two jobs: it warms the gas and lifts the piston. So a gas has two heat capacities, *C_V* and *C_p*.',
     f=>{ for (const [x,p,s] of [[270,.5,4],[786,.68,7]]) { f.cyl(x,560,250,400,p,{rod:1}); f.gas(x-119,566-400*p,238,400*p-14,14,11,{seed:s,T:4}); f.flame(x,706,1.15); f.tag(x,800,'+10 °C',{s:38}); } for (const s of [-1,1]) { f.poly([[270+s*119,334],[270+s*119,286],[270+s*66,334]],{f:RED}); } f.block(706,214,160,48,''); f.line(668,336,904,336,{s:'g3',w:5,d:true}); f.v(966,336,0,-80,'K',null,{w:12}); f.t(270,96,'piston locked',{s:34,b:true}); f.t(786,96,'piston free',{s:34,b:true}); }),
@@ -161,7 +161,7 @@ export default {
     '5.5 kJ of work, and 5.5 kJ of heat',{num:[[2*8.31*300,4986],[2*8.31*300*Math.log(3),5480,.001]],chk:'The gas ends up as warm as before. It only passed the energy on.',es:40,fh:440},
     f=>{ bath(f,40,352,720,70,true,'warm body, 300 K',{s:28}); for (const [x,p,s,t] of [[210,.27,5,'10 L'],[590,.81,9,'30 L']]) { f.cyl(x,346,190,290,p,{rod:20}); f.gas(x-89,350-290*p,178,290*p-12,11,9,{seed:s,T:5}); f.t(x-150,300,t,{s:30,b:true}); } f.v(330,180,110,0,'K',null,{w:10}); f.v(590,384,0,-76,'E',null,{w:14}); }),
 
-  think('11.8.3','A diesel engine has no spark plug. What lights the fuel?',
+  think('11.8.3','A diesel has no spark~plug. What lights the fuel?',
     'The piston squeezes the air to 1/18 of its volume in a fraction of a second. Then the fuel is sprayed in.|- a small flame in the cylinder|- the hot walls|- the air itself',
     'The air itself. It is squeezed so fast that no heat can get out. It becomes more than 500 °C hot, and the fuel burns at once.',
     f=>{ diesel(f,270,190,240,460,.72,AIR); f.gas(156,198,228,318,14,11,{seed:3,T:6}); diesel(f,786,190,240,460,.04,'#F08A2C'); for (const d of [-34,-12,12,34]) f.line(786,192,786+d*2.4,206,{s:'#FFC907',w:5}); f.v(440,470,0,-170,'K',null,{w:13}); f.t(270,108,'air, 27 °C',{s:34,b:true}); f.t(786,108,'air, ? °C',{s:34,b:true}); f.t(270,854,'before',{s:32}); f.t(786,854,'squeezed 18 times',{s:32}); }),
@@ -211,12 +211,12 @@ export default {
     {extra:true,topic:'Refrigerators and heat pumps',eq:'\\alpha=\\frac{\\E{Q_2}}{\\E W}',es:56,un:'α is the **coefficient of performance**. It may be larger than 1: the work only moves the heat.'},
     f=>{ fridge(f,360,880,1.28); flow(f,282,704,592,704,50); f.t(232,704,'{E:*Q*_2}',{s:44,b:true}); flow(f,668,420,980,420,74); f.t(800,340,'{E:*Q*_1}',{s:44,b:true}); flow(f,980,806,668,806,24); f.t(850,752,'{E:*W*}',{s:44,b:true}); f.t(850,590,'{E:*Q*_1} = {E:*Q*_2} + {E:*W*}',{s:36,b:true}); f.t(820,210,'warm back:<br>heat for the kitchen',{s:30,b:true}); f.t(360,48,'cold inside',{s:30,b:true}); }),
 
-  think('11.9','A hot day. Does an open fridge cool the kitchen?',
+  think('11.9','Does an open fridge cool a hot kitchen?',
     'The door is wide open, the fridge runs, and the windows are shut.|- yes, cold air streams out|- no, the kitchen gets warmer|- nothing changes',
     'It gets warmer! The back of the fridge gives off all the heat it takes from the room, and the electric work on top.',
     f=>{ f.ground(850); fridge(f,700,848,1.08,true); f.person(190,848,330); f.thermo(110,330,210,.78,{w:30}); f.t(210,160,'35 °C',{s:36,b:true}); for (const y of [420,500,580]) f.v(346,y,-60,0,W3,null,{w:12}); for (const y of [360,470,580]) f.v(950,y,70,0,'E',null,{w:14}); f.t(984,300,'?',{s:60,b:true,c:'E'}); }),
 
-  law('11.9','Second law of thermodynamics','Heat never flows from cold to hot by itself. And no engine turns heat completely into work.',
+  law('11.9','Second law of thermodynamics','Heat never flows from cold to hot by itself. And no~engine turns heat completely into work.',
     {eq:'\\eta<1',size:58,es:84,note:'The first law counts the energy. The second law tells in which direction things go.',
     fig:f=>{ f.rect(120,110,460,180,{f:'g1',s:'K',w:6,r:16}); f.t(350,200,'hot',{s:54,b:true}); f.rect(120,660,460,180,{f:'g1',s:'K',w:6,r:16}); f.t(350,750,'cold',{s:54,b:true}); flow(f,240,312,240,640,74); flow(f,460,640,460,312,74,'g2'); f.line(390,406,530,546,{s:'Y',w:20}); f.line(530,406,390,546,{s:'Y',w:20}); f.t(108,476,'by itself',{s:32,b:true}); f.t(610,476,'never',{s:32,b:true,c:'Y'}); }}),
 

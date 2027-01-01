@@ -25,7 +25,7 @@ export default {
     f.rect(230,950,18,130,{f:'#16181D'}); f.rect(880,950,18,130,{f:'#16181D'});
   },[110,600,920,360]),
   map('Eleven stops through the goods yard'),
-  think('4.6','You push a crate. It pushes you back just as hard. So how can it ever move?',
+  think('4.6','You push a crate. It pushes you back just as hard. So~how can it ever move?',
     'The two forces are exactly equal and exactly opposite. Always.|- you push a little harder|- the two pushes act on different bodies|- the crate pushes back a moment later',
     'They act on different bodies, so they never cancel. The crate moves when your push beats the friction on it.',
     f=>{ f.ground(740); f.block(560,470,270,270,'crate',{s:34}); f.person(434,740,420,{pose:'push'}); f.v(600,410,250,0,'F','on the crate',{at:'m',s:32,w:11}); f.v(520,280,-250,0,'F','on you',{at:'m',s:32,w:11,side:-1}); f.t(528,170,'equal and opposite, always',{s:30}); }),
@@ -39,7 +39,7 @@ export default {
       f.line(792,120,792,190,{s:'g4',w:8}); f.rect(702,190,180,54,{f:'g4',r:6}); for (const [x,a] of [[742,-14],[800,8],[846,-20]]) f.at(x,348,()=>f.rect(-30,-12,60,24,{f:'g3'}),a); f.v(792,330,0,-72,'F',null,{w:11}); f.t(792,450,'a crane magnet lifts scrap',{s:28});
       f.line(566,830,1016,830,{s:'g4',w:5}); f.circ(792,566,44,{f:'g3'}); f.poly([[772,528],[812,528],[822,500],[762,500]],{f:'g3'}); f.v(792,620,0,150,'F',null,{w:11}); f.t(792,882,'gravity pulls a falling sack',{s:28}); }),
 
-  split('4.2','“Motion needs a push.” It sounds right. It is wrong.',
+  split('4.2','“Motion needs a push.” It~sounds right. It~is wrong.',
     'Stop pushing a wagon and it stops. So Aristotle said that a moving body needs a force to **keep** it moving.|He overlooked a second force: **friction**, which acts against the motion. Friction is what stops the wagon.|You push only to cancel friction. Then the **net** force is zero, and zero net force is exactly what steady motion needs.',
     {un:'Take friction away, and a moving body needs no push at all.'},
     f=>{ rail(f,330); [[40,.45],[310,.6],[540,.75],[730,.87],[880,1]].forEach(([x,o],i)=>f.g(`opacity="${o}"`,()=>wagon(f,x,330,124,84))); [[40,190],[310,140],[540,92],[730,50]].forEach(([x,l])=>f.v(x+10,170,l,0,'V',null,{w:8})); f.v(1000,386,-130,0,'F','friction',{at:'m',s:30}); f.t(528,80,'pushing stops: each gap is shorter than the last',{s:30,b:true});
@@ -66,7 +66,7 @@ export default {
       fig:f=>{ const c=[60,360]; f.path(`M${c[0]} ${c[1]-240}A240 240 0 0 1 ${c[0]+240} ${c[1]}`,{s:'g1',w:110,cap:'butt'}); const p=[c[0]+240*C(52),c[1]-240*S(52)]; f.at(...p,()=>{ f.rect(-62,-36,124,72,{f:'P',s:'g4',w:6,r:10}); f.circ(20,-22,11,{f:'g5'}); },38); const q=[p[0]+20*C(38)+22*S(38),p[1]+20*S(38)-22*C(38)]; f.v(q[0],q[1],200*C(38),200*S(38),'V',null,{w:7,d:true}); f.t(400,120,'straight on',{s:28}); }}],
     {h:372,topic:'Inertia',after:'More mass means more inertia. Mass is the measure of how strongly a body resists a change.'}),
 
-  law('4.4','Newton’s first law','With no net external force, a body at rest stays at rest and a moving body keeps its velocity.',
+  law('4.4','Newton’s first law','With no net external force, a body~at rest stays at rest and a moving body keeps its velocity.',
     {eq:'\\F{\\b F_{\\text{net}}}=0\\;\\Leftrightarrow\\;\\A{\\b a}=0',size:58,es:68,note:'Also called the law of inertia.',
     fig:f=>{ [[90,120],[300,70],[560,150],[640,330],[120,420],[420,300],[250,600],[620,620],[80,760],[480,840],[330,880],[600,470]].forEach(([x,y],i)=>f.circ(x,y,i%3?4:6,{f:'#F3D7A9'})); const d=()=>{ f.rect(-34,-30,68,60,{f:'g2',r:6}); f.rect(-112,-18,66,36,{f:'g3'}); f.rect(46,-18,66,36,{f:'g3'}); f.path('M-22 -30Q0 -76 22 -30Z',{f:'P'}); f.v(124,0,150,0,'V',null,{w:9}); }; f.anim('translate',['60 500','420 500'],9,d,'transform="translate(260,500)"'); f.t(350,700,'engine off, no star near:<br>it drifts on at the same velocity',{s:28}); }}),
 
@@ -113,7 +113,7 @@ export default {
     '15 000 N, or 15 kN, against the motion',{num:[[-9/1.2,-7.5],[2000*-7.5,-15000]],chk:'That is about three-quarters of the wagon’s own weight.'},
     f=>{ rail(f,360,0,800); wagon(f,90,360,300,140,'2000 kg'); f.v(130,140,170,0,'V','3.0 m s^-1',{s:30}); f.spring(480,290,664,290,{n:7,a:22}); f.rect(468,262,14,56,{f:'g5'}); f.rect(664,200,40,160,{f:'g4'}); f.v(486,236,-90,0,'F','force',{at:'m',s:30,side:-1,w:10}); f.dim(482,410,612,410,'0.60 m',{side:-1,s:28}); }),
 
-  split('4.5','Impulse: a huge force for a tiny time',
+  split('4.5','Impulse: a huge~force for a tiny time',
     'When bat meets ball, the force is huge, lasts a few milliseconds and changes all the time. It is hard to measure.|Its total effect is easy to measure: the change in momentum. Force × time is called the **impulse**.|On a force–time graph, the impulse is the **area** under the curve.',
     {topic:'Impulse',eq:'\\F F\\,\\Delta t=\\V{\\Delta p}',un:'Unit: N s, which is the same as kg m s^-1. {F:*F*} is the average force.'},
     f=>{ const a=f.axes({x:150,y:110,w:800,h:600,xr:[0,3],yr:[0,9],xt:[1,2,3],yt:[2,4,6,8],xl:'t (ms)',yl:'F (kN)',yc:'F'}); const g=t=>t<.5||t>2.5?0:8*Math.sin(Math.PI*(t-.5)/2)**2; a.area(g,{from:.5,to:2.5,c:'V',o:.28}); a.fn(g,{c:'F',from:.5,to:2.5,w:10}); a.seg(.5,4,2.5,4,{c:'F',d:true}); a.t(1.5,2.2,'area = Δ*p*',{s:36,b:true,c:'V'}); a.t(2.52,4.4,'average',{s:28,c:'F',b:true}); a.t(2.3,7.6,'the bat’s push',{s:28,c:'F',b:true}); }),
@@ -123,7 +123,7 @@ export default {
     'Impulse 8.0 N s, average force 4000 N',{num:[[.16*50,8],[8/.002,4000]],chk:'That is like a 400 kg load resting on the ball, but only for 2 ms.',fh:450},
     f=>{ const y=230; f.ball(400,y,30,{f:'#B3261E'}); f.v(60,y-60,210,0,'V','20 m s^-1 in',{at:'m',s:30}); f.v(330,y+60,-270,0,'V','30 m s^-1 out',{at:'m',s:30}); f.at(470,y+20,()=>{ f.rect(-26,-170,58,250,{f:'#DDBB82',r:12}); f.rect(-6,-280,18,116,{f:'g5',r:6}); },12); f.v(540,y,0,0,'F',null); f.t(620,y+6,'bat',{s:30,b:true}); }),
 
-  law('4.6','Newton’s third law','Forces come in pairs. If A pushes B, then B pushes A just as hard, the opposite way.',
+  law('4.6','Newton’s third law','Forces come in pairs. If~A~pushes~B, then~B~pushes~A just~as~hard, the opposite way.',
     {eq:'\\F{\\b F_{AB}}=-\\F{\\b F_{BA}}',size:58,es:84,note:'**F**_{AB} is the force on A by B. Call either one the action: neither comes first.',
     fig:f=>{ f.line(40,640,660,640,{s:'g3',w:6}); f.person(222,612,330,{pose:'push',c:'g2'}); f.person(478,612,330,{pose:'push',left:true,c:'g2'}); for (const x of [170,250,450,530]) f.circ(x,626,13,{f:'g3'}); f.v(200,230,-150,0,'F','on A',{at:'m',s:34,w:12,side:-1}); f.v(500,230,150,0,'F','on B',{at:'m',s:34,w:12}); f.t(200,710,'A',{s:40,b:true}); f.t(500,710,'B',{s:40,b:true}); f.t(350,800,'two skaters push off:<br>both move, in opposite directions',{s:28}); }}),
 
@@ -140,7 +140,7 @@ export default {
   steps('4.7','What survives every collision',[['\\F{\\b F_{AB}}\\,\\Delta t=\\V{\\b p\'_A}-\\V{\\b p_A}','Second law for A while they touch.'],['\\F{\\b F_{BA}}\\,\\Delta t=\\V{\\b p\'_B}-\\V{\\b p_B}','Second law for B. They touch for the same time.'],['\\F{\\b F_{AB}}=-\\F{\\b F_{BA}}','Third law: what A loses, B gains.'],['\\V{\\b p\'_A}+\\V{\\b p\'_B}=\\V{\\b p_A}+\\V{\\b p_B}','Add the first two lines: the total has not changed.','res']],{ew:590,es:46},
     f=>{ [['before',200],['while they touch',500],['after',800]].forEach(([t,y],i)=>{ f.t(320,y-120,t,{s:28,b:true}); const a=i===1?262:i?180:120,b=i===1?378:i?400:420; f.ball(a,y,58); f.ball(b,y,i===1?58:58,{f:'g2'}); f.t(a,y,'A',{s:34,b:true,free:true}); f.t(b,y,'B',{s:34,b:true,free:true}); if (i===0) { f.v(a+62,y,150,0,'V',null,{w:10}); f.v(b+62,y,70,0,'V',null,{w:10}); } if (i===1) { f.v(200,y,-130,0,'F',null,{w:12}); f.v(440,y,130,0,'F',null,{w:12}); } if (i===2) { f.v(a+62,y,80,0,'V',null,{w:10}); f.v(b+62,y,140,0,'V',null,{w:10}); } }); }),
 
-  law('4.7','Conservation of momentum','The total momentum of an isolated system never changes.',
+  law('4.7','Conservation of momentum','The total momentum of an isolated~system never changes.',
     {eq:'\\V{\\b p_1}+\\V{\\b p_2}+\\dots=\\text{constant}',size:60,es:66,note:'Isolated: no outside force, or outside forces that add up to zero.',
     fig:f=>{ rail(f,420,0,700,'g3','g4'); const X=t=>t<1.5?90*t:135+60*(t-1.5), ts=Array.from({length:19},(_,i)=>i/3); const A=ts.map(t=>`${Math.round(X(t))} 0`),B=ts.map(t=>`${t<1.5?0:Math.round(60*(t-1.5))} 0`); f.anim('translate',A,6,()=>wagon(f,20,420,200,110)); f.anim('translate',B,6,()=>wagon(f,362,420,110,110,null,'g3')); f.t(350,500,'they hit and lock together',{s:28}); f.t(150,606,'before',{s:28,b:true}); f.v(240,606,270,0,'V',null,{w:16}); f.t(150,686,'after',{s:28,b:true}); f.v(240,686,270,0,'V',null,{w:16}); f.t(350,772,'same total momentum',{s:28}); }}),
 
@@ -181,7 +181,7 @@ export default {
       fig:f=>{ f.hatch(40,60,40,260,1); f.spring(44,180,250,180,{n:8,a:24}); f.block(250,136,80,88); f.v(250,112,-110,0,'F','*F*',{at:'m',s:34,side:-1,w:10}); f.line(0,226,392,226,{s:'g4',w:5}); f.dim(200,262,290,262,'{L:*x*}',{side:-1,s:30}); }}],
     {h:320,text:'Weight acts from a distance. These four need touch. Deep down they all come from electrical forces between atoms.'}),
 
-  split('4.9.1','Friction matches you, then gives up',
+  split('4.9.1','Friction matches~you, then gives up',
     'Push a heavy crate gently. It stays, because **static friction** matches your push exactly.|Push harder, and friction matches you again, but only up to a limit. Then the crate slips.|Once it slides, **kinetic friction** takes over. It is a little smaller and hardly depends on the speed.',
     {topic:'Static and kinetic friction',eq:['\\F{f_s}\\le\\mu_s\\F N','\\F{f_k}=\\mu_k\\F N'],es:46,un:'μ_s and μ_k are plain numbers that depend on the two surfaces. Usually μ_k < μ_s.'},
     f=>{ const a=f.axes({x:150,y:170,w:800,h:520,xr:[0,10],yr:[0,7],xl:'your push',yl:'friction',xc:'F',yc:'F',grid:false}); a.seg(0,5.4,5.4,5.4); a.seg(5.4,0,5.4,5.4); a.pts([[0,0],[5.4,5.4]],{c:'F',w:10}); a.pts([[5.4,5.4],[5.55,4.1]],{c:'F',w:6,d:true}); a.pts([[5.55,4.1],[9.6,4.1]],{c:'F',w:10}); a.dot(5.4,5.4,{c:'F',r:13}); a.t(5.4,5.4,'the limit, {F:μ_s*N*}',{dy:-40,s:32,b:true}); a.t(7.7,4.1,'sliding, {F:μ_k*N*}',{dy:-36,s:32,b:true}); a.t(2.9,1.4,'at rest:<br>friction = push',{s:28,dx:60}); a.t(7.7,1.4,'it slides',{s:28}); f.block(640,50,90,76); f.line(520,126,850,126,{s:'g4',w:5}); f.v(734,86,96,0,'F','push',{w:9,s:28}); f.v(636,110,-96,0,'F','friction',{w:9,s:28}); }),

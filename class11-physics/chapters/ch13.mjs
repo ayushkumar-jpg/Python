@@ -52,7 +52,7 @@ export default {
       f.osc(0,-16,3.2,()=>{ f.path('M150 700H378L344 764H184Z',{f:WOOD}); f.line(264,700,264,560,{s:'g4',w:9}); f.path('M274 568L358 682H274Z',{f:'#F7EBD6',s:'g3',w:4}); f.path('M254 590L190 682H254Z',{f:'#F7EBD6',s:'g3',w:4}); }); f.path('M60 748q34 -22 68 0t68 0t68 0t68 0t68 0t68 0V806H60Z',{f:'#9CC3D4'}); f.t(264,862,'a boat',{s:32,b:true});
       const R=rng(3); for (let j=0;j<3;j++) for (let i=0;i<4;i++) { if (i<3) f.line(672+i*80,590+j*80,752+i*80,590+j*80,{s:'g2',w:6}); if (j<2) f.line(672+i*80,590+j*80,672+i*80,670+j*80,{s:'g2',w:6}); } for (let j=0;j<3;j++) for (let i=0;i<4;i++) { const a=R()*360; f.osc(7*C(a),7*S(a),.5+.3*R(),()=>f.circ(672+i*80,590+j*80,24,{f:'g4'}),R()*6); } f.t(792,862,'the atoms in a stone',{s:32,b:true}); }),
 
-  think('13.2','All three repeat. Which one goes to and fro?',
+  think('13.2','All three repeat. Which~one goes to and fro?',
     'Watch the clock hand, the Moon and the block. Each one does the same thing over and over again.|- the hand of the clock|- the Moon round the Earth|- the block on the spring',
     'Only the block. It turns back again and again. So every oscillation repeats, but not everything that repeats is an oscillation.',
     f=>{ f.circ(262,222,150,{f:'P',s:'K',w:8}); for (let i=0;i<12;i++) f.line(262+124*C(i*30),222+124*S(i*30),262+138*C(i*30),222+138*S(i*30),{s:'g4',w:6}); f.spin(262,222,8,()=>f.line(262,222,262,108,{s:'K',w:9})); f.circ(262,222,10,{f:'K'}); f.t(262,424,'clock hand',{s:32,b:true});
@@ -102,7 +102,7 @@ export default {
     {h:'The phase constant φ',eq:'\\L{x(0)}=\\L A\\cos\\phi',x:'The angle at the start. It says where the motion begins.',fig:f=>{ const a=f.axes({x:50,y:52,w:410,h:230,xr:[0,2],yr:[-1.15,1.15],grid:false}); a.fn(t=>Math.cos(W*t),{c:'g3',w:6}); a.fn(t=>Math.cos(W*t+1.1),{w:9}); f.circ(a.X(0),a.Y(Math.cos(1.1)),13,{f:'Y',s:'K',w:5}); tl(f,a); }}],
     {h:332,after:'The whole angle {V:ω}*t* + φ is called the **phase**.'}),
 
-  think('13.4','The wheel turns steadily. And its shadow?',
+  think('13.4','The wheel turns~steadily. And its shadow?',
     'The Sun stands right above a giant wheel. Watch the shadow of the yellow cabin on the ground. How does it move?|- always at the same speed|- fastest in the middle|- fastest at the ends',
     'Fastest in the middle, and for a moment at rest at each end. The shadow moves exactly like a block on a spring.',
     f=>{ const x=528,y=404,R=244,a0=50,D=8; f.sun(x,62,34); f.ground(806); f.line(x,y,x-130,806,{s:'g4',w:16}); f.line(x,y,x+130,806,{s:'g4',w:16}); f.spin(x,y,D,()=>{ f.circ(x,y,R,{f:'none',s:'g4',w:10}); for (let i=0;i<8;i++) { const a=a0+i*45; f.line(x,y,x+R*C(a),y-R*S(a),{s:'g4',w:6}); f.circ(x+R*C(a),y-R*S(a),i?24:32,{f:i?'g3':'Y',s:i?'g4':'K',w:5}); } },-1); f.circ(x,y,20,{f:'g5'}); f.morph(roll(24,q=>`M${(x+R*Math.cos(q+a0*Q)).toFixed(1)} ${(y-R*Math.sin(q+a0*Q)+36).toFixed(1)}V806`),D,{s:'K',w:4,d:'10 10'}); f.osc(R,0,D,()=>f.ell(x,818,46,12,{f:'K'}),a0*Q); f.t(x,876,'the shadow',{s:32,b:true}); }),
@@ -139,12 +139,12 @@ export default {
     '1.9 m s^-1 and 240 m s^-2',{num:[[2*Math.PI*20,126],[2*Math.PI*20*.015,1.9,.01],[(40*Math.PI)**2*.015,240,.02]],chk:'That is 24 times *g*, forty times in every second.',es:42,fh:420},
     f=>{ f.rect(90,350,620,46,{f:'g4',r:8}); f.path('M540 350V150H250V214H170V90Q170 62 198 62H620Q650 62 650 92V350Z',{f:'g5'}); f.spin(690,134,1,()=>{ f.circ(690,134,54,{f:'g4'}); f.circ(690,134,36,{f:'g2'}); for (const a of [0,60,120]) f.line(690-44*C(a),134-44*S(a),690+44*C(a),134+44*S(a),{s:'g4',w:7}); }); f.rect(650,126,30,16,{f:'g3'}); f.rect(192,210,36,20,{f:'g3'}); f.osc(0,-26,1,()=>{ f.line(210,226,210,286,{s:'g3',w:12,cap:'butt'}); f.line(210,286,210,346,{s:'K',w:5}); }); f.path('M90 348q60 -10 120 0t120 0t120 0t84 0',{s:'#D4503C',w:8}); f.dim(120,232,120,284,'',{tick:true}); f.t(96,258,'{L:3 cm}',{s:28,b:true,a:'e'}); }),
 
-  law('13.6','Force law for simple harmonic motion','The force always points home. Twice as far out, it pulls twice as hard.',
+  law('13.6','Force law for simple harmonic motion','The force always points home. Twice~as~far out, it pulls twice as hard.',
     {eq:'\\F F=-k\\L x=-m'+om+'^2\\L x',size:60,es:68,note:'Every motion with such a force is simple harmonic. And every simple harmonic motion needs such a force.',
     fig:f=>{ [[230,160,'stretched'],[530,0,'at home'],[830,-130,'squeezed']].forEach(([y,d,t])=>{ sbs(f,50,y,370,d,{x1:640,w:104,h:90,n:9}); if (d) f.v(370+d,y-122,d>0?-130:106,0,'F',null,{w:14}); f.t(520,y+44,t,{s:32,b:true}); }); f.line(370,40,370,740,{s:'L',w:4,d:true}); }}),
   steps('13.6','From the force to the rhythm',[['\\F F=-k\\,\\L x','The spring pulls home: Hooke’s law.'],['m\\A a=-k\\,\\L x','Newton’s second law.'],['\\A a=-\\frac km\\,\\L x','Now compare with {A:*a*} = −{V:ω}^2{L:*x*}.'],[om+'=\\sqrt{\\frac km}','So the block moves in simple harmonic motion.'],['T=\\frac{2\\pi}{'+om+'}=2\\pi\\sqrt{\\frac mk}','A heavy block swings slowly, a stiff spring swings fast.','res']],{ew:520,es:46},
     f=>{ sb(f,60,230,330,120,2.2,{w:96,h:86,n:9,x1:590}); const a=f.axes({x:90,y:420,w:440,h:380,xr:[-1.2,1.2],yr:[-1.2,1.2],xl:'position',xc:'L',yl:'force',yc:'F',grid:false}); a.fn(x=>-x,{from:-1.1,to:1.1,w:10}); a.t(.66,.5,'slope −*k*',{s:34,b:true}); }),
-  think('13.6','Pull it twice as far. How long is one swing now?',
+  think('13.6','Pull it twice as far. How~long is one swing now?',
     'Two equal blocks are fixed to equal springs. One is pulled out by {L:*A*}, the other by 2{L:*A*}. Both are let go together.|- twice as long|- the same|- half as long',
     'The same! The way is twice as long. But the force is twice as strong everywhere, and so is the speed.',
     f=>{ [[330,120],[740,240]].forEach(([y,A],i)=>{ f.line(560,y-190,560,y+10,{s:'g3',w:4,d:true}); sb(f,110,y,560,A,2.4,{n:12,x1:900}); f.dim(560,y+48,560+A,y+48,i?'{L:2*A*}':'{L:*A*}',{side:-1,s:38}); }); }),
@@ -181,7 +181,7 @@ export default {
     '0.36 J, 1.2 m s^-1, and 4.2 cm from the middle',{num:[[.5*200*.06**2,.36],[Math.sqrt(2*.36/.5),1.2],[6/Math.SQRT2,4.2,.02]],chk:'Not at 3.0 cm! There the spring has only a quarter.',es:38,fh:380},
     f=>{ const X=q=>400+q*250, Y=e=>310-e*250, P=Array.from({length:61},(_,i)=>-1+i/30), s=Math.SQRT1_2; f.poly([...P.map(q=>[X(q),Y(q*q)]),[X(1),Y(0)],[X(-1),Y(0)]],{f:'E',o:.3}); f.poly([...P.map(q=>[X(q),Y(q*q)]),[X(1),Y(1)],[X(-1),Y(1)]],{f:'E'}); for (const q of [-s,s]) { f.line(X(q),Y(1)-16,X(q),Y(0)+10,{s:'K',w:5,d:true}); f.t(X(q),Y(0)+34,q<0?'{L:−4.2 cm}':'{L:4.2 cm}',{s:28,b:true}); } f.t(X(0),Y(.62),'*K*',{s:44,b:true,c:'P'}); f.t(X(.87),Y(.22),'*U*',{s:40,b:true,c:'E'}); }),
 
-  think('13.8','Heavy and light on equal swings. Who is back first?',
+  think('13.8','Father and daughter~swing. Who is back first?',
     'A father and his little daughter sit on two swings with equally long ropes. They start together, equally far out.|- the father|- the daughter|- both together',
     'Both together. The father is pulled harder, but he is also harder to move. The mass drops out, as in free fall.',
     f=>{ beam(f,48,1008,40,850,20); kid(f,350,50,520,17,3,300,{rw:9}); kid(f,760,50,520,17,3,180,{rw:7}); f.ground(850); }),
@@ -196,7 +196,7 @@ export default {
     {un:'At 90° one swing takes 18% longer than *T* = 2π√({L:*L*}/{A:*g*}).'},
     f=>{ const a=f.axes({x:150,y:110,w:740,h:610,xr:[0,95],yr:[1,1.21],xt:[20,45,70,90].map(v=>[v,v+'°']),yt:[[1,'1.00'],[1.05,'1.05'],[1.1,'1.10'],[1.15,'1.15'],[1.2,'1.20']],xl:'how far it swings out',yl:'true period, compared with the formula'}); a.fn(slow,{from:0,to:93,w:10}); for (const [d,t,dx,dy] of [[20,'+0.8%',-6,-46],[45,'+4.0%',-62,-60],[90,'+18%',-76,-20]]) { a.dot(d,slow(d),{r:13}); a.t(d,slow(d),t,{s:34,b:true,dx,dy}); } }),
   cards('13.8','What a pendulum cares about',[
-    {h:'Length: yes',x:'Four times as long: one swing takes twice as long.',fig:f=>{ f.hatch(60,24,473,24,-1); pend(f,150,24,76,18,1.4,24); pend(f,350,24,304,18,2.8,24); f.t(150,160,'{L:*L*}',{s:36,b:true}); f.t(244,300,'{L:4*L*}',{s:36,b:true}); }},
+    {h:'Length: yes',x:'Four times as long: one swing takes twice as long.',fig:f=>{ f.hatch(60,24,473,24,-1); pend(f,150,24,76,18,1.4,24); pend(f,350,24,304,18,2.8,24); f.t(232,84,'{L:*L*}',{s:36,b:true}); f.t(454,180,'{L:4*L*}',{s:36,b:true}); }},
     {h:'Gravity: yes',x:'On the Moon {A:*g*} is six times smaller. One swing takes 2.5 times as long.',fig:f=>{ f.hatch(40,24,226,24,-1); f.hatch(306,24,493,24,-1); pend(f,133,24,250,18,1.6,26); pend(f,400,24,250,18,3.92,26); f.t(133,356,'Earth',{s:34,b:true}); f.t(400,356,'Moon',{s:34,b:true}); }},
     {h:'Mass: no',x:'A heavy bob and a light bob keep together.',fig:f=>{ f.hatch(60,24,473,24,-1); pend(f,150,24,270,18,2.2,16); pend(f,360,24,270,18,2.2,46); }}],
     {h:392}),

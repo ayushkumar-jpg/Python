@@ -69,11 +69,11 @@ export default {
     '3.9 × 10^7 Pa, nearly 400 times the pressure of the air',{num:[[800*9.8,7840],[7840/2e-4,3.9e7,.01],[3.92e7/1.013e5,390,.02]],chk:'Steel starts to give way near 2.5 × 10^8 Pa, so there is a wide safety margin.',fh:470},
     f=>{ f.line(356,0,356,172,{s:'g5',w:9,cap:'butt'}); f.rect(256,170,200,250,{f:'P',s:'g4',w:9,r:8}); f.person(312,412,170); f.person(394,412,158); f.v(356,162,0,-112,'F',null,{w:13}); f.t(308,100,'{F:**F**}',{s:38,b:true}); f.v(500,240,0,120,'F','*m*{A:**g**}',{at:'m',s:36,w:12}); f.note(600,60,'2.0 cm^2',361,26,{s:28,b:true,lx:536,ly:60}); }),
 
-  law('8.3','Hooke’s law','For small strains, stress is proportional to strain.',
+  law('8.3','Hooke’s law','For small strains, stress~is~proportional to strain.',
     {eq:st+'=k\\times'+sn,size:60,es:84,note:'*k* is the **modulus of elasticity**. It belongs to the material, not to the size of the piece. Robert Hooke found the rule with springs, around 1676.',
     fig:f=>{ f.hatch(80,110,650,110,-1); f.line(60,260,660,260,{s:'g3',w:3,d:true}); [150,345,540].forEach((x,i)=>{ const y=350+i*90; f.spring(x,110,x,y,{n:9,a:20,w:6}); for (let k=0;k<=i;k++) f.block(x-44,y+k*52,88,48); f.dim(x+72,260,x+72,y,(i?i+1:'')+'*x*',{s:32}); f.t(x,y+(i+1)*52+32,'{F:'+(i?i+1:'')+'*F*}',{s:34,b:true}); }); f.line(90,322,620,573,{s:'L',w:3,d:true}); f.t(360,840,'twice the load, twice the stretch',{s:32,b:true}); }}),
 
-  split('8.3','The slope tells you how stiff it is',
+  split('8.3','The slope tells~you how stiff it is',
     'Plot stress against strain. As long as Hooke’s law holds, the points lie on a straight line through zero.|Its slope is the modulus. The steeper the line, the stiffer the material.',
     {eq:'k=\\frac{'+st+'}{'+sn+'}',es:56,un:'Strain has no unit, so *k* is measured in pascal, like stress.'},
     f=>{ const a=f.axes({x:150,y:110,w:720,h:620,xr:[0,1],yr:[0,220],xt:[.2,.4,.6,.8,1],yt:[50,100,150,200],xl:'strain in parts per thousand',xc:'L',yl:'stress in MPa',yc:'F',xld:70}); for (const [k,n] of [[200,'steel'],[110,'copper'],[70,'aluminium']]) { a.fn(x=>k*x,{from:0,to:1,w:8}); if (n!=='steel') a.t(.72,k*.72,n,{s:30,b:true,a:'s',dx:22,dy:22}); } a.t(.93,200*.93,'steel',{s:30,b:true,a:'e',dx:-24,dy:-14}); a.seg(.3,120,.6,120,{c:'L',w:5}); a.seg(.3,60,.3,120,{c:'F',w:5}); a.t(.5,128,'{L:0.3}',{s:30,b:true,dy:-8}); a.t(.3,78,'{F:60}',{s:30,b:true,a:'e',dx:-16,dy:-28}); f.t(528,876,'steel: 60 MPa for a strain of 0.0003, so *k* = 200 GPa',{s:28}); }),
@@ -127,7 +127,7 @@ export default {
     '0.048 mm, as thin as a fine hair',{num:[[600/6e-4,1e6],[1e6/9.4e9,1.1e-4,.04],[1e6/9.4e9*450,.048,.01]],chk:'Bone breaks near 1.7 × 10^8 Pa. You have a margin of about 170.',es:40,fh:450},
     f=>{ f.ground(410); f.at(330,410,()=>{ f.circ(0,-318,38,{f:'g4'}); f.curve([[0,-258],[0,-150]],{s:'g4',w:60}); f.curve([[-18,-250],[-92,-210],[-130,-262]],{s:'g4',w:24}); f.curve([[18,-250],[92,-210],[130,-262]],{s:'g4',w:24}); f.curve([[-12,-144],[-10,-70],[-10,-10],[-30,-10]],{s:'g4',w:30}); f.curve([[14,-146],[74,-100],[34,-52]],{s:'g4',w:28}); f.line(-11,-136,-10,-76,{s:'P',w:12}); f.circ(-15,-138,8,{f:'P'}); f.circ(-7,-138,8,{f:'P'}); f.circ(-14,-74,8,{f:'P'}); f.circ(-6,-74,8,{f:'P'}); }); f.v(620,90,0,120,'F','600 N',{at:'m',s:32,w:13}); f.note(150,326,'thighbone',312,304,{s:28,b:true,lx:222,ly:322}); }),
 
-  split('8.5.1','In the lab: two wires beat one',
+  split('8.5.1','In the lab: two~wires beat one',
     'Hang two equal wires side by side. The first carries a fixed weight and is only a reference. The second gets more and more load.|If the ceiling sags or the room warms up, both wires move together. The vernier between them reads only the stretch caused by the load.',
     {extra:true,topic:'Measuring *Y* of a wire',eq:'Y=\\frac{\\F{Mg}\\,\\L L}{\\pi\\L r^2\\,'+dL+'}',es:46,un:'Measure {L:*r*} with a screw gauge, in many places. It gets squared.'},
     f=>{ f.hatch(200,50,830,50,-1); f.line(430,50,430,470,{s:'g4',w:5}); f.line(630,50,630,500,{s:'g4',w:5}); f.rect(366,470,164,170,{f:'P',s:'g4',w:4}); f.rect(534,500,160,150,{f:'g1',s:'g4',w:4}); for (let i=0;i<9;i++) f.line(530,484+i*18,530-(i%4===0?52:30),484+i*18,{s:'K',w:3}); for (let i=0;i<8;i++) f.line(534,514+i*17,534+(i===0?52:30),514+i*17,{s:'K',w:3}); f.line(448,640,448,700,{s:'g4',w:5}); f.line(614,650,614,700,{s:'g4',w:5}); f.block(388,700,120,80); for (let i=0;i<4;i++) f.block(544,700+i*40,140,36); f.dim(246,50,246,470,'*L*',{s:40,side:-1}); f.t(404,240,'reference',{s:28,a:'e'}); f.t(660,240,'test wire',{s:28,a:'s'}); f.t(348,556,'main scale',{s:28,a:'e'}); f.t(716,576,'vernier',{s:28,a:'s'}); f.t(448,814,'fixed',{s:28}); f.t(716,776,'load {F:*M*}{A:*g*}',{s:30,b:true,a:'s'}); }),
@@ -142,7 +142,7 @@ export default {
     '5.0 mm',{num:[[2e4/.2,1e5],[.1/Q,6,.05],[.1*50,5]],chk:'That is its job. The pad leans a little, so the bridge does not crack.',es:40,fh:370},
     f=>{ f.rect(0,40,690,92,{f:'g3'}); f.rect(0,110,690,22,{f:'K',o:.13}); f.rect(250,232,330,138,{f:'g2'}); f.poly([[300,232],[520,232],[574,132],[354,132]],{f:'g5'}); f.line(300,232,300,132,{s:'K',w:4,d:true}); f.v(560,86,170,0,'F','**F**',{s:36,w:13}); f.t(300,86,'bridge deck',{s:28,b:true}); f.t(415,300,'pier',{s:28,b:true}); f.dim(640,132,640,232,'5.0 cm',{s:28}); f.note(160,190,'{L:Δ*x*}',326,150,{s:34,b:true,lx:190,ly:184}); }),
 
-  split('8.5.3','Bulk modulus: stiffness against a squeeze',
+  split('8.5.3','Bulk modulus: stiffness~against a squeeze',
     'A fluid presses on a body from all sides. The shape stays, but the volume shrinks.|Stress divided by volume strain is the **bulk modulus** *B*. Its inverse is the **compressibility** *k*: how easily a thing can be squeezed.',
     {eq:['B=-\\,\\frac{\\F p}{\\L{\\Delta V}/\\L V}','k=\\frac1B=-\\,\\frac{1}{\\F{\\Delta p}}\\cdot\\frac{\\L{\\Delta V}}{\\L V}'],es:44,un:'More pressure, less volume. The minus sign keeps *B* positive.'},
     f=>{ f.rect(70,50,916,760,{f:'#D7E4EC',r:24}); f.circ(528,430,222,{f:'none',s:'g4',w:5,d:true}); f.ball(528,430,180); for (let i=0;i<12;i++) { const a=i*30+15; f.v(528+340*C(a),430-340*S(a),-104*C(a),104*S(a),'F',null,{w:12}); } f.t(900,290,'{F:*p*}',{s:50,b:true}); f.t(528,430,'{L:*V*}',{s:52,b:true,free:true}); f.t(528,868,'the same pressure from every side',{s:30,b:true}); }),

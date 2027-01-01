@@ -2,7 +2,7 @@
 body { font-family:'Fira Sans',Arial,sans-serif; font-size:30px; line-height:1.42; color:#16181D; }
 section { background:var(--paper); counter-increment:page; }
 p, h1, h2, h3, ul, ol { margin:0; }
-h2 { font-family:'Fira Sans Condensed',Arial,sans-serif; font-size:58px; line-height:1.07; font-weight:700; letter-spacing:-0.5px; color:var(--ink); }
+h2 { font-family:'Fira Sans Condensed',Arial,sans-serif; font-size:58px; line-height:1.07; font-weight:700; letter-spacing:-0.5px; color:var(--ink); text-wrap:balance; }
 h3 { font-size:30px; line-height:1.25; font-weight:700; color:var(--ink); }
 sup, sub { font-size:.72em; line-height:0; }
 ul { padding-left:34px; }
@@ -48,7 +48,7 @@ th { background:#16181D; color:#FCFCFA; font-weight:600; }
 .dark h2 { color:#FCFCFA; }
 .dark .topic { color:#D5D8DE; }
 .dark .cL { color:#9CC4FF; } .dark .cV { color:#7CEFC3; } .dark .cA { color:#FF9E2C; } .dark .cF { color:#F2808C; } .dark .cE { color:#C09BFF; } .dark .cK { color:#FCFCFA; }
-.law { font-family:'Fira Sans Condensed',Arial,sans-serif; font-size:72px; line-height:1.14; font-weight:700; color:#FCFCFA; }
+.law { font-family:'Fira Sans Condensed',Arial,sans-serif; font-size:72px; line-height:1.14; font-weight:700; color:#FCFCFA; text-wrap:balance; }
 .line a { color:#FCFCFA; }
 .qa { display:flex; gap:40px; border-top:2px solid rgba(252,252,250,.28); padding:20px 0; align-items:flex-start; }
 .qa .q { width:800px; font-size:30px; line-height:1.36; font-weight:600; }

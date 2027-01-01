@@ -143,7 +143,7 @@ export default {
     '380 J kg^-1 K^-1. That fits copper.',{num:[[(.3*4186+50)*4.4,5750,.002],[5750/(.2*75.6),380,.002]],chk:'Copper has 386, iron 450 and aluminium 900.',es:40,fh:400},
     f=>{ pot(f,180,300,210,140,W,7); f.flame(180,392,.8); f.rect(150,232,60,48,{f:COP}); steam(f,180,146,.9,'g3'); f.path('M260 130Q380 30 470 126',{s:'K',w:6,d:true}); f.head(478,135,47,'K',13); f.beaker(566,360,190,220,.7,{f:W}); f.rect(536,300,60,48,{f:COP}); f.thermo(630,320,270,.3,{w:22}); f.t(312,366,'100 °C',{s:30,b:true}); f.t(730,290,'20.0 °C',{s:30,b:true}); }),
 
-  think('10.8','The rice water boils. Does a bigger flame cook it faster?',
+  think('10.8','The rice is boiling. Will more flame help?',
     'The water already bubbles. You turn the gas up to full.|- yes, the water gets hotter|- no, there is only more steam',
     'No. Boiling water stays at 100 °C. The extra heat only makes more steam. Turn the flame down and save gas.',
     f=>{ for (const [x,n] of [[270,0],[786,1]]) { pot(f,x,600,290,190,W,n?14:8); f.line(x-190,612,x+190,612,{s:'g5',w:10}); if (n) { for (const d of [-90,-30,30,90]) f.flame(x+d,760,1.35); steam(f,x-70,370,1.5,'g3'); steam(f,x+70,370,1.5,'g3'); steam(f,x,330,1.5,'g3'); } else { for (const d of [-40,40]) f.flame(x+d,760,.62); steam(f,x,380,1.1,'g3'); } f.t(x,830,n?'big flame':'small flame',{s:34,b:true}); f.tag(x,150,'? °C',{s:44}); } }),
@@ -188,7 +188,7 @@ export default {
     '11.7 °C',{num:[[.25*4186*30,31400,.001],[.05*3.33e5,16650],[(31395-16650)/(.3*4186),11.7,.005],[7.5/.3,25]],chk:'The same amount of ice-cold water would only bring it to 25 °C. The melting does most of the work.',fh:420},
     f=>{ f.rect(0,370,800,50,{f:WOOD}); f.at(400,370,()=>{ f.poly([[-92,-236],[92,-236],[74,-4],[-74,-4]],{f:'#EFE7A6'}); for (const [x,y,d] of [[-40,-206,12],[30,-214,-9],[-6,-164,20]]) f.at(x,y,()=>f.rect(-27,-25,54,50,{f:'P',s:W2,w:4,r:9}),d); f.path('M-104 -300L-78 0H78L104 -300',{s:'g4',w:8}); f.line(26,-30,92,-350,{s:RED,w:11}); f.circ(-104,-286,42,{f:'#D9DE6A',s:'#A9B23C',w:7}); for (let a=0;a<180;a+=45) f.line(-104-32*C(a),-286-32*S(a),-104+32*C(a),-286+32*S(a),{s:'#A9B23C',w:3}); }); }),
 
-  think('10.9.1','Steel railing or wooden door: which is colder at dawn?',
+  think('10.9.1','Steel railing or wooden~door: which~is colder at dawn?',
     'Both have been outside all night. You touch them with bare hands.|- the railing|- the door|- both are equally cold',
     'Equally cold. But steel conducts heat hundreds of times better than wood, so it drains your hand faster. You do not feel temperature. You feel how fast you lose heat.',
     f=>{ f.ground(780); for (const x of [90,300,490]) f.rect(x-11,360,22,420,{f:'g3'}); for (const y of [350,500,640]) f.rect(50,y,470,24,{f:'g3',r:10}); f.rect(50,368,470,6,{f:'K',o:.16}); f.rect(626,180,330,600,{f:'#8A5A2B'}); f.rect(644,198,294,582,{f:WOOD}); for (let i=1;i<5;i++) f.line(644+i*59,198,644+i*59,780,{s:'#96693A',w:4}); f.circ(908,500,15,{f:'g5'}); hand(f,200,310,1.1); hand(f,776,420,1.1,true); f.t(285,840,'steel railing',{s:32,b:true}); f.t(791,840,'wooden door',{s:32,b:true}); f.moon(440,110,40); }),
@@ -231,7 +231,7 @@ export default {
     {eq:'\\L{\\lambda_m}\\,T=2.9\\times 10^{-3}\\u{m\\,K}',es:50,un:'**Wien’s displacement law**. {L:λ_*m*} is the wavelength with the strongest radiation.'},
     f=>{ const a=f.axes({x:120,y:90,w:840,h:640,xr:[0,2000],yr:[0,1.06],xt:[0,500,1000,1500,2000],xl:'wavelength in nm',xc:'L',yl:'radiated power',yc:'E',grid:false}); ['#7A3FB0','#3F51C8','#2C9BD6','#3DAE5B','#F2D13B','#F08A2C','#D8402F'].forEach((c,i)=>f.rect(a.X(390+i*52),a.Y(1.02),a.X(52)-a.X(0)+1,a.Y(0)-a.Y(1.02),{f:c,o:.28})); for (const T of [6000,5000,4000]) a.fn(l=>pl(l,T),{from:1,to:1980,c:'E',w:8,k:160}); f.curve([6000,5500,5000,4500,4000,3600].map(T=>[a.X(2897772/T),a.Y(pl(2897772/T,T))]),{s:'K',w:4,d:true}); for (const T of [6000,5000,4000]) a.dot(2897772/T,pl(2897772/T,T)); for (const [l,T] of [[840,6000],[930,5000],[1120,4000]]) f.tag(a.X(l),a.Y(pl(l,T)),T+' K',{s:28}); f.t(a.X(840)+84,a.Y(pl(840,6000)),'like the Sun',{s:28,a:'s'}); f.t(a.X(572),802,'visible light',{s:28,b:true}); }),
 
-  law('10.9.4','Stefan–Boltzmann law','The radiated power grows with the fourth power of the absolute temperature.',
+  law('10.9.4','Stefan–Boltzmann law','The radiated power grows with the fourth~power of the absolute temperature.',
     {eq:'\\E H=e\\,\\sigma\\,\\L A\\,T^4',size:54,es:84,note:'σ = 5.67 × 10^-8 W m^-2 K^-4. The emissivity *e* is 1 for a black body and close to 0 for polished metal. In surroundings at *T_s* the net loss is *eσA*(*T*^4 − *T_s*^4).',
     fig:f=>{ f.rect(60,620,92,92,{f:'E',r:4}); for (let i=0;i<4;i++) for (let j=0;j<4;j++) f.rect(250+i*100,320+j*100,92,92,{f:'E',r:4}); f.t(106,764,'at *T*',{s:40,b:true}); f.t(446,764,'at 2*T*',{s:40,b:true}); f.t(446,270,'16 times the power',{s:34,b:true}); }}),
 

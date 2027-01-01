@@ -87,7 +87,7 @@ export default {
     {h:'Straight: {A:*a*} = 0',x:'One slope everywhere, so the velocity is constant.',fig:f=>{ const a=f.axes({x:70,y:70,w:390,h:270,xr:[0,4],yr:[0,10],xt:[],yt:[],xl:'t',yl:'x',yc:'L',xld:36}); a.fn(t=>1+2*t,{c:'L'}); }}],
     {topic:'Curvature and acceleration',h:420,after:'The short {V:green} lines are tangents. Their steepness is the velocity.'}),
 
-  split('2.3','The area under a *v*–*t* graph is the displacement',
+  split('2.3','The area under a *v*–⁠*t*~graph is the displacement',
     'Cut the time into thin strips. In one strip the velocity hardly changes, so the strip covers a displacement {V:*v*} × Δ*t*. That is the area of a thin rectangle.|Add all the strips and you get the whole area under the curve. Area **below** the time axis counts as negative displacement.',
     {topic:'From velocity back to position',eq:'\\L{\\Delta x}=\\int_{t_1}^{t_2}\\V v\\,\\dd t',un:'In the same way, the area under an {A:*a*}–*t* graph is the change in velocity.'},
     f=>{ const a=f.axes({x:130,y:110,w:800,h:640,xr:[0,10.6],yr:[0,11],xt:[2,4,6,8,10],yt:[2,4,6,8,10],xl:'t (s)',yl:'v (m s^-1)',yc:'V',grid:false}); const g=t=>4+1.5*t-.11*t*t; for(let i=0;i<10;i++){ const q=i+.5; f.rect(a.X(i)+2,a.Y(g(q)),a.X(1)-a.X(0)-4,a.Y(0)-a.Y(g(q)),{f:'L',o:i===5?.55:.2}); } a.fn(g,{c:'V',to:10.3}); f.v(640,190,a.X(5.5)-640,a.Y(g(5.5))-190+40,'g4',null,{w:4}); f.t(650,160,'one strip: {V:*v*} × Δ*t* = a small {L:displacement}',{s:28,b:true}); }),
@@ -105,7 +105,7 @@ export default {
     '57 m, at 4.4 m s^-1 on average.',{chk:'The average must lie below the top speed of 6 m s^-1, and it does. At 3 m a floor, that is 19 floors.',num:[[12+36+9,57],[57/13,4.4]]},
     f=>{ const a=f.axes({x:110,y:70,w:600,h:300,xr:[0,14],yr:[0,7.5],xt:[4,10,13],yt:[2,4,6],xl:'t (s)',yl:'v (m s^-1)',yc:'V'}); f.poly([[a.X(0),a.Y(0)],[a.X(4),a.Y(6)],[a.X(10),a.Y(6)],[a.X(13),a.Y(0)]],{f:'L',o:.2}); for (const t of [4,10]) a.seg(t,0,t,6); a.pts([[0,0],[4,6],[10,6],[13,0]],{c:'V'}); a.t(2.75,1.7,'12 m',{c:'L',s:28,b:true}); a.t(7,3,'36 m',{c:'L',s:28,b:true}); a.t(10.95,1.7,'9 m',{c:'L',s:28,b:true}); }),
 
-  law('2.4','Equations for uniform acceleration','When the acceleration is constant, three short equations hold the whole motion.',
+  law('2.4','Equations for uniform acceleration','When the acceleration is constant, three~short equations hold the whole motion.',
     {eq:['\\V v=\\V{v_0}+\\A a t','\\L x=\\L{x_0}+\\V{v_0}t+\\half \\A a t^2','\\V v^2=\\V{v_0}^2+2\\A a(\\L x-\\L{x_0})'],es:80,note:'{V:*v*_0} and {L:*x*_0} are the velocity and position at *t* = 0. If the acceleration changes, these fail: go back to slopes and areas.'}),
 
   steps('2.4','The first two come straight off the graph',[
@@ -151,12 +151,12 @@ export default {
     '20 m above the ground; lands after 3 s.',{chk:'Landing velocity: 10 − 10 × 3 = −20 m s^-1. Downward, as it should be.',num:[[100/20,5],[(2+Math.sqrt(16))/2,3]],fh:540},
     f=>{ const k=17,g=480,T=g-15*k; f.ground(g); f.rect(170,T,210,70,{f:'g3',r:8}); for(const x of [190,345]) f.rect(x,T+70,16,15*k-70,{f:'g4'}); f.line(198,T+160,353,T+160,{s:'g4',w:8}); f.ball(430,T-8,13); f.path(`M430 ${T-22}C432 ${T-95} 455 ${T-97} 462 ${T-70}L478 ${g-16}`,{s:'g3',w:5,d:true}); f.v(410,T-10,0,-66,'V',null,{w:7}); f.t(330,T-52,'{V:10 m s^-1}',{s:28,b:true}); f.dim(600,T-5*k,600,T,'5 m',{side:1}); f.dim(600,T,600,g,'15 m',{side:1}); f.ball(480,g-14,13,{f:'g2'}); }),
 
-  split('2.4','Double the speed, four times the braking distance',
+  split('2.4','Twice the speed needs four times the road',
     'The brakes give a steady retardation. Put final {V:*v*} = 0 in the third equation and solve for the distance.|The distance grows with the **square** of the speed. That is why speed limits near schools are so low: at 20 km h^-1 a car that would need 41 m at 80 km h^-1 stops in under 3 m.',
     {topic:'Stopping distance',eq:'\\L{d_s}=\\frac{\\V{v_0}^2}{2\\,|\\A a|}',un:'Picture drawn for |{A:*a*}| = 6 m s^-2, a typical hard stop on a dry road.'},
     f=>{ const k=16; f.t(528,90,'Distance after the brakes bite',{s:30,b:true}); [[20,2.6],[40,10.3],[60,23.1],[80,41.2]].forEach(([v,d],i)=>{ const y=270+i*188; f.line(190,y+4,1000,y+4,{s:'g3',w:4}); f.rect(200,y-30,d*k,24,{f:'L',o:.35}); f.line(200,y-18,200+d*k,y-18,{s:'L',w:6,cap:'butt'}); f.t(170,y-50,`{V:${v}}`,{s:44,b:true,a:'e'}); f.t(170,y-8,'km h^-1',{s:24,a:'e'}); f.car(200+d*k+62,y+4,110); f.t(200+d*k+62,y-78,`{L:${d} m}`,{s:28,b:true}); }); }),
 
-  ex('2.4','Measure your reaction time with a ruler','A friend drops a 30 cm ruler between your fingers without warning. You catch it after it has fallen 18 cm.|What is your reaction time?',
+  ex('2.4','Measure your reaction~time with a ruler','A friend drops a 30 cm ruler between your fingers without warning. You catch it after it has fallen 18 cm.|What is your reaction time?',
     [['\\V{v_0}=0,\\quad \\A a=\\A g=9.8\\u{m\\,s^{-2}},\\quad \\L d=0.18\\u m','The ruler falls freely from rest. Take downward as positive.'],['\\L d=\\half\\A g\\,t^2','Final velocity is not mentioned, so use the second equation.'],['t=\\sqrt{\\frac{2\\L d}{\\A g}}=\\sqrt{\\frac{2\\times 0.18}{9.8}}','Solve for the time.'],['t=0.19\\u s','About one fifth of a second.']],
     'Your reaction time is 0.19 s.',{chk:'In 0.19 s a car at 72 km h^-1 travels almost 4 m before the driver has even moved.',num:[[Math.sqrt(.36/9.8),.19],[.19*20,3.8]],fh:460},
     f=>{ const k=8, ru=(x,y)=>{ f.rect(x,y,60,30*k,{f:'#F2D48A',s:'g4',w:3,r:4}); for(let i=0;i<=30;i++) f.line(x,y+30*k-i*k,x+(i%5?14:28),y+30*k-i*k,{s:'g5',w:2,cap:'butt'}); }; const hand=(x,y)=>{ f.rect(x-64,y-16,58,32,{f:'g3',r:16}); f.rect(x+66,y-16,58,32,{f:'g3',r:16}); }; f.line(120,262,700,262,{s:'g3',w:3,d:true}); ru(190,22); hand(190,262); ru(470,166); hand(470,262); f.dim(672,262,672,406,'18 cm',{side:1}); f.t(220,312,'let go',{s:28}); f.t(500,436,'caught',{s:28}); }),

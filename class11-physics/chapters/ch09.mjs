@@ -86,9 +86,9 @@ export default {
     f=>{ [['#CFE2EC',84,80],['#AECBDB',150,120],['#8DB6CA',262,110],['#6E9DB6',366,114]].forEach(([c,y,h])=>f.rect(0,y,800,h,{f:c})); f.path('M150 70Q172 112 240 112H380Q440 106 462 62Q400 74 300 74T150 70Z',{f:'g4'}); f.rect(250,34,86,40,{f:'g3',r:5}); f.line(300,112,390,352,{s:'g4',w:3});
       f.at(390,372,()=>{ f.curve([[58,4],[118,-8],[168,10]],{s:'g5',w:18}); f.curve([[58,10],[112,34],[166,34]],{s:'g5',w:18}); f.path('M160 -2L222 -8L226 18L166 22Z',{f:'g4'}); f.path('M160 24L222 32L220 56L164 46Z',{f:'g4'}); f.ell(0,4,76,27,{f:'g5'}); f.rect(-44,-44,92,26,{f:'P',r:13}); f.circ(-96,-4,26,{f:'g5'}); f.rect(-120,-16,20,18,{f:'P',r:5}); f.curve([[-40,16],[-76,50],[-112,48]],{s:'g5',w:15}); }); for (const [x,y,r] of [[270,312,9],[256,278,12],[276,238,15]]) f.circ(x,y,r,{f:'P',o:.85}); f.dim(680,84,680,372,'30 m',{s:32}); f.line(480,372,700,372,{s:'K',w:3,d:true}); }),
 
-  split('9.2.3','The air above you has weight',
+  split('9.2.3','The air above~you has weight',
     'Fill a long tube with mercury and turn it over in a dish. The mercury sinks until its column presses as hard as the air outside.|At sea level it stops at 76 cm. The space above it is as good as empty. This is a **barometer**.',
-    {eq:pa+'='+rgh,es:60,un:'76 cm of mercury = 1.013 × 10^5 Pa = 1 atm. Also used: 1 bar = 10^5 Pa, 1 torr = 133 Pa.'},
+    {eq:pa+'='+rgh,es:60,un:'76 cm of mercury = 1.013 × 10^5 Pa = 1 atm. Also used: 1~bar~=~10^5 Pa, 1~torr~=~133 Pa.'},
     f=>{ const s=560/76,y=t=>740-t*s; f.rect(290,740,476,90,{f:HG}); f.rect(494,y(76),68,620,{f:HG}); f.path('M290 690V830H766V690',{s:'g4',w:9}); f.path('M490 790V112Q490 74 528 74Q566 74 566 112V790',{s:'g4',w:8}); f.v(345,600,0,132,'F',null,{w:14}); f.t(388,560,'{F:*p*_*a*}',{s:44,b:true}); f.v(430,600,0,132,'F',null,{w:14}); f.v(626,600,0,132,'F',null,{w:14}); f.v(711,600,0,132,'F',null,{w:14}); f.line(572,y(76),880,y(76),{s:'K',w:3,d:true}); f.line(770,740,880,740,{s:'K',w:3,d:true}); f.dim(860,y(76),860,740,'76 cm',{s:34}); f.note(290,120,'nothing here',524,130,{s:30,b:true,lx:392,ly:122}); f.t(528,886,'mercury',{s:30,b:true}); }),
 
   split('9.2.3','Gauge pressure: what is above the air',
@@ -200,7 +200,7 @@ export default {
     '1.2 cm s^-1. It needs more than a minute for one metre.',{num:[[2*1e-10*9800/(9*1.8e-5),1.2e-2,.01],[100/1.2,83,.01]],chk:'The faintest breeze lifts it up again. That is why fog and clouds do not fall down.',es:40,fh:450},
     f=>{ f.path('M0 340Q140 210 300 310T620 280T800 330V450H0Z',{f:'g3'}); f.path('M0 400Q200 320 420 390T800 380V450H0Z',{f:'g4'}); for (const [x,y,w,t] of [[-40,300,420,9],[240,340,480,11],[60,372,380,8],[430,270,330,10]]) f.osc(26,0,t,()=>f.rect(x,y,w,30,{f:'P',r:15,o:.82}),x); f.line(400,262,530,200,{s:'g3',w:3}); f.circ(620,166,104,{f:'P',s:'g4',w:5}); f.circ(620,166,32,{f:W2}); f.v(620,204,0,56,'F',null,{w:11}); f.v(620,128,0,-56,'F',null,{w:11}); f.t(620,32,'radius {L:0.010 mm}',{s:28,b:true}); }),
 
-  split('9.5','Smooth or wild? The Reynolds number',
+  split('9.5','Smooth or wild? The Reynolds~number',
     'Slow flow glides in smooth layers: it is **laminar**. Above a certain speed it breaks up into whirls and becomes **turbulent**.|You can see both in the smoke of one incense stick. The hot smoke gets faster as it rises, until the thread breaks up.',
     {extra:true,topic:'Laminar and turbulent flow',eq:'Re=\\frac{\\rho\\,\\V v\\,\\L d}{\\eta}',es:56,un:'A pure number; {L:*d*} is the width of the pipe. Below about 1000 smooth, above about 2000 turbulent.'},
     f=>{ f.ground(850); f.path('M470 850Q480 800 528 800Q576 800 586 850Z',{f:'g4'}); f.line(528,806,528,640,{s:'#8A5A2B',w:10}); f.circ(528,636,9,{f:'#E5532D'}); smoke(f); f.t(800,540,'smooth: laminar',{s:32,b:true}); f.t(868,200,'wild: turbulent',{s:32,b:true}); f.line(600,436,990,436,{s:'K',w:3,d:true}); }),
