@@ -17,7 +17,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 | 10 | Thermal Properties of Matter | done | https://claude.ai/artifact/MaFWRy42NM18DRQFZecXw2 |
 | 11 | Thermodynamics | done | https://claude.ai/artifact/CojW4ByDAXuXDTdUfG2CwR |
 | 12 | Kinetic Theory | done | https://claude.ai/artifact/S5JbAz3KMmxz2THWXkk3s7 |
-| 13 | Oscillations | to do | |
+| 13 | Oscillations | done | https://claude.ai/artifact/VYZ2hHH5NB3p2MWhdRLkA2 |
 | 14 | Waves | to do | |
 
 ## Steps for each chapter
