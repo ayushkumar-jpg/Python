@@ -7,7 +7,7 @@ const bar=(f,x,yb,w,h,lab,o=1)=>{ f.rect(x,yb-h,w,h,{f:'E',o}); if (lab) f.t(x+w
 const cabin=(f,x,y,s=1,c='#FFC907')=>f.at(x,y,()=>{ f.line(0,0,0,34,{s:'#2B3440',w:7}); f.rect(-52,34,104,88,{f:c,r:14}); f.rect(-42,48,38,36,{f:'#DDF1F8',r:5}); f.rect(4,48,38,36,{f:'#DDF1F8',r:5}); f.rect(-52,98,104,10,{f:'#2B3440',o:.35}); f.circ(0,0,9,{f:'#2B3440'}); },0,s);
 
 export default {
-  n:5, title:'Work, Energy and Power', hi:'कार्य, ऊर्जा और शक्ति', place:'The hill ropeway', deep:'#1D3B53',
+  n:5, title:'Work, Energy and Power', h1:'Work, Energy|and Power', hi:'कार्य, ऊर्जा और शक्ति', place:'The hill ropeway', deep:'#1D3B53',
   toc:[['5.1','Introduction'],['5.1.1','The scalar product'],['5.2','Notions of work and kinetic energy: the work–energy theorem','Work–energy theorem'],['5.3','Work'],['5.4','Kinetic energy'],['5.5','Work done by a variable force'],['5.6','The work–energy theorem for a variable force','Theorem for a variable force'],['5.7','The concept of potential energy','Potential energy'],['5.8','The conservation of mechanical energy','Conservation of energy'],['5.9','The potential energy of a spring','Spring energy'],['5.10','Power'],['5.11','Collisions'],['5.11.1','Elastic and inelastic collisions'],['5.11.2','Collisions in one dimension'],['5.11.3','Collisions in two dimensions']],
   stops:{'5.1':'words with exact meanings','5.2':'work changes speed','5.3':'force along the motion','5.4':'energy of motion','5.5':'area under a graph','5.6':'the same law, always','5.7':'stored energy','5.8':'the total stays','5.9':'squeeze and release','5.10':'how fast?','5.11':'what survives a crash'},
   slides:[

@@ -124,6 +124,10 @@ export class Fig {
   block(x,y,w,h,lab,o={}) { const f=this.c(o.f||'g2'); this.rect(x,y,w,h,{f,r:o.r??6}); this.rect(x,y+h*.8,w,h*.2,{f:mix(f,this.C.K,.16),r:o.r??6}); this.rect(x,y+h*.72,w,h*.14,{f}); if (lab) this.t(x+w/2,y+h*.44,lab,{s:o.s||30,b:true}); return this; }
   ball(x,y,r,o={}) { const f=this.c(o.f||'g3'); this.circ(x,y,r,{f}); this.path(`M${n(x-r*.94)} ${n(y+r*.34)}A${n(r)} ${n(r)} 0 0 0 ${n(x+r*.94)} ${n(y-r*.34+r*.0)}A${n(r*1.25)} ${n(r*1.25)} 0 0 1 ${n(x-r*.94)} ${n(y+r*.34)}Z`,{f:mix(f,'#16181D',.22)}); return this.circ(x-r*.35,y-r*.38,r*.2,{f:mix(f,'#FFFFFF',.55)}); }
   spring(x1,y1,x2,y2,o={}) { return this.path(springPath(x1,y1,x2,y2,o),{s:o.c||'g4',w:o.w||5}); }
+  // the quartered disc that marks a centre of mass in every chapter
+  com(x,y,r=18) { this.circ(x,y,r,{f:'P'}); this.path(`M${n(x)} ${n(y)}L${n(x+r)} ${n(y)}A${r} ${r} 0 0 0 ${n(x)} ${n(y-r)}ZM${n(x)} ${n(y)}L${n(x-r)} ${n(y)}A${r} ${r} 0 0 0 ${n(x)} ${n(y+r)}Z`,{f:'K'}); return this.circ(x,y,r,{f:'none',s:'K',w:4}); }
+  // upright cylinder or thick disc seen from a little above; (x,y) = centre of the top face
+  drum(x,y,rx,h,o={}) { const ry=rx*(o.ky||.28), f=this.c(o.f||'g3'), d=`M${n(x-rx)} ${n(y)}L${n(x-rx)} ${n(y+h)}A${n(rx)} ${n(ry)} 0 0 0 ${n(x+rx)} ${n(y+h)}L${n(x+rx)} ${n(y)}Z`; this.path(d,{f}); this.path(`M${n(x+rx*.35)} ${n(y)}L${n(x+rx*.35)} ${n(y+h+ry*.94)}A${n(rx)} ${n(ry)} 0 0 0 ${n(x+rx)} ${n(y+h)}L${n(x+rx)} ${n(y)}Z`,{f:'#16181D',o:.1}); this.ell(x,y,rx,ry,{f:o.top||mix(f,'#FFFFFF',.35)}); if (o.hole) this.ell(x,y,rx*o.hole,ry*o.hole,{f:mix(f,'#16181D',.35)}); return this; }
   rope(x1,y1,x2,y2,o={}) { return this.line(x1,y1,x2,y2,{s:o.c||'g5',w:o.w||5}); }
   pulley(x,y,r,o={}) { this.circ(x,y,r,{f:'g2',s:'g4',w:6}); this.circ(x,y,r*.62,{f:'g1'}); return this.circ(x,y,7,{f:'g5'}); }
   wheel(x,y,r,o={}) { this.circ(x,y,r,{f:'g5'}); this.circ(x,y,r*.58,{f:'g2'}); return this.circ(x,y,r*.18,{f:'g5'}); }
@@ -136,6 +140,7 @@ export class Fig {
     if (p==='push') { this.circ(8,-132,17,{f:c}); L([[0,-106],[-22,-58]],26); L([[2,-100],[44,-92]],12); L([[-22,-58],[4,-32],[-6,0],[6,0]]); L([[-22,-58],[-40,-26],[-64,-2],[-54,0]]); }
     else if (p==='run') { this.circ(10,-133,17,{f:c}); L([[4,-106],[-6,-62]],25); L([[4,-102],[28,-84],[46,-98]],11); L([[2,-102],[-26,-92],[-38,-70]],11); L([[-6,-62],[24,-44],[14,-10],[26,-8]]); L([[-6,-62],[-20,-34],[-52,-30]]); }
     else if (p==='pull') { this.circ(14,-132,17,{f:c}); L([[6,-106],[-4,-60]],26); L([[2,-102],[-22,-86],[-46,-74]],11); L([[8,-102],[22,-82],[12,-62]],11); L([[-4,-60],[18,-34],[20,0],[30,0]]); L([[-4,-60],[-16,-30],[-38,-4],[-28,0]]); }
+    else if (p==='out'||p==='in') { this.circ(0,-133,17,{f:c}); L([[0,-106],[0,-62]],26); if (p==='out') { L([[-8,-101],[-58,-104]],11); L([[8,-101],[58,-104]],11); } else { L([[-9,-103],[-23,-82],[2,-76]],11); L([[9,-103],[23,-82],[-2,-76]],11); } L([[-6,-62],[-6,0],[-13,0]]); L([[6,-62],[6,0],[13,0]]); }
     else if (p==='sit') { this.circ(0,-112,17,{f:c}); L([[0,-86],[-2,-42]],26); L([[-2,-40],[36,-40],[38,0],[48,0]]); L([[0,-82],[26,-62],[40,-66]],11); }
     else if (p==='up') { this.circ(0,-133,17,{f:c}); L([[0,-106],[0,-62]],26); L([[-4,-104],[-30,-130],[-26,-158]],11); L([[4,-104],[30,-130],[26,-158]],11); L([[-5,-62],[-10,0],[-18,0]]); L([[5,-62],[10,0],[18,0]]); }
     else { this.circ(0,-133,17,{f:c}); L([[0,-106],[0,-62]],26); L([[-10,-104],[-22,-62]],11); L([[10,-104],[22,-62]],11); L([[-6,-62],[-9,0],[-16,0]]); L([[6,-62],[9,0],[16,0]]); } }); }

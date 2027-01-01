@@ -54,7 +54,7 @@ export function render(ch) {
     s.i=i; const id='s'+String(i+1).padStart(2,'0'); let b='', cls='', dark=false;
     if (s.type==='cover') {
       const f=new Fig(1920,1080); s.fig(f); warn.push(...f.warn.map(q=>'cover: '+q)); const [x,y,w,h]=s.board||[120,470,1060,360];
-      b=`${f.html('scene','position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden',`Illustration: ${ch.place}`)}<div class="board" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="numbox"><p class="num">${ch.n}</p></div><div class="names"><p class="hi" lang="hi">${ch.hi}</p><h1>${ch.title}</h1><p class="cl">Class 11 Physics</p></div></div>`;
+      b=`${f.html('scene','position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden',`Illustration: ${ch.place}`)}<div class="board" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="numbox"><p class="num">${ch.n}</p></div><div class="names"><p class="hi" lang="hi">${ch.hi}</p><h1${ch.h1fs?` style="font-size:${ch.h1fs}px"`:''}>${(ch.h1||ch.title).replace(/\|/g,'<br>')}</h1><p class="cl">Class 11 Physics</p></div></div>`;
       cls='scn';
     } else if (s.type==='map') {
       const f=new Fig(1920,600); routeMap(f,main,ch); warn.push(...f.warn.map(q=>'map: '+q));

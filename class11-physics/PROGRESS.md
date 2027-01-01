@@ -10,7 +10,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 | 3 | Motion in a Plane | done | https://claude.ai/artifact/Xnp2SLeRrH6o4awmJrJVo9 |
 | 4 | Laws of Motion | done | https://claude.ai/artifact/VufxvmaaRiZAZgx93dEHUr |
 | 5 | Work, Energy and Power | done | https://claude.ai/artifact/G136C7VySYTCXtEmDkGA5o |
-| 6 | System of Particles and Rotational Motion | to do | |
+| 6 | System of Particles and Rotational Motion | done | https://claude.ai/artifact/FstvjuxkkjwJtS75jjMfwC |
 | 7 | Gravitation | to do | |
 | 8 | Mechanical Properties of Solids | to do | |
 | 9 | Mechanical Properties of Fluids | to do | |
