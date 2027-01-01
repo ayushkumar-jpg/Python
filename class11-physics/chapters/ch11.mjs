@@ -63,7 +63,7 @@ export default {
   map('Eleven stops in the engine shed'),
   split('11.1','From work to heat and back',
     'Rub your hands in winter: your work turns into heat. A steam engine does the reverse. It takes heat and turns a wheel.|**Thermodynamics** studies this trade. It looks at the temperature, pressure and volume of the whole body, never at single molecules.',
-    {un:'It grew up with the steam engine, long before anyone had seen an atom.'},
+    {un:'Heat was once thought to be a fluid, **caloric**. In 1798 Count Rumford saw that boring a cannon gives heat without end. So heat is energy, not a substance.'},
     f=>{ const hnd='M-330 -44H-190Q-120 -52 -70 -40L120 -24Q146 -20 142 -4Q138 8 118 8L-110 26Q-150 34 -330 34Z'; f.osc(34,0,2.4,()=>f.at(500,262,()=>{ f.path(hnd,{f:'g3'}); f.rect(-380,-58,86,106,{f:'g5',r:8}); f.line(-120,-34,-34,-72,{s:'g3',w:30}); })); f.osc(-34,0,2.4,()=>f.at(556,216,()=>f.at(0,0,()=>{ f.path(hnd,{f:'g4'}); f.rect(-380,-58,86,106,{f:'g5',r:8}); },180))); for (const x of [430,528,626]) f.v(x,160,0,-72,'E',null,{w:12}); f.t(528,54,'heat',{s:34,b:true,c:'E'}); f.t(528,374,'you put in work',{s:34,b:true});
       f.line(60,436,996,436,{s:'g2',w:4}); const [a,b]=engine(f,790,660,76,240,190); f.line(700,838,880,838,{s:'g5',w:16}); f.poly([[760,838],[820,838],[800,690],[780,690]],{f:'g4',o:.55}); f.flame((a+b)/2-60,838,1); f.flame((a+b)/2+50,838,1); f.t((a+b)/2,556,'hot steam',{s:32,b:true}); f.t(528,898,'the engine gives out work',{s:34,b:true}); }),
 
@@ -119,7 +119,7 @@ export default {
     'Only 1.7 × 10^5 J does work, about 7%.',{num:[[1e5*1.67,1.7e5,.02],[22.6-1.67,20.9,.002],[1.67/22.6,.07,.06]],chk:'The other 93% pulls the molecules apart. It stays in the steam as internal energy.',es:40,fh:400},
     f=>{ f.rect(0,350,800,50,{f:'g4'}); for (const x of [250,400,550]) f.flame(x,350,.9); f.rect(150,90,500,160,{f:'g1',s:'g4',w:12,r:70}); f.path('M158 176H642V180Q642 242 580 242H220Q158 242 158 180Z',{f:W}); f.rect(520,30,46,64,{f:'g4'}); steam(f,543,22,.5); for (const [x,y] of [[260,214],[330,200],[402,222],[470,204],[546,216]]) f.circ(x,y,8,{f:'P',o:.9}); f.t(340,140,'steam',{s:28,b:true}); f.t(674,212,'1.0 kg',{s:28,b:true,a:'s'}); }),
 
-  wide('11.6','Almost every metal agrees','One mole of atoms, one more kelvin: that costs about 3*R* = 24.9 J, because every atom can swing in three directions.',{topic:'Molar heat capacity of solids'},
+  wide('11.6','Almost every metal agrees','One mole of atoms, one more kelvin: that costs about 3*R* = 24.9 J, because every atom can swing in three directions.',{topic:'Molar specific heat capacity of solids'},
     f=>{ const X=v=>560+v*34; [['lead',26.5],['silver',25.5],['tungsten',24.9],['copper',24.5],['aluminium',24.4],['diamond',6.1]].forEach(([n,v],i)=>{ const y=66+i*78; f.t(440,y,n,{s:32,a:'e'}); f.t(536,y,v.toFixed(1),{s:32,b:true,a:'e'}); f.rect(560,y-26,v*34,52,{f:'E'}); }); f.line(X(24.9),16,X(24.9),498,{s:'K',w:4,d:true}); f.t(X(24.9)+8,528,'3*R*',{s:34,b:true}); f.t(X(6.1)+24,456,'only quantum physics explains this one',{s:28,a:'s'}); f.t(930,576,'heat in joules for one mole and one kelvin',{s:28,b:true}); }),
 
   think('11.6','Both get 10 °C warmer. Which needs more heat?',
@@ -202,7 +202,7 @@ export default {
     f=>{ const a=pv(f,150,60,500,260,[0,6.4],[0,3.9],{xt:[2,5],yt:[1,3],xl:'*V* in L',yl:'*p* in 10^5 Pa'}); f.poly([[2,1],[2,3],[5,3],[5,1]].map(([u,v])=>[a.X(u),a.Y(v)]),{f:'E',o:.28}); a.pts([[2,1],[2,3],[5,3],[5,1],[2,1]],{w:8}); dirv(f,a,[2,3],[3.7,3],15); dirv(f,a,[5,3],[5,1.9],15); dirv(f,a,[5,1],[3.3,1],15); dirv(f,a,[2,1],[2,2.15],15); a.t(3.5,2,'{E:*W*}',{s:42,b:true}); }),
 
   split('11.9','It needs hot and cold',
-    'An engine takes heat {E:*Q*_1} from something hot. Part of it becomes work {E:*W*}. The rest, {E:*Q*_2}, goes to something cold. Then the cycle starts again.|The **efficiency** η is the share that becomes work.',
+    'The gas in an engine, its **working substance**, takes heat {E:*Q*_1} from a **hot reservoir**. Part of it becomes work {E:*W*}. The rest, {E:*Q*_2}, goes to a **cold reservoir**. Then the cycle starts again.|The **efficiency** η is the share that becomes work.',
     {extra:true,topic:'Heat engines',eq:'\\eta=\\frac{\\E W}{\\E{Q_1}}=1-\\frac{\\E{Q_2}}{\\E{Q_1}}',es:54,un:'Here 35 of 100 joules become work, so η = 35%. The widths are drawn to scale.'},
     f=>{ bath(f,228,40,600,120,true,'hot: fire or steam, *T*_1'); flow(f,528,160,528,404,200); flow(f,528,520,528,786,130); f.circ(528,470,116,{f:'P',s:'g4',w:10}); f.t(528,470,'engine',{s:38,b:true}); flow(f,646,470,930,470,70); bath(f,228,790,600,120,false,'cold: air or river, *T*_2'); f.t(404,270,'{E:*Q*_1} = 100 J',{s:36,b:true,a:'e'}); f.t(430,660,'{E:*Q*_2} = 65 J',{s:36,b:true,a:'e'}); f.t(800,400,'{E:*W*} = 35 J',{s:36,b:true}); }),
 
@@ -237,7 +237,7 @@ export default {
     'It depends on the two temperatures, and on nothing else. Sadi Carnot found the limit in 1824. He was 28 years old.',
     f=>{ f.rect(0,700,1056,16,{f:'g4'}); for (let i=0;i<14;i++) f.rect(i*80+6,716,44,20,{f:'g3'}); for (const [x,y,r] of [[944,210,34],[900,168,44],[944,112,50],[860,92,46]]) f.osc(6,3,6,()=>f.circ(x,y,r,{f:'g2'}),r); loco(f,1030,700,.98,'#F9E3AE'); f.tag(528,842,'best possible efficiency: ? %',{s:38}); }),
 
-  wide('11.11','Four moves of a perfect engine','Carnot’s gas goes round in four slow moves. All of them are reversible: two with a body of steady temperature, two inside a coat of wool.',{topic:'The Carnot cycle'},
+  wide('11.11','Four moves of a perfect engine','Carnot’s gas goes round in four slow moves. All of them are reversible: two in touch with a **reservoir** of steady temperature, two inside a coat of wool.',{topic:'The Carnot cycle'},
     f=>{ [[.2,.42,'hot','expands','takes in {E:*Q*_1}'],[.42,.86,'','expands','cools to *T*_2'],[.86,.46,'cold','is squeezed','gives off {E:*Q*_2}'],[.46,.2,'','is squeezed','heats up to *T*_1']].forEach(([a,b,k,t1,t2],i)=>{ const x=336+i*416,w=150,h=270,yb=404; if (!k) coat(f,x,yb,w,h*.94); f.cyl(x,yb,w,h,b,{rod:34}); f.gas(x-w/2+6,yb-h*b+4,w-12,h*b-10,9,8,{seed:4+i*3,T:k==='hot'?3.4:k==='cold'?7:5}); f.line(x-w/2+10,yb-h*a-12,x+w/2-10,yb-h*a-12,{s:'g3',w:5,d:true}); f.v(x+w/2+56,yb-h*a-12,0,-(b-a)*h,'K',null,{w:11}); if (k) { bath(f,x-110,yb+8,220,56,k==='hot',''); f.t(x-52,yb+36,k==='hot'?'*T*_1':'*T*_2',{s:30,b:true}); if (k==='hot') f.v(x+34,yb+52,0,-88,'E',null,{w:18}); else f.v(x+34,yb-34,0,88,'E',null,{w:18}); } f.t(x-150,40,String(i+1),{s:44,b:true}); f.t(x,520,(k?'isothermal: it ':'adiabatic: it ')+t1,{s:30,b:true}); f.t(x,564,t2,{s:30}); }); }),
 
   split('11.11','Carnot’s loop',

@@ -35,7 +35,7 @@ export default {
       fig:f=>{ f.thermo(160,290,210,.7); f.t(160,356,'41 °C',{s:30,b:true}); f.poly([[330,310],[486,310],[460,170],[356,170]],{f:'g4'}); f.rect(382,140,52,34,{f:'g3',r:8}); f.t(408,356,'5 kg',{s:30,b:true}); f.circ(656,214,96,{f:'P',s:'g4',w:8}); for(let i=0;i<12;i++) f.line(656+80*C(i*30),214-80*S(i*30),656+68*C(i*30),214-68*S(i*30),{s:'g4',w:4}); f.line(656,214,656+66*C(18),214-66*S(18),{s:'g5',w:6}); f.circ(656,214,8,{f:'g5'}); f.t(656,356,'12 s',{s:30,b:true}); }},
     {h:'Vectors: size, unit and direction',x:'They add by joining arrows, so 3 units and 4 units can make 5. Or 1, or 7, or anything between.',
       fig:f=>{ f.v(70,320,190,-130,'L','displacement',{at:'m',side:-1,s:28}); f.v(290,96,200,0,'V','velocity',{at:'m',s:28}); f.v(590,60,0,190,'A','acceleration',{at:'m',s:28}); f.v(700,330,-190,0,'F','force',{at:'m',s:28,side:-1}); }}],
-    {topic:'Scalars and vectors',h:400,after:'A direction alone is not enough. Electric current has one, yet it adds like a number, so it is a scalar.'}),
+    {topic:'Scalars and vectors',h:400,after:'The size of a vector is its **magnitude**. A direction alone is not enough: electric current has one, yet it adds like a number, so it is a scalar.'}),
 
   split('3.2.1','A position vector points from the origin to the body',
     'Choose an origin O. The arrow from O to the body is its **position vector**, {L:**r**}.|The body goes from P to P′ along some curve. The straight arrow from P to P′ is its **displacement**. It depends only on the two ends, never on the route.|In print, vectors are bold. By hand, draw a small arrow on top.',

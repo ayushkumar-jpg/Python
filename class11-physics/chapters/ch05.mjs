@@ -167,8 +167,8 @@ export default {
     {h:320,topic:'Conservation of total energy',extra:true,text:'Friction does not destroy energy. Count every form, and the total of an isolated system is always the same.'}),
 
   split('5.10','Power: how fast the work is done',
-    'Two cranes lift equal loads to the same height. They do the same work. One is done in 10 s, the other needs 30 s. The quick one has three times the **power**.|For a force on a moving body, power is the scalar product of force and velocity.',
-    {eq:['\\E P=\\frac{\\E W}{t}=\\frac{\\dd\\E W}{\\dd t}','\\E P=\\F{\\b F}\\cdot\\V{\\b v}'],es:46,un:'Unit: the **watt**. 1 W = 1 J s^-1. One horsepower is 746 W. A **kWh** is energy, not power.'},
+    'Two cranes lift equal loads to the same height: equal work. One needs 10 s, the other 30 s. The quick one has three times the **power**.|Work divided by time is the **average power**. At one moment, the **instantaneous power** is force times velocity, as a scalar product.',
+    {eq:['\\E{P_{\\text{av}}}=\\frac{\\E W}{t}','\\E P=\\frac{\\dd\\E W}{\\dd t}=\\F{\\b F}\\cdot\\V{\\b v}'],es:42,un:'Unit: the **watt**, 1 W = 1 J s^-1. One horsepower is 746 W. A **kWh** is energy, not power.'},
     f=>{ f.ground(820,{h:60}); for (const [x,t,h,n] of [[90,'10 s',300,3],[590,'30 s',100,1]]) { f.rect(x+20,180,22,640,{f:'g4'}); f.rect(x+20,180,300,22,{f:'g4'}); f.line(x+290,202,x+290,400,{s:'g5',w:6}); f.block(x+230,400,120,110,'load',{s:28}); f.line(x+230,820,x+350,820,{s:'g3',w:3}); f.v(x+250,390,0,n===3?-156:-52,'V',null,{w:9}); for (let i=0;i<n;i++) f.rect(x+66,800-i*104-96,110,92,{f:'E',r:6}); f.t(x+121,800-n*104-28,'power',{s:30,b:true,c:'E'}); f.t(x+190,120,t,{s:44,b:true}); } f.dim(480,510,480,820,'{L:*h*}',{s:36}); f.dim(980,510,980,820,'{L:*h*}',{s:36}); }),
 
   ex('5.10','How strong is the ropeway motor?','A 600 kg cabin is pulled up a cable at 30° to the level ground, at a steady 2.5 m s^-1. Friction adds 500 N.|What power must the motor give?',

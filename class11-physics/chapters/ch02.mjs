@@ -30,7 +30,7 @@ export default {
       f.rect(330,700,420,18,{f:'g5'}); for(const x of [352,702]) f.rect(x,718,26,110,{f:'g3'}); f.train(640,700,520,2,{h:110}); f.dim(330,884,750,884,null,{}); f.t(540,848,'200 m bridge',{c:'L',s:28,b:true}); f.dim(126,552,640,552,null,{}); f.t(383,520,'400 m train',{c:'L',s:28,b:true}); f.t(816,792,'its length matters here',{s:28,b:true,a:'s',w:220}); }),
 
   split('2.1','Position needs an origin and a direction',
-    'Choose a point as the **origin**, a line as the axis, and one direction as positive. Then every position is a single signed number, {L:*x*}.|**Path length** adds up every metre travelled. It never decreases.|**Displacement** only compares where you ended with where you began. It can be positive, negative or zero.',
+    'Choose a point as the **origin**, a line as the axis, and one direction as positive. Add a clock, and you have a **frame of reference**. Every position is now a single signed number, {L:*x*}.|**Path length** adds up every metre travelled. It never decreases.|**Displacement** only compares where you ended with where you began. It can be positive, negative or zero.',
     {topic:'Position, path length and displacement',eq:'\\L{\\Delta x}=\\L{x_2}-\\L{x_1}',un:'SI unit m. Displacement is never larger in size than path length.'},
     f=>{ const X=v=>120+v*8.2, y=570; f.line(70,y,986,y,{s:'K',w:5,cap:'butt'}); f.head(1002,y,0,'K',11); for(const v of [0,20,40,60,80,100]) { f.line(X(v),y-12,X(v),y+12,{s:'K',w:4}); f.t(X(v),y+42,String(v),{s:24}); } f.t(980,y+84,'*x* (m)',{s:26,b:true}); f.t(X(0),y+84,'origin O',{s:26});
       f.auto(X(0),y-14,130); f.auto(X(60),y-14,130,{left:true}); f.path(`M${X(0)} ${y-180}Q${X(50)} ${y-290} ${X(100)} ${y-200}`,{s:'g3',w:6,d:true}); f.path(`M${X(100)} ${y-176}Q${X(82)} ${y-126} ${X(66)} ${y-140}`,{s:'g3',w:6,d:true}); f.head(X(62.5),y-145,194,'g3',13); f.t(X(50),y-300,'goes 100 m out, 40 m back',{s:28});
@@ -43,7 +43,7 @@ export default {
       fig:f=>{ const a=f.axes({x:110,y:72,w:620,h:262,xr:[0,20],yr:[0,150],xt:[0,10,20],yt:[50,100,150],xl:'t (s)',yl:'x (m)'}); a.pts([[0,0],[14,100],[20,60]],{c:'L'}); a.seg(0,0,20,60,{c:'V',w:5}); a.dot(20,60,{c:'L'}); a.t(15,22,'slope = average velocity',{c:'V',s:24,b:true}); }}],
     {topic:'Average speed and average velocity',h:425}),
 
-  wide('2.1','Read a position graph like a sentence','The {V:slope} of the {L:*x*}–*t* graph is the velocity. Steeper means faster. Downhill means coming back.',{topic:'Position–time graphs'},
+  wide('2.1','Read a position graph like a sentence','The {V:slope} of the {L:*x*}–*t* graph is the velocity. Straight means **uniform motion**, steeper means faster, downhill means coming back.',{topic:'Position–time graphs'},
     f=>{ const a=f.axes({x:220,y:150,w:1440,h:340,xr:[0,60],yr:[0,350],xt:[10,20,30,40,50,60],yt:[100,200,300],xl:'t (s)',yl:'x (m)',yc:'L'}); const g=t=>t<10?50:t<20?50+.5*(t-10)**2:t<35?100+10*(t-20):t<45?300-.5*(45-t)**2:t<50?300-.8*(t-45)**2:280-8*(t-50); a.fn(g,{c:'L',k:240,w:9}); for (const t of [10,20,35,45]) f.line(a.X(t),40,a.X(t),490,{s:'g3',w:3,d:true});
       [[5,'parked','slope zero'],[15,'speeding up','slope growing'],[27.5,'steady','slope constant'],[40,'slowing down','slope shrinking'],[52.5,'coming back','slope negative']].forEach(([t,p,q])=>{ f.t(a.X(t),48,p,{s:30,b:true}); f.t(a.X(t),88,`{V:${q}}`,{s:26}); }); }),
 

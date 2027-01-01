@@ -52,7 +52,7 @@ export default {
       for (const p of [[[838,400],[590,290],[560,490]],[[820,292],[640,200],[690,370]],[[820,508],[640,600],[610,400]],[[510,420],[560,250],[720,310]],[[560,590],[700,480],[720,620]]]) f.move(rel([...p,p[0]]),p[0][0]%7/3+2.6,()=>f.circ(...p[0],15,{f:'g4'}));
       for (const [x,y,a] of [[862,300,-14],[880,400,0],[862,500,14]]) f.v(x,y,84*C(a),84*S(a),'F',null,{w:14}); f.t(706,752,'every hit pushes the rubber a little',{s:32,b:true}); f.t(706,808,'all the hits together: {F:pressure}',{s:32,b:true}); }),
 
-  wide('12.2','From a bold idea to proof','For two thousand years atoms were only an idea. Chemistry made them likely, and a dancing grain of dust proved them.',{topic:'Molecular nature of matter'},
+  wide('12.2','From a bold idea to proof','The **atomic hypothesis** is over 2000 years old. Chemistry made it likely. A dancing grain of dust proved it.',{topic:'Molecular nature of matter'},
     f=>{ const X=i=>268+i*277, y=336; f.line(X(0),y,X(5),y,{s:'K',w:8});
       [['ancient times','Kanada, Democritus','matter has<br>smallest parts',x=>{ f.circ(x,136,66,{f:'g2',s:'g4',w:5}); f.line(x,60,x,212,{s:'g1',w:10}); f.line(x-76,136,x+76,136,{s:'g1',w:10}); }],
        ['1662','Boyle','the first gas law:<br>air pushes back',x=>{ f.cyl(x,206,120,140,.5,{rod:30}); f.gas(x-54,140,108,62,7,8,{seed:2,T:4}); }],
@@ -79,8 +79,8 @@ export default {
     f=>{ const row=(y,d,l,t)=>{ for (const s of [-1,1]) f.circ(528+s*d/2,y,74,{f:'g2',s:'g4',w:5}); if (l) for (const s of [-1,1]) f.v(528+s*d/2,y,s*l,0,'F',null,{w:16}); for (const s of [-1,1]) f.circ(528+s*d/2,y,9,{f:'K'}); f.t(528,y+116,t,{s:34,b:true}); }; row(120,112,190,'squeezed: they {F:push}'); row(420,176,-76,'a little apart: they {F:pull}'); row(720,640,0,'far apart: nothing'); }),
 
   split('12.2','Whole numbers gave it away',
-    'Two litres of hydrogen and one litre of oxygen make exactly two litres of steam. Gases always react in whole numbers.|Avogadro saw the reason: **equal volumes hold equal numbers of molecules**, if temperature and pressure are the same.',
-    {un:'Weights tell the same story. Elements combine in fixed amounts, because atoms only come whole.'},
+    'Two litres of hydrogen and one litre of oxygen make exactly two litres of steam. Gases always react in whole numbers: **Gay-Lussac’s law**.|Avogadro saw the reason: **equal volumes hold equal numbers of molecules**, if temperature and pressure are the same.',
+    {un:'Weights tell the same story. Elements combine in fixed amounts, because atoms only come whole: **Dalton’s atomic theory**.'},
     f=>{ const P=[[62,62,20],[150,104,-35],[74,160,60]], b=(x,y,k)=>{ box(f,x,y,214,214); for (const [u,v,a] of P) { if (k==='h') dumb(f,x+u,y+v,30,15,a,'g3'); else if (k==='o') dumb(f,x+u,y+v,44,23,a,'g5'); else water(f,x+u,y+v,.58,a); } }; b(110,70,'h'); b(346,70,'h'); f.t(632,177,'+',{s:72,b:true}); b(704,70,'o'); f.t(335,330,'2 L hydrogen',{s:34,b:true}); f.t(811,330,'1 L oxygen',{s:34,b:true}); f.v(528,388,0,100,'K',null,{w:15}); b(302,530,'w'); b(540,530,'w'); f.t(528,790,'2 L steam',{s:34,b:true}); f.t(528,866,'the same number of molecules in every litre',{s:30}); }),
 
   split('12.2','A grain that never rests',
@@ -185,9 +185,9 @@ export default {
     f=>{ const c=[520,520]; f.v(c[0],c[1]-60,0,-320,'V',null,{w:13}); f.v(c[0]+190,c[1],250,0,'V',null,{w:13}); f.v(c[0]-46,c[1]+40,-230,200,'V',null,{w:13}); f.line(c[0]-130,c[1],c[0]+130,c[1],{s:'g3',w:24}); f.circ(c[0]-130,c[1],72,{f:'g4'}); f.circ(c[0]+130,c[1],72,{f:'g4'}); curl(f,c[0],c[1]-210,84,0,10); curl(f,c[0]+300,c[1],76,90,10); curl(f,c[0]-176,c[1]+153,80,-131,10); }),
 
   cards('12.5','Three ways to hold energy',[
-    {h:'Travel: 3',x:'Along *x*, *y* and *z*. Every molecule can do that.',fig:f=>{ f.v(266,170,120,0,'V','*x*',{w:11,s:36}); f.v(266,170,0,-112,'V','*y*',{w:11,s:36}); f.v(266,170,-92,80,'V','*z*',{w:11,s:36}); f.circ(266,170,30,{f:'g4'}); }},
-    {h:'Turn: 2 or 3',x:'Two atoms in a line can turn about two axes, a bent molecule about three.',fig:f=>{ f.spin(266,165,6,()=>dumb(f,266,165,150,36)); f.arc(266,165,138,20,82,'V',{w:10}); f.arc(266,165,138,200,262,'V',{w:10}); }},
-    {h:'Vibrate: 2 for each kind',x:'The motion holds energy, and so does the stretched spring. That makes two.',fig:f=>{ const N=Array.from({length:25},(_,i)=>`${(1+.2*C(i*15)).toFixed(3)} 1`); f.at(266,165,()=>{ f.anim('scale',N,1.3,()=>f.spring(-76,0,76,0,{n:6,a:20,lead:8}),'transform="scale(1.2 1)"'); f.osc(-15.2,0,1.3,()=>f.circ(-112,0,36,{f:'g4'})); f.osc(15.2,0,1.3,()=>f.circ(112,0,36,{f:'g4'})); }); }}],
+    {h:'Travel: 3',x:'**Translational**: along *x*, *y* and *z*. Every molecule can do that.',fig:f=>{ f.v(266,170,120,0,'V','*x*',{w:11,s:36}); f.v(266,170,0,-112,'V','*y*',{w:11,s:36}); f.v(266,170,-92,80,'V','*z*',{w:11,s:36}); f.circ(266,170,30,{f:'g4'}); }},
+    {h:'Turn: 2 or 3',x:'**Rotational**: two atoms in a line can turn about two axes, a bent molecule about three.',fig:f=>{ f.spin(266,165,6,()=>dumb(f,266,165,150,36)); f.arc(266,165,138,20,82,'V',{w:10}); f.arc(266,165,138,200,262,'V',{w:10}); }},
+    {h:'Vibrate: 2 for each kind',x:'**Vibrational**: the motion holds energy, and so does the stretched spring. That makes two.',fig:f=>{ const N=Array.from({length:25},(_,i)=>`${(1+.2*C(i*15)).toFixed(3)} 1`); f.at(266,165,()=>{ f.anim('scale',N,1.3,()=>f.spring(-76,0,76,0,{n:6,a:20,lead:8}),'transform="scale(1.2 1)"'); f.osc(-15.2,0,1.3,()=>f.circ(-112,0,36,{f:'g4'})); f.osc(15.2,0,1.3,()=>f.circ(112,0,36,{f:'g4'})); }); }}],
     {h:330,topic:'Degrees of freedom',after:'Each way counts as one **degree of freedom**. We draw each one as a cup.'}),
 
   law('12.5','Law of equipartition of energy','In equilibrium every degree of freedom holds the same share of energy.',

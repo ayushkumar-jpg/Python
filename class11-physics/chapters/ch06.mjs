@@ -33,13 +33,13 @@ export default {
     f=>{ const P=[[0,-200],[190,-150],[230,10],[120,170],[-60,210],[-230,120],[-200,-90],[-20,-20],[90,20],[-100,70],[40,-110]]; f.at(528,420,()=>f.spin(0,0,24,()=>{ f.path('M-30 -290C150 -300 330 -160 310 40S150 290 -60 300S-330 180 -310 -20S-170 -280 -30 -290Z',{f:'g2',s:'g3',w:5}); f.line(190,-150,-230,120,{s:'L',w:9}); P.forEach(([x,y],i)=>f.circ(x,y,i===1||i===5?20:13,{f:i===1||i===5?'L':'g4'})); })); f.t(528,820,'Turn it, throw it, roll it.<br>The blue distance never changes.',{s:30,b:true}); }),
 
   cards('6.1.1','What can a rigid body do?',[
-    {h:'Translate',x:'At any instant every particle has the same velocity.',
+    {h:'Translate',x:'**Pure translation**: at any instant every particle has the same velocity.',
       fig:f=>{ f.poly([[20,300],[372,300],[372,110]],{f:'g1'}); f.line(20,300,372,110,{s:'g4',w:5}); f.at(232,185,()=>{ f.block(-62,-84,124,84); for (const [x,y] of [[-34,-66],[6,-44],[40,-22]]) { f.v(x,y,-92,0,'V',null,{w:7}); f.circ(x,y,7,{f:'g5'}); } },-28.4); }},
     {h:'Rotate about a fixed axis',x:'The axis stays still. Every particle goes round it in a circle.',
       fig:f=>{ const c=[196,178]; f.circ(...c,128,{f:'g2',s:'g3',w:5}); for (const r of [44,86]) f.circ(...c,r,{f:'none',s:'g3',w:3,d:true}); [44,86,128].forEach(r=>{ const x=c[0]+r*C(14), y=c[1]-r*S(14); va(f,x,y,r*.95,104,'V',null,{w:7}); f.circ(x,y,8,{f:'g5'}); }); f.circ(...c,12,{f:'K'}); }},
     {h:'Do both at once',x:'A rolling wheel moves along and turns at the same time.',
       fig:f=>{ f.poly([[20,300],[372,300],[372,110]],{f:'g1'}); f.line(20,300,372,110,{s:'g4',w:5}); const x=262-58*S(28.4), y=169.4-58*C(28.4); f.circ(x,y,58,{f:'g2',s:'g3',w:5}); f.line(x,y,x+40,y-30,{s:'g3',w:5}); f.circ(x,y,8,{f:'g5'}); va(f,x,y,132,208.4,'V',null,{w:8}); f.arc(x,y,82,20,118,'V',{w:7}); }},
-    {h:'Turn about a fixed point',x:'A top: only its tip stays put. The axis itself swings round.',
+    {h:'Turn about a fixed point',x:'A top: only its tip stays put. The axis itself swings round. This is **precession**.',
       fig:f=>{ f.ground(300,{h:30}); f.ell(196,140,58,17,{f:'none',s:'g3',w:4,d:true}); f.line(196,300,196,70,{s:'g3',w:3,d:true}); f.at(196,300,()=>{ f.line(0,-100,0,-168,{s:'g5',w:10}); f.path('M0 0L-76 -92Q-70 -122 0 -122T76 -92Z',{f:'g3'}); f.path('M-76 -92Q-70 -122 0 -122T76 -92Q40 -80 0 -80T-76 -92Z',{f:'#D8432F'}); },20); f.arc(196,140,58,200,330,'V',{ky:.3,w:6}); }}],
     {h:330,after:'A body that is pinned or pivoted can only rotate. A free body can translate, or translate and rotate together.'}),
 
@@ -68,7 +68,7 @@ export default {
     'At (1.2 m, 1.5 m), measured from the 2.0 kg corner',{num:[[12/10,1.2],[15/10,1.5]],chk:'Inside the triangle, and pulled towards the heaviest corner.',fh:450},
     f=>{ const o=[250,350]; f.poly([o,[650,350],[250,50]],{f:'P',s:'g3',w:8}); f.line(370,350,370,200,{s:'g3',w:3,d:true}); f.line(250,200,370,200,{s:'g3',w:3,d:true}); f.ball(...o,26); f.ball(650,350,31); f.ball(250,50,38); f.t(196,306,'2.0 kg',{s:28,b:true}); f.t(704,300,'3.0 kg',{s:28,b:true}); f.t(354,50,'5.0 kg',{s:28,b:true}); f.com(370,200,20); f.dim(250,402,650,402,'4.0 m',{side:-1,s:28}); f.dim(120,50,120,350,'3.0 m',{side:-1,s:28,off:4}); }),
 
-  steps('6.3','Inside forces cannot move the centre of mass',[['M\\L{\\b R}=m_1\\L{\\b r_1}+m_2\\L{\\b r_2}+\\dots','Start from the definition.'],['M\\V{\\b V}=m_1\\V{\\b v_1}+m_2\\V{\\b v_2}+\\dots','Differentiate once: velocities.'],['M\\A{\\b A}=m_1\\A{\\b a_1}+m_2\\A{\\b a_2}+\\dots','Differentiate again: accelerations.'],['M\\A{\\b A}=\\F{\\b F_1}+\\F{\\b F_2}+\\dots','The second law for each particle.'],['M\\A{\\b A}=\\F{\\b F_{\\text{ext}}}','Forces inside come in opposite pairs and add to zero.','res']],{ew:600,es:44},
+  steps('6.3','Inside forces cannot move the centre of mass',[['M\\L{\\b R}=m_1\\L{\\b r_1}+m_2\\L{\\b r_2}+\\dots','Start from the definition.'],['M\\V{\\b V}=m_1\\V{\\b v_1}+m_2\\V{\\b v_2}+\\dots','Differentiate once: velocities.'],['M\\A{\\b A}=m_1\\A{\\b a_1}+m_2\\A{\\b a_2}+\\dots','Differentiate again: accelerations.'],['M\\A{\\b A}=\\F{\\b F_1}+\\F{\\b F_2}+\\dots','The second law for each particle.'],['M\\A{\\b A}=\\F{\\b F_{\\text{ext}}}','Forces inside come in opposite pairs and add to zero. Only the **external** forces are left.','res']],{ew:600,es:44},
     f=>{ f.ell(320,370,276,290,{f:'P',s:'g4',w:4,d:true}); const P=[[190,230],[440,200],[470,470],[210,530]]; for (const [a,b] of [[0,1],[1,2],[2,3],[3,0],[0,2]]) { const [x1,y1]=P[a],[x2,y2]=P[b],L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L; f.v(x1+ux*36,y1+uy*36,ux*62,uy*62,'F',null,{w:6}); f.v(x2-ux*36,y2-uy*36,-ux*62,-uy*62,'F',null,{w:6}); } P.forEach(p=>f.ball(...p,34)); f.com(320,350,20); f.t(320,760,'the small pushes inside<br>cancel in pairs',{s:30,b:true}); }),
 
   wide('6.3','A firework bursts. Its centre~of mass does not notice','The burst is an inside force. Gravity is still the only push from outside, so the centre of mass keeps to the old parabola until the first piece lands.',{topic:'Motion of centre of mass'},
@@ -85,7 +85,7 @@ export default {
     f=>{ const scene=(x,y,g)=>{ f.rect(0,y+34,800,50,{f:'#CFE3EE'}); f.path(`M${x-24} ${y}L${x+354} ${y}L${x+318} ${y+66}L${x+14} ${y+66}Z`,{f:'g3'}); f.person(g,y,112); f.com(360,y+24,16); }; f.line(360,14,360,410,{s:'g3',w:3,d:true}); scene(250,128,250); scene(140,340,470); f.t(700,74,'before',{s:28,b:true}); f.t(700,286,'after',{s:28,b:true}); f.line(226,128,226,262,{s:'g3',w:3,d:true}); f.line(116,262,116,340,{s:'g3',w:3,d:true}); f.dim(116,254,226,254,'1.0 m',{s:28,side:1}); }),
 
   split('6.5.1','The vector product points sideways',
-    'The scalar product gave a number. The **vector product** gives a new vector, at right angles to both.|Its size is the area of the parallelogram they span.|For its direction use the **right-hand rule**: curl your fingers from **a** to **b**, and your thumb points along **a** × **b**.',
+    'The scalar product gave a number. The **vector product** gives a new vector, at right angles to both.|Its size is the area of the parallelogram they span.|For its direction use the **right-hand rule**: curl your fingers from **a** to **b**, and your thumb points along **a** × **b**. A screw turned that way moves the same way.',
     {also:['6.5'],eq:'|\\b a\\times\\b b|=ab\\sin\\theta',un:'Parallel vectors give zero. Swap the order and the arrow flips.'},
     f=>{ const o=[330,580],a=[410,72],b=[200,-176]; f.poly([o,[o[0]+a[0],o[1]+a[1]],[o[0]+a[0]+b[0],o[1]+a[1]+b[1]],[o[0]+b[0],o[1]+b[1]]],{f:'Y',o:.5}); f.v(...o,0,214,'g3',null,{w:9,d:true}); f.t(354,800,'**b** × **a**',{s:36,a:'s',c:'S'}); f.v(...o,...b,'g3','**b**',{w:11,s:42,at:'m',dx:-14,dy:-8}); f.v(...o,...a,'g4','**a**',{w:11,s:42,at:'m',side:-1}); f.arc(...o,172,-17,58,'K',{ky:.5,w:6}); f.t(556,548,'θ',{s:36}); f.v(...o,0,-410,'K','**a** × **b**',{w:14,s:42}); f.t(752,536,'area = *ab* sin θ',{s:32,b:true}); }),
 
@@ -139,13 +139,13 @@ export default {
   steps('6.7.2','Torque is the rate of change of angular momentum',[['\\frac{\\dd\\V{\\b l}}{\\dd t}=\\frac{\\dd\\L{\\b r}}{\\dd t}\\times\\V{\\b p}+\\L{\\b r}\\times\\frac{\\dd\\V{\\b p}}{\\dd t}','The product rule.'],['\\V{\\b v}\\times m\\V{\\b v}=0','The first part vanishes: **v** and **p** are parallel.'],['\\frac{\\dd\\V{\\b l}}{\\dd t}=\\L{\\b r}\\times\\F{\\b F}=\\F{\\g\\tau}','The second law does the rest.','res'],['\\frac{\\dd\\V{\\b L}}{\\dd t}=\\F{\\g\\tau_{\\text{ext}}}','A whole system: torques from inside cancel in pairs.','res'],['\\F{\\g\\tau_{\\text{ext}}}=0\\;\\Rightarrow\\;\\V{\\b L}=\\text{constant}','No outside torque: angular momentum is conserved.']],{ew:760,es:42}),
 
   cards('6.8','Equilibrium needs two zeros, not one',[
-    {h:'Forces balance, torques balance',eq:'\\sum\\F{\\b F}=0,\\;\\;\\sum\\F{\\g\\tau}=0',x:'**Equilibrium.** It neither speeds off nor starts to turn.',
+    {h:'Forces balance, torques balance',eq:'\\sum\\F{\\b F}=0,\\;\\;\\sum\\F{\\g\\tau}=0',x:'**Mechanical equilibrium.** It neither speeds off nor starts to turn.',
       fig:f=>{ f.rect(66,150,400,26,{f:'g3',r:6}); f.v(110,262,0,-82,'F',null,{w:11}); f.v(422,262,0,-82,'F',null,{w:11}); f.v(266,180,0,120,'F',null,{w:15}); f.com(266,163,15); }},
     {h:'Only the forces balance',eq:'\\sum\\F{\\b F}=0,\\;\\;\\sum\\F{\\g\\tau}\\ne 0',x:'A **couple**: equal, opposite, not in line. It turns on the spot, like a tap.',
       fig:f=>{ f.circ(266,165,108,{f:'none',s:'g3',w:24}); f.line(168,165,364,165,{s:'g3',w:16}); f.circ(266,165,24,{f:'g4'}); f.v(394,220,0,-120,'F',null,{w:12}); f.v(138,110,0,120,'F',null,{w:12}); f.arc(266,165,62,-60,60,'K',{w:6}); }},
     {h:'Only the torques balance',eq:'\\sum\\F{\\b F}\\ne 0,\\;\\;\\sum\\F{\\g\\tau}=0',x:'It does not turn, but it does not stay either.',
       fig:f=>{ f.rect(66,170,400,26,{f:'g3',r:6}); f.v(110,288,0,-86,'F',null,{w:11}); f.v(422,288,0,-86,'F',null,{w:11}); f.v(266,164,0,-112,'V',null,{w:11}); f.com(266,183,15); }}],
-    {h:330,es:38}),
+    {h:330,es:38,after:'No net force: **translational equilibrium**. No net torque: **rotational equilibrium**. Only one of the two: **partial equilibrium**.'}),
 
   split('6.8.1','The principle of moments',
     'A light beam rests level on a support, the **fulcrum**, when the torques on the two sides are equal and opposite.|A lever works the same way. A small **effort** far out holds a big **load** close in. The ratio of load to effort is the **mechanical advantage**.',

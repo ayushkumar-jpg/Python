@@ -114,7 +114,7 @@ export default {
     f=>{ rail(f,360,0,800); wagon(f,90,360,300,140,'2000 kg'); f.v(130,140,170,0,'V','3.0 m s^-1',{s:30}); f.spring(480,290,664,290,{n:7,a:22}); f.rect(468,262,14,56,{f:'g5'}); f.rect(664,200,40,160,{f:'g4'}); f.v(486,236,-90,0,'F','force',{at:'m',s:30,side:-1,w:10}); f.dim(482,410,612,410,'0.60 m',{side:-1,s:28}); }),
 
   split('4.5','Impulse: a huge~force for a tiny time',
-    'When bat meets ball, the force is huge, lasts a few milliseconds and changes all the time. It is hard to measure.|Its total effect is easy to measure: the change in momentum. Force × time is called the **impulse**.|On a force–time graph, the impulse is the **area** under the curve.',
+    'When bat meets ball, the force is huge, lasts a few milliseconds and changes all the time. Such an **impulsive force** is hard to measure.|Its total effect is easy to measure: the change in momentum. Force × time is called the **impulse**.|On a force–time graph, the impulse is the **area** under the curve.',
     {topic:'Impulse',eq:'\\F F\\,\\Delta t=\\V{\\Delta p}',un:'Unit: N s, which is the same as kg m s^-1. {F:*F*} is the average force.'},
     f=>{ const a=f.axes({x:150,y:110,w:800,h:600,xr:[0,3],yr:[0,9],xt:[1,2,3],yt:[2,4,6,8],xl:'t (ms)',yl:'F (kN)',yc:'F'}); const g=t=>t<.5||t>2.5?0:8*Math.sin(Math.PI*(t-.5)/2)**2; a.area(g,{from:.5,to:2.5,c:'V',o:.28}); a.fn(g,{c:'F',from:.5,to:2.5,w:10}); a.seg(.5,4,2.5,4,{c:'F',d:true}); a.t(1.5,2.2,'area = Δ*p*',{s:36,b:true,c:'V'}); a.t(2.52,4.4,'average',{s:28,c:'F',b:true}); a.t(2.3,7.6,'the bat’s push',{s:28,c:'F',b:true}); }),
 
@@ -159,7 +159,7 @@ export default {
     {h:360,topic:'Recoil',after:'Start from rest and the total is zero. So afterwards {V:**p**}_1 = −{V:**p**}_2, and the heavier part moves more slowly.'}),
 
   split('4.8','Equilibrium: the forces add up to zero',
-    'A particle is in **equilibrium** when the net force on it is zero. It is then at rest, or moves at a steady velocity.|**Two forces** must be equal and opposite.|**Three forces** must close a triangle when you draw them head to tail. Any two add up to the opposite of the third.',
+    'A particle is in **equilibrium** when the net force on it is zero. It is then at rest, or moves at a steady velocity.|**Two forces** must be equal and opposite.|**Three concurrent forces**, all through one point, must close a triangle when you draw them head to tail. Any two add up to the opposite of the third.',
     {eq:'\\F{\\b F_1}+\\F{\\b F_2}+\\F{\\b F_3}=0',es:48,un:'It holds along each axis separately: the *x* parts add up to 0, and so do the *y* parts.'},
     f=>{ const k=[300,360],W=250,a=150,b=50; const F1=W*C(b)/S(a-b)*1, F2=W*Math.abs(C(a))/S(a-b); const A=[F1,a],B=[F2,b]; f.hatch(40,60,1016,60,-1); const up=(p,d)=>{ const t=(p[1]-60)/S(d); return [p[0]+t*C(d),60]; }; f.rope(...k,...up(k,a>90?118:a)); f.rope(...k,...up(k,52)); f.rope(...k,300,520); f.block(235,520,130,110,'load',{s:28});
       const a1=118,a2=52,d=S(a1-a2),T1=W*C(a2)/d,T2=W*Math.abs(C(a1))/d; va(f,...k,T1,a1,'F','**F**_1',{s:32,w:11,at:'m'}); va(f,...k,T2,a2,'F','**F**_2',{s:32,w:11,at:'m',side:-1}); f.v(...k,0,150,'F',null,{w:11}); f.t(338,450,'{F:**F**_3}',{s:32,b:true,a:'s'}); f.circ(...k,12,{f:'K'});
@@ -182,7 +182,7 @@ export default {
     {h:320,text:'Weight acts from a distance. These four need touch. Deep down they all come from electrical forces between atoms.'}),
 
   split('4.9.1','Friction matches~you, then gives up',
-    'Push a heavy crate gently. It stays, because **static friction** matches your push exactly.|Push harder, and friction matches you again, but only up to a limit. Then the crate slips.|Once it slides, **kinetic friction** takes over. It is a little smaller and hardly depends on the speed.',
+    'Push a heavy crate gently. It stays, because **static friction** matches your push exactly.|Push harder, and friction matches you again, but only up to a limit, the **limiting friction**. Then the crate slips.|Once it slides, **kinetic friction** takes over. It is a little smaller and hardly depends on the speed.',
     {topic:'Static and kinetic friction',eq:['\\F{f_s}\\le\\mu_s\\F N','\\F{f_k}=\\mu_k\\F N'],es:46,un:'μ_s and μ_k are plain numbers that depend on the two surfaces. Usually μ_k < μ_s.'},
     f=>{ const a=f.axes({x:150,y:170,w:800,h:520,xr:[0,10],yr:[0,7],xl:'your push',yl:'friction',xc:'F',yc:'F',grid:false}); a.seg(0,5.4,5.4,5.4); a.seg(5.4,0,5.4,5.4); a.pts([[0,0],[5.4,5.4]],{c:'F',w:10}); a.pts([[5.4,5.4],[5.55,4.1]],{c:'F',w:6,d:true}); a.pts([[5.55,4.1],[9.6,4.1]],{c:'F',w:10}); a.dot(5.4,5.4,{c:'F',r:13}); a.t(5.4,5.4,'the limit, {F:μ_s*N*}',{dy:-40,s:32,b:true}); a.t(7.7,4.1,'sliding, {F:μ_k*N*}',{dy:-36,s:32,b:true}); a.t(2.9,1.4,'at rest:<br>friction = push',{s:28,dx:60}); a.t(7.7,1.4,'it slides',{s:28}); f.block(640,50,90,76); f.line(520,126,850,126,{s:'g4',w:5}); f.v(734,86,96,0,'F','push',{w:9,s:28}); f.v(636,110,-96,0,'F','friction',{w:9,s:28}); }),
 
