@@ -10,6 +10,7 @@ const rad = d => d*Math.PI/180;
 
 // light markup -> HTML:  *x* italic  **F** bold  _{i} ^{-1} scripts  {V:v} quantity colour  -> arrow
 export function mk(s) {
+  if (s!==null && typeof s==='object') throw new Error('text expected, got an object: '+JSON.stringify(s).slice(0,120));
   if (s==null) return '';
   s = String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/<(?!\/?(?:b|i|u|sup|sub|br|span|a)\b)/g,'&lt;');
   // keep a number with its unit, and the parts of a unit together
