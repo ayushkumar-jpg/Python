@@ -15,7 +15,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 | 8 | Mechanical Properties of Solids | done | https://claude.ai/artifact/25B9qk2TiKmbzUYHx8a3c9 |
 | 9 | Mechanical Properties of Fluids | done | https://claude.ai/artifact/4oQE77LzyPBYKXFscRKLx9 |
 | 10 | Thermal Properties of Matter | done | https://claude.ai/artifact/MaFWRy42NM18DRQFZecXw2 |
-| 11 | Thermodynamics | to do | |
+| 11 | Thermodynamics | done | https://claude.ai/artifact/CojW4ByDAXuXDTdUfG2CwR |
 | 12 | Kinetic Theory | to do | |
 | 13 | Oscillations | to do | |
 | 14 | Waves | to do | |
