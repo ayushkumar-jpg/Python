@@ -11,6 +11,8 @@ export const cover = (fig,board) => S('cover',null,{fig,board});
 export const map = (title,note) => S('map',null,{title,note});
 // picture right, words left, formula box bottom left
 export const split = (sec,title,text,o,fig) => S('split',sec,{title,text,...(typeof o==='function'?{fig:o}:{...o,fig})});
+// prediction question; the answer shows on a click
+export const think = (sec,title,text,ans,fig) => S('think',sec,{title,text,ans,fig});
 // wide picture under the title
 export const wide = (sec,title,text,o,fig) => S('wide',sec,{title,text,...(typeof o==='function'?{fig:o}:{...o,fig})});
 // derivation: [tex, why, 'res'?]
@@ -34,11 +36,11 @@ const txt = (t,cls='tx') => arr(t).map(p => Array.isArray(p) ? `<ul>${p.map(q=>`
 const parse = t => { if (typeof t!=='string') return arr(t); const o=[]; for (const p of t.split('|').map(s=>s.trim()).filter(Boolean)) { if (p.startsWith('- ')) { if (!Array.isArray(o.at(-1))) o.push([]); o.at(-1).push(p.slice(2)); } else o.push(p); } return o; };
 
 export function render(ch) {
-  const names = new Map(ch.toc.map(([k,v])=>[k,v])), out=[], warn=[]; let exN=0;
+  const names = new Map(ch.toc.map(([k,v,sh])=>[k,sh||v])), out=[], warn=[]; let exN=0;
   const tint = ch.tint, total = ch.slides.length;
-  const first = {}; ch.slides.forEach((s,i)=>{ const k=s.sec&&/^\d/.test(s.sec)?s.sec.split('.').slice(0,2).join('.'):null; if (k&&first[k]==null) first[k]=i; });
+  const first = {}; ch.slides.forEach((s,i)=>{ const k=s.sec&&s.type!=='think'&&/^\d/.test(s.sec)?s.sec.split('.').slice(0,2).join('.'):null; if (k&&first[k]==null) first[k]=i; });
   const main = ch.toc.filter(([k])=>k.split('.').length===2);
-  for (const [k] of ch.toc) { const hit=ch.slides.some(s=>s.sec===k||(s.also||[]).includes(k)||(k.split('.').length===2&&s.sec&&s.sec.startsWith(k+'.'))); if (!hit) warn.push(`NO SLIDE for section ${k} ${names.get(k)}`); }
+  for (const [k] of ch.toc) { const hit=ch.slides.some(s=>s.type!=='think'&&(s.sec===k||(s.also||[]).includes(k)||(k.split('.').length===2&&s.sec&&s.sec.startsWith(k+'.')))); if (!hit) warn.push(`NO SLIDE for section ${k} ${names.get(k)}`); }
   const track = (i,dark) => { const X=j=>26+j/(total-1)*848, c=dark?'#FCFCFA':'#16181D', g=dark?mix(ch.deep,'#FCFCFA',.35):'#CFD0CA', x=X(i);
     let s=`<line x1="6" y1="16" x2="894" y2="16" stroke="${g}" stroke-width="4"/><line x1="6" y1="16" x2="${x.toFixed(1)}" y2="16" stroke="${c}" stroke-width="4"/>`;
     for (const [k] of main) if (first[k]!=null) { const q=X(first[k]); s+=`<circle cx="${q.toFixed(1)}" cy="16" r="6" fill="${q<=x?c:(dark?ch.deep:'#FCFCFA')}" stroke="${q<=x?c:g}" stroke-width="3"/>`; }
@@ -56,9 +58,11 @@ export function render(ch) {
       cls='scn';
     } else if (s.type==='map') {
       const f=new Fig(1920,600); routeMap(f,main,ch); warn.push(...f.warn.map(q=>'map: '+q));
-      b=`<div class="full"><div class="head"><p class="plate">Ch ${ch.n}</p><p class="topic">${ch.place}</p></div><h2>${mk(s.title||`${main.length} stops in this chapter`)}</h2></div>${f.html('field',"left:0;top:250px;width:1920px;height:600px",`Route map of the ${main.length} sections`)}<div style="position:absolute;left:128px;top:880px;width:1664px;height:60px;display:flex;align-items:center;gap:40px">${[['L','position, length'],['V','velocity, momentum'],['A','acceleration'],['F','force, pressure'],['E','energy, work, heat']].map(([k,t])=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:30px;height:30px;border-radius:50%;background:${LIGHT[k]}"></div><p style="font-size:26px;line-height:1.3;font-weight:600" class="c${k}">${t}</p></div>`).join('')}</div>${foot(i)}`;
+      b=`<div class="full"><div class="head"><p class="plate">Ch ${ch.n}</p><p class="topic">${ch.place}</p></div><h2>${mk(s.title||`${main.length} stops in this chapter`)}</h2></div>${f.html('field',"left:0;top:250px;width:1920px;height:600px",`Route map of the ${main.length} sections`)}<div style="position:absolute;left:128px;top:880px;width:1664px;height:60px;display:flex;align-items:center;gap:36px"><p style="font-size:26px;line-height:1.3;font-weight:600">Colour code</p>${[['L','position, length'],['V','velocity, momentum'],['A','acceleration'],['F','force, pressure'],['E','energy, work, heat']].map(([k,t])=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:30px;height:30px;border-radius:50%;background:${LIGHT[k]}"></div><p style="font-size:26px;line-height:1.3;font-weight:600" class="c${k}">${t}</p></div>`).join('')}</div>${foot(i)}`;
     } else if (s.type==='split') {
       b=`<div class="col">${head(s)}<h2>${mk(s.title)}</h2>${txt(parse(s.text))}${box(s)}</div>${picture(s,1056,944,'field')}${foot(i)}`;
+    } else if (s.type==='think') {
+      b=`<div class="col"><div class="head"><p class="plate">Think first</p><p class="topic">${s.topic?mk(s.topic):`Section ${s.sec}`}</p></div><h2>${mk(s.title)}</h2>${txt(parse(s.text))}<div class="ans fragment"><p style="font-size:30px;line-height:1.36;font-weight:600">${mk(s.ans)}</p></div></div>${picture(s,1056,944,'field')}${foot(i)}`;
     } else if (s.type==='wide') {
       b=`<div class="full" style="height:236px;flex-direction:row;gap:64px"><div style="width:980px;display:flex;flex-direction:column;gap:22px">${head(s)}<h2>${mk(s.title)}</h2></div><div style="flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center">${txt(parse(s.text),'tx')}</div></div>${picture(s,1920,608,'field w')}${foot(i)}`;
     } else if (s.type==='steps') {
@@ -74,8 +78,8 @@ export function render(ch) {
       const k=s.items.length, w=Math.floor((1664-32*(k-1))/k), h=s.h||400;
       b=`<div class="full">${head(s)}<h2>${mk(s.title)}</h2>${s.text?txt(parse(s.text)):''}<div class="cards">${s.items.map(c=>{ let p=''; if (c.fig) { const f=new Fig(w,h); c.fig(f); for (const q of f.warn) warn.push(`slide ${i+1} (${s.title} / ${c.h}): ${q}`); p=f.html('pic',`width:${w}px;height:${h}px`,c.h||s.title); } return `<div class="card">${p}${c.h?`<h3>${mk(c.h)}</h3>`:''}${c.eq?eqs(c.eq,c.es||s.es||40,w):''}${c.x?`<p>${mk(c.x)}</p>`:''}${c.un?`<p class="un">${mk(c.un)}</p>`:''}</div>`; }).join('')}</div>${s.after?`<p class="tx" style="margin-top:auto">${mk(s.after)}</p>`:''}</div>${foot(i)}`;
     } else if (s.type==='ex') {
-      exN++; s.no=exN; const fh=s.fh||470, lab=`Example ${exN}`;
-      b=`<div class="field q"></div><div class="col" style="left:96px;width:640px">${head(s,`${lab} · ${names.get(s.sec)||s.topic||''}`)}<h2 style="font-size:46px">${mk(s.title)}</h2>${txt(parse(s.q))}</div>${s.fig?(()=>{ const f=new Fig(800,fh); s.fig(f); for (const q of f.warn) warn.push(`slide ${i+1} (${s.title}): ${q}`); return f.html('exf',`position:absolute;left:0;top:${944-fh}px;width:800px;height:${fh}px`,s.title); })():''}<div class="col" style="left:864px;width:928px"><div class="rows">${s.rows.map(([t,w],j)=>`<div class="row fragment"${j===0?' style="border-top:none"':''}><p class="no">${j+1}</p><div style="flex:1;display:flex;flex-direction:column;gap:10px"><p class="why">${mk(w)}</p>${t?arr(t).map(q=>tex(q,s.es||42,{max:850}).svg('display:block;flex:none')).join(''):''}</div></div>`).join('')}</div><div class="ans fragment"><p>${mk(s.ans)}</p>${s.chk?`<p class="sm">${mk(s.chk)}</p>`:''}</div></div>${foot(i)}`;
+      exN++; s.no=exN; const fh=s.fh||470, sub=s.topic||names.get(s.sec)||'', lab=`Example ${exN}${textWidth(mk(sub),24,600)<400?' · '+sub:''}`;
+      b=`<div class="field q"></div><div class="col" style="width:624px">${head(s,lab)}<h2 style="font-size:46px">${mk(s.title)}</h2>${txt(parse(s.q))}</div>${s.fig?(()=>{ const f=new Fig(800,fh); s.fig(f); for (const q of f.warn) warn.push(`slide ${i+1} (${s.title}): ${q}`); return f.html('exf',`position:absolute;left:0;top:${944-fh}px;width:800px;height:${fh}px`,s.title); })():''}<div class="col" style="left:864px;width:928px"><div class="rows">${s.rows.map(([t,w],j)=>`<div class="row fragment"${j===0?' style="border-top:none"':''}><p class="no">${j+1}</p><div style="flex:1;display:flex;flex-direction:column;gap:10px"><p class="why">${mk(w)}</p>${t?arr(t).map(q=>tex(q,s.es||42,{max:850}).svg('display:block;flex:none')).join(''):''}</div></div>`).join('')}</div><div class="ans fragment"><p>${mk(s.ans)}</p>${s.chk?`<p class="sm">${mk(s.chk)}</p>`:''}</div></div>${foot(i)}`;
     } else if (s.type==='recall') {
       cls='dark'; dark=true;
       b=`<div class="full">${head(s,'Check yourself')}<h2>${mk(s.title)}</h2><div class="rows">${s.rows.map(([q,a])=>`<div class="qa"><p class="q">${mk(q)}</p><p class="a fragment">${mk(a)}</p></div>`).join('')}</div></div>${foot(i,true)}`;
@@ -87,19 +91,28 @@ export function render(ch) {
     } else if (s.type==='end') {
       cls='dark'; dark=true;
       const plan=s.plan||[['Tonight','Close the deck and write the formula page from memory. Then check it.'],['In 3 days','Redo every worked example without looking at the steps.'],['In 7 days','Answer the “Check yourself” slides aloud, out of order.']];
-      b=`<div class="full"><div class="head"><p class="plate">Ch ${ch.n}</p><p class="topic">End of the chapter</p></div><h2>${mk(s.title||'Make it stick: three short visits beat one long one')}</h2><div class="rows">${plan.map(([a,t])=>`<div class="qa"><p class="q" style="width:300px">${a}</p><p class="a" style="color:#FCFCFA">${mk(t)}</p></div>`).join('')}</div><div style="margin-top:auto;display:flex;align-items:center;gap:32px;background:#FFCB05;border-radius:12px;padding:28px 36px"><p style="font-size:30px;font-weight:600;color:#16181D">${s.next?'Next stop':'Last stop'}</p><p style="font-family:'Fira Sans Condensed',Arial,sans-serif;font-size:58px;line-height:1.1;font-weight:700;color:#16181D">${s.next?(ch.nextUrl?`<a href="${ch.nextUrl}">${mk(s.next)}</a>`:mk(s.next)):'You have crossed all 14 chapters'}</p></div></div>${foot(i,true)}`;
+      b=`<div class="full"><div class="head"><p class="plate">Ch ${ch.n}</p><p class="topic">End of the chapter</p></div><h2>${mk(s.title||'Make it stick: three short visits beat one long one')}</h2><div class="rows">${plan.map(([a,t])=>`<div class="qa"><p class="q" style="width:300px">${a}</p><p class="a" style="color:#FCFCFA">${mk(t)}</p></div>`).join('')}</div>${bookLine(ch)}<div style="display:flex;align-items:center;gap:32px;background:#FFCB05;border-radius:12px;padding:28px 36px"><p style="font-size:30px;font-weight:600;color:#16181D">${s.next?'Next stop':'Last stop'}</p><p style="font-family:'Fira Sans Condensed',Arial,sans-serif;font-size:58px;line-height:1.1;font-weight:700;color:#16181D">${s.next?(ch.nextUrl?`<a href="${ch.nextUrl}">${mk(s.next)}</a>`:mk(s.next)):'You have crossed all 14 chapters'}</p></div></div>${foot(i,true)}`;
     }
     out.push([id,`<section id="${id}"${cls?` class="${cls}"`:''} data-transition="fade">\n${b}\n</section>\n`]);
   });
   return {slides:out,warn,first,main};
 }
 
+// the whole book as one line, with this chapter marked; finished decks are linked
+const BOOK = ['Units','Straight line','Plane','Laws of motion','Work, energy','Rotation','Gravitation','Solids','Fluids','Heat','Thermodynamics','Kinetic theory','Oscillations','Waves'];
+function bookLine(ch) {
+  const f=new Fig(1664,210,{dark:true}), X=i=>70+i*117.2, y=105;
+  f.line(X(0),y,X(13),y,{s:'#FCFCFA',w:5,o:.45,cap:'butt'}); f.line(X(0),y,X(ch.n-1),y,{s:'#FFCB05',w:7,cap:'butt'});
+  BOOK.forEach((t,i)=>{ const here=i===ch.n-1, past=i<ch.n-1, u=ch.links?.[i+1]?.url; f.circ(X(i),y,here?24:13,{f:past||here?'Y':ch.deep,s:past||here?'Y':'#FCFCFA',w:4}); f.t(X(i),i%2?y+58:y-58,(u&&!here?`<a href="${u}">${i+1} ${t}</a>`:`${i+1} ${t}`),{s:24,b:here,c:here?'Y':'K',free:true}); });
+  f.t(X(ch.n-1),y,String(ch.n),{s:26,b:700,c:'#16181D',free:true});
+  return f.html('line','position:relative;width:1664px;height:210px;margin-top:auto','The 14 chapters as stations on one line');
+}
 // the chapter as a railway route: stops in rows, running left to right, then back
 function routeMap(f,main,ch) {
-  const N=main.length, per=N<=4?N:N<=6?3:N<=8?4:N<=10?5:N<=12?4:5, rows=Math.ceil(N/per), rh=rows===1?0:rows===2?270:190, y0=rows===1?200:rows===2?118:84, x0=230, x1=1690, gap=per>1?(x1-x0)/(per-1):0, pos=[];
+  const N=main.length, per=N<=4?N:N<=6?3:N<=8?4:N<=10?5:N<=12?4:5, rows=Math.ceil(N/per), rh=rows===1?0:rows===2?270:190, y0=rows===1?215:rows===2?118:84, x0=230, x1=1690, gap=per>1?(x1-x0)/(per-1):0, pos=[];
   for (let i=0;i<N;i++) { const r=Math.floor(i/per), c=i%per; pos.push([r%2?x1-c*gap:x0+c*gap,y0+r*rh]); }
   let d=`M${x0-120} ${y0}`; for (let r=0;r<rows;r++) { const y=y0+r*rh, last=r===rows-1, l=(N-1)%per, R=r%2===0; const xe=last?(R?x0+l*gap+90:x1-l*gap-90):(R?x1+60:x0-60); d+=`L${xe} ${y}`; if (!last) { const q=rh/2; d+=`A${q} ${q} 0 0 ${R?1:0} ${xe} ${y+rh}`; } }
   f.path(d,{s:'K',w:18}); f.path(d,{s:'P',w:10}); f.path(d,{s:'K',w:10,d:'4 22',cap:'butt'});
   main.forEach(([k,t],i)=>{ const [x,y]=pos[i], nt=ch.stops&&ch.stops[k], w=Math.min(gap?gap-30:520,rows>2?350:rows===1?380:400); f.circ(x,y,20,{f:'Y',s:'K',w:6}); f.t(x,y-46,k,{s:30,b:700});
-    const s=per>=5?24:27, L=Math.max(1,Math.ceil(textWidth(t,s,600)/(w*.93))), h1=L*s*1.2; f.t(x,y+34+h1/2,t,{s,w,b:true,free:true}); if (nt) { const M=Math.max(1,Math.ceil(textWidth(mk(nt),24,400)/(w*.92))); f.t(x,y+44+h1+M*14.4,nt,{s:24,w,c:'S',free:true}); } });
+    const s=per>=5?24:rows===1?32:27, z=rows===1?28:24, L=Math.max(1,Math.ceil(textWidth(t,s,600)/(w*.93))), h1=L*s*1.2; f.t(x,y+34+h1/2,t,{s,w,b:true,free:true}); if (nt) { const M=Math.max(1,Math.ceil(textWidth(mk(nt),z,400)/(w*.92))); f.t(x,y+46+h1+M*z*.6,nt,{s:z,w,c:'S',free:true}); } });
 }

@@ -3,11 +3,13 @@ import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 import {render, mix} from './kit.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const links = fs.existsSync(root+'/decks.json') ? JSON.parse(fs.readFileSync(root+'/decks.json')) : {};
+// pale ground behind the pictures, one per chapter
+const TINT = ['#E6F2EE','#FAEDE5','#E9F4E4','#F7EFE2','#E5F0F7','#F8E9F2','#E8ECF8','#E8F0F4','#E1F1F8','#FBEDE0','#F2EEE6','#ECEAFA','#EFF4DC','#F7E8F3'];
 const want = process.argv.slice(2).filter(a=>/^\d+$/.test(a)).map(Number);
 const list = want.length ? want : fs.readdirSync(root+'/chapters').filter(f=>/^ch\d+\.mjs$/.test(f)).map(f=>+f.match(/\d+/)[0]);
 for (const n of list) {
   const nn=String(n).padStart(2,'0'), ch=(await import(`${root}/chapters/ch${nn}.mjs?${Date.now()}`)).default;
-  ch.tint ||= mix('#FCFCFA',ch.deep,.09); ch.nextUrl=links[n+1]?.url;
+  ch.tint ||= TINT[n-1]; ch.nextUrl=links[n+1]?.url; ch.links=links;
   const {slides,warn,first}=render(ch), dir=`${root}/out/ch${nn}/project`;
   fs.mkdirSync(dir+'/slides',{recursive:true});
   for (const f of fs.readdirSync(dir+'/slides')) fs.unlinkSync(dir+'/slides/'+f);

@@ -12,9 +12,12 @@ const rad = d => d*Math.PI/180;
 export function mk(s) {
   if (s==null) return '';
   s = String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/<(?!\/?(?:b|i|u|sup|sub|br|span|a)\b)/g,'&lt;');
+  // keep a number with its unit, and the parts of a unit together
+  s = s.replace(/([\d}]) (?=(?:km|kg|cm|mm|nm|μm|ms|min|mol|rad|rev|kJ|kW|MW|MJ|kPa|MPa|GPa|kcal|cal|atm|Pa|Hz|eV|°C|[msNJWKhgLuF%°])(?![A-Za-zα-ω(]))/g,'$1\u00a0').replace(/(?<![A-Za-z*])(m|s|km|kg|cm|N|J|W|K|Pa|rad|mol) (?=(?:s|m|h|kg|K|mol|rad|J|N)\^)/g,'$1\u00a0');
   s = s.replace(/<->/g,'↔').replace(/->/g,'→').replace(/(^|[\s(“])"([^"]*)"/g,'$1“$2”').replace(/'/g,'’').replace(/~/g,'\u00a0');
   for (let i=0;i<3;i++) s = s.replace(/\{([LVAFEKS]):((?:[^{}]|\{[^{}]*\})*)\}/g,'<span class="c$1">$2</span>');
   s = s.replace(/\^\{([^}]*)\}/g,(_,a)=>`<sup>${a.replace(/-/g,'−')}</sup>`).replace(/\^([−-]?\w+|°)/g,(_,a)=>`<sup>${a.replace(/-/g,'−')}</sup>`);
+  s = s.replace(/_\*(\w+)\*/g,'<sub><i>$1</i></sub>').replace(/\^\*(\w+)\*/g,'<sup><i>$1</i></sup>');
   s = s.replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/_(\w)/g,'<sub>$1</sub>');
   s = s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
   return s;
@@ -95,6 +98,7 @@ export class Fig {
   right(cx,cy,a0,sz=24,o={}) { const a=rad(a0),b=rad(a0+90),p=[[cx+sz*Math.cos(a),cy-sz*Math.sin(a)],[cx+sz*(Math.cos(a)+Math.cos(b)),cy-sz*(Math.sin(a)+Math.sin(b))],[cx+sz*Math.cos(b),cy-sz*Math.sin(b)]]; return this.curve(p,{s:o.c||'g4',w:3}); }
   // length marker with arrowheads at both ends
   dim(x1,y1,x2,y2,lab,o={}) { const c=o.c||'L', L=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/L, uy=(y2-y1)/L, sz=8, a=Math.atan2(uy,ux)*180/Math.PI; this.line(x1+ux*12,y1+uy*12,x2-ux*12,y2-uy*12,{s:c,w:4,cap:'butt'}); this.head(x2,y2,a,c,sz); this.head(x1,y1,a+180,c,sz); if (o.tick!==false) for (const [x,y] of [[x1,y1],[x2,y2]]) this.line(x-uy*14,y+ux*14,x+uy*14,y-ux*14,{s:c,w:3}); if (lab) { const s=o.s||30, hw=textWidth(mk(lab),s,600)/2, off=(o.off||14)+Math.abs(uy)*hw+Math.abs(ux)*s*.55, sg=o.side||1; this.t((x1+x2)/2+uy*off*sg,(y1+y2)/2-ux*off*sg,lab,{c,s,b:true}); } return this; }
+  tag(x,y,s,o={}) { const z=o.s||26, W=o.w||Math.max(...mk(s).split('<br>').map(q=>textWidth(q,z,600)))+(o.p??36), H=o.h||(mk(s).split('<br>').length*z*1.2+22); this.rect(x-W/2,y-H/2,W,H,{f:o.f||'P',s:o.sc||'g4',w:o.sw??3,r:o.r??12}); return this.t(x,y,s,{s:z,b:true,c:o.c}); }
   // a label joined to the thing by a thin line
   note(x,y,s,tx,ty,o={}) { this.line(o.lx??x,o.ly??y,tx,ty,{s:'g3',w:3}); this.circ(tx,ty,5,{f:'g4'}); return this.t(x+(o.px||0),y+(o.py||0),s,{s:26,...o}); }
   brace(x1,x2,y,lab,o={}) { const d=o.up?-1:1,m=(x1+x2)/2,q=18*d; this.path(`M${n(x1)} ${n(y)}q0 ${q} ${18} ${q}L${n(m-18)} ${n(y+q)}q18 0 18 ${q}q0 ${-q} 18 ${-q}L${n(x2-18)} ${n(y+q)}q18 0 18 ${-q}`,{s:o.c||'K',w:3.5}); if (lab) this.t(m,y+q*2+d*24,lab,{c:o.c,s:o.s||28,b:o.b}); return this; }
@@ -134,14 +138,15 @@ export class Fig {
   cyl(x,y,w,h,p,o={}) { const py=y-h*p; this.rect(x-w/2,py,w,h*p,{f:o.f||'#E6ECEF'}); this.path(`M${n(x-w/2)} ${n(y-h)}L${n(x-w/2)} ${n(y)}L${n(x+w/2)} ${n(y)}L${n(x+w/2)} ${n(y-h)}`,{s:'g4',w:9}); this.rect(x-w/2+6,py-24,w-12,24,{f:'g3'}); return this.rect(x-8,py-24-(o.rod||70),16,o.rod||70,{f:'g3'}); }
   // ---- out
   html(cls='fig',style='',label='Diagram') {
-    const b=this.box; for(let i=0;i<b.length;i++) { const q=b[i]; if (q.x<2||q.y<2||q.x+q.w>this.w-2||q.y+q.h>this.h-2) this.warn.push(`off the edge: “${q.s}”`); if (q.free) continue; for(let j=i+1;j<b.length;j++){ const p=b[j]; if (p.free) continue; const ox=Math.min(q.x+q.w,p.x+p.w)-Math.max(q.x,p.x), oy=Math.min(q.y+q.h,p.y+p.h)-Math.max(q.y,p.y); if (ox>2&&oy>2) this.warn.push(`labels collide: “${q.s}” and “${p.s}”`); } }
+    const b=this.box; for(let i=0;i<b.length;i++) { const q=b[i]; if (q.x<8||q.y<8||q.x+q.w>this.w-8||q.y+q.h>this.h-8) this.warn.push(`off the edge: “${q.s}”`); if (q.free) continue; for(let j=i+1;j<b.length;j++){ const p=b[j]; if (p.free) continue; const ox=Math.min(q.x+q.w,p.x+p.w)-Math.max(q.x,p.x), oy=Math.min(q.y+q.h,p.y+p.h)-Math.max(q.y,p.y); if (ox>2&&oy>2) this.warn.push(`labels collide: “${q.s}” and “${p.s}”`); } }
     return `<div class="${cls}"${style?` style="${style}"`:''}><svg aria-label="${label.replace(/"/g,'”').replace(/<[^>]+>/g,'')}" width="${this.w}" height="${this.h}" viewBox="0 0 ${this.w} ${this.h}" style="position:absolute;left:0;top:0">${this.s.join('')}</svg>${this.l.join('')}</div>`;
   }
 }
 export function springPath(x1,y1,x2,y2,o={}) { const N=o.n||10,a=o.a||22,L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,lead=Math.min(o.lead??18,L*.12),b=L-2*lead,pts=[[x1,y1],[x1+ux*lead,y1+uy*lead]]; for(let i=0;i<N;i++) for(const [q,s] of [[.25,1],[.75,-1]]) pts.push([x1+ux*(lead+b*(i+q)/N)-uy*a*s,y1+uy*(lead+b*(i+q)/N)+ux*a*s]); pts.push([x2-ux*lead,y2-uy*lead],[x2,y2]); return 'M'+pts.map(p=>n(p[0])+' '+n(p[1])).join('L'); }
 
+const vit = q => q && String(q).replace(/^([A-Za-zθωαφλρσ])(?=$|[ _^(,])/,'*$1*');
 class Axes {
-  constructor(f,o) { Object.assign(this,{f,xr:[0,10],yr:[0,10],...o}); const {x,y,w,h,xr,yr}=this; this.X=v=>x+(v-xr[0])/(xr[1]-xr[0])*w; this.Y=v=>y+h-(v-yr[0])/(yr[1]-yr[0])*h;
+  constructor(f,o) { o.xl=vit(o.xl); o.yl=vit(o.yl); Object.assign(this,{f,xr:[0,10],yr:[0,10],...o}); const {x,y,w,h,xr,yr}=this; this.X=v=>x+(v-xr[0])/(xr[1]-xr[0])*w; this.Y=v=>y+h-(v-yr[0])/(yr[1]-yr[0])*h;
     const ox=Math.min(Math.max(0,xr[0]),xr[1]), oy=Math.min(Math.max(0,yr[0]),yr[1]); this.oy=oy;
     if (o.grid!==false) { for (const v of o.xt||[]) { const q=Array.isArray(v)?v[0]:v; if (q!==ox) f.line(this.X(q),y,this.X(q),y+h,{s:f.dark?'g1':'#DADBD5',w:2}); } for (const v of o.yt||[]) { const q=Array.isArray(v)?v[0]:v; if (q!==oy) f.line(x,this.Y(q),x+w,this.Y(q),{s:f.dark?'g1':'#DADBD5',w:2}); } }
     f.line(x,this.Y(oy),x+w+26,this.Y(oy),{s:'K',w:4,cap:'butt'}); f.head(x+w+36,this.Y(oy),0,'K',9); f.line(this.X(ox),y+h,this.X(ox),y-24,{s:'K',w:4,cap:'butt'}); f.head(this.X(ox),y-34,-90,'K',9);
@@ -151,6 +156,7 @@ class Axes {
   P(fn,from,to,k=80) { const p=[]; for(let i=0;i<=k;i++){const q=from+(to-from)*i/k; p.push([this.X(q),this.Y(fn(q))]);} return p; }
   fn(fn,o={}) { const a=o.from??this.xr[0], b=o.to??this.xr[1]; this.f.curve(this.P(fn,a,b,o.k||80),{s:o.c||'K',w:o.w||7,d:o.d}); return this; }
   pts(p,o={}) { this.f.curve(p.map(([a,b])=>[this.X(a),this.Y(b)]),{s:o.c||'K',w:o.w||7,d:o.d}); return this; }
+  tan(fn,t,half,o={}) { const h=1e-4*(this.xr[1]-this.xr[0]), m=(fn(t+h)-fn(t-h))/(2*h); return this.pts([[t-half,fn(t)-m*half],[t+half,fn(t)+m*half]],{c:'V',...o}); }
   area(fn,o={}) { const a=o.from??this.xr[0], b=o.to??this.xr[1], y0=this.Y(o.base??this.oy); this.f.poly([[this.X(a),y0],...this.P(fn,a,b,60),[this.X(b),y0]],{f:o.c||'L',o:o.o??.2}); return this; }
   dot(a,b,o={}) { this.f.circ(this.X(a),this.Y(b),o.r||10,{f:o.c||'K',s:'P',w:3}); return this; }
   seg(a,b,c,d,o={}) { this.f.line(this.X(a),this.Y(b),this.X(c),this.Y(d),{s:o.c||'g4',w:o.w||3,d:o.d===undefined?true:o.d}); return this; }

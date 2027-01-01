@@ -6,7 +6,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 | Ch | Title | Status | Deck |
 |---|---|---|---|
 | 1 | Units and Measurements | to do | |
-| 2 | Motion in a Straight Line | writing (pilot) | https://claude.ai/artifact/AwRxeY8dSxSAX4S6ZnscM7 |
+| 2 | Motion in a Straight Line | done, checked in the viewer | https://claude.ai/artifact/AwRxeY8dSxSAX4S6ZnscM7 |
 | 3 | Motion in a Plane | to do | |
 | 4 | Laws of Motion | to do | |
 | 5 | Work, Energy and Power | to do | |
