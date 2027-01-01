@@ -122,8 +122,8 @@ export default {
   wide('11.6','Almost every metal agrees','One mole of atoms, one more kelvin: that costs about 3*R* = 24.9 J, because every atom can swing in three directions.',{topic:'Molar heat capacity of solids'},
     f=>{ const X=v=>560+v*34; [['lead',26.5],['silver',25.5],['tungsten',24.9],['copper',24.5],['aluminium',24.4],['diamond',6.1]].forEach(([n,v],i)=>{ const y=66+i*78; f.t(440,y,n,{s:32,a:'e'}); f.t(536,y,v.toFixed(1),{s:32,b:true,a:'e'}); f.rect(560,y-26,v*34,52,{f:'E'}); }); f.line(X(24.9),16,X(24.9),498,{s:'K',w:4,d:true}); f.t(X(24.9)+8,528,'3*R*',{s:34,b:true}); f.t(X(6.1)+24,456,'only quantum physics explains this one',{s:28,a:'s'}); f.t(930,576,'heat in joules for one mole and one kelvin',{s:28,b:true}); }),
 
-  think('11.6','Same warming. Which~one needs more heat?',
-    'Both cylinders hold one mole of air. Both should get 10 °C warmer. One piston is locked, the other can slide.|- the locked one|- the free one|- both the same',
+  think('11.6','Both get 10 °C warmer. Which needs more heat?',
+    'Both cylinders hold one mole of air. One piston is locked, the other can slide.|- the locked one|- the free one|- both the same',
     'The free one. Its heat has two jobs: it warms the gas and lifts the piston. So a gas has two heat capacities, *C_V* and *C_p*.',
     f=>{ for (const [x,p,s] of [[270,.5,4],[786,.68,7]]) { f.cyl(x,560,250,400,p,{rod:1}); f.gas(x-119,566-400*p,238,400*p-14,14,11,{seed:s,T:4}); f.flame(x,706,1.15); f.tag(x,800,'+10 °C',{s:38}); } for (const s of [-1,1]) { f.poly([[270+s*119,334],[270+s*119,286],[270+s*66,334]],{f:RED}); } f.block(706,214,160,48,''); f.line(668,336,904,336,{s:'g3',w:5,d:true}); f.v(966,336,0,-80,'K',null,{w:12}); f.t(270,96,'piston locked',{s:34,b:true}); f.t(786,96,'piston free',{s:34,b:true}); }),
 

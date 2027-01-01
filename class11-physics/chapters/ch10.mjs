@@ -45,7 +45,7 @@ export default {
       bowl(250,330,185,W,[[0,true]]); bowl(806,330,185,'#E9B79F',[[0,false]]); for (const [x,y] of [[150,340],[330,346]]) f.rect(x,y-16,34,26,{f:'P',s:W2,w:3,r:5}); steam(f,920,300,1,'g3'); bowl(528,700,190,'#DDD3C4',[[-82,true],[82,false]]);
       f.t(250,76,'cold water',{s:32,b:true}); f.t(806,76,'hot water',{s:32,b:true}); f.t(232,640,'“Warm!”',{s:38,b:true}); f.t(824,640,'“Cold!”',{s:38,b:true}); f.t(528,902,'both hands in the same bowl',{s:30,b:true}); }),
 
-  think('10.2','Sparks at 1000 °C land on your hand. Why no burn?',
+  think('10.2','Sparks are 1000 °C hot. Why do they hurt so little?',
     'The sparks of a phuljhari glow at about 1000 °C. A spill of 70 °C chai hurts far more.|- the sparks are not really hot|- each spark is tiny and holds little heat|- the skin reacts too slowly',
     'Each spark is tiny. **Temperature** says how hot a thing is. The **heat** it can hand over also depends on how much stuff there is.',
     f=>{ const R=rng(4); f.line(330,360,250,720,{s:'g4',w:9}); f.at(330,350,()=>f.anim('scale',['1','1.1','1'],1.4,()=>{ for (let i=0;i<38;i++) { const a=i/38*360+R()*9, r=90+R()*140, x=r*C(a), y=r*S(a); f.line(16*C(a),16*S(a),x,y,{s:i%2?'#F29B1D':'#E5772A',w:4}); f.circ(x,y,5+4*R(),{f:'#FFC907'}); } f.circ(0,0,26,{f:'#FFF3C4'}); })); f.path('M652 494Q622 506 618 620V786',{s:TEA,w:18}); f.ell(620,790,130,20,{f:TEA}); f.poly([[649,494],[859,578],[904,494]],{f:TEA}); f.path('M649 494L859 578L921 462L733 335',{s:'g4',w:10}); steam(f,548,764,.9,'g3'); steam(f,690,764,.9,'g3'); f.t(290,860,'a spark: 1000 °C',{s:34,b:true}); f.t(720,860,'chai: 70 °C',{s:34,b:true}); }),

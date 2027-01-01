@@ -132,8 +132,8 @@ export default {
     '9.4 m s^-1, and 21 s for the bucket',{num:[[1.5*(2/.8)**2,9.4,.005],[Math.PI*1e-4*1.5,4.7e-4,.005],[10/.47,21,.02]],chk:'The nozzle makes the water faster, not more. (A real nozzle also slows the flow in the hose.)',es:40,fh:390},
     f=>{ f.ground(330); f.path('M0 214H250',{s:'#5E8C5A',w:62,cap:'butt'}); f.path('M250 183L330 199V229L250 245Z',{f:'g4'}); f.rect(326,199,40,30,{f:'g4'}); f.path('M366 214Q560 214 652 262',{s:W3,w:20,cap:'butt'}); f.path('M580 244H730L708 330H602Z',{f:'g3'}); f.ell(655,246,75,15,{f:W2,s:'g4',w:4}); f.v(90,214,70,0,'V',null,{w:12}); f.t(130,150,'1.5 m s^-1',{s:30,b:true,c:'V'}); f.v(400,150,160,0,'V',null,{w:12}); f.t(470,110,'{V:*v*_2} = ?',{s:34,b:true}); f.t(655,292,'10 L',{s:28,b:true}); }),
 
-  think('9.4','Blow between two sheets of paper. What do they do?',
-    'They hang side by side, a few centimetres apart. You blow hard into the gap.|- they fly apart|- they come together|- nothing much',
+  think('9.4','Blow between two~sheets. Where do they go?',
+    'Two sheets of paper hang side by side, a few centimetres apart. You blow hard into the gap.|- they fly apart|- they come together|- they stay where they are',
     'They come together! The air in the gap moves fast, and where a stream speeds up its pressure drops. The quiet air outside pushes the sheets in. Try it now.',
     f=>{ f.line(170,250,886,250,{s:'g4',w:6}); for (const x of [400,656]) { f.rect(x-9,262,18,470,{f:'P',s:'g4',w:5}); f.rect(x-15,232,30,54,{f:'g4',r:5}); } f.anim('translate',['0 -14','0 34','0 -14'],2.4,()=>{ for (const x of [476,528,580]) f.v(x,x===528?300:320,0,210,'V',null,{w:13}); }); f.t(528,150,'you blow here',{s:34,b:true}); f.v(528,176,0,54,'K',null,{w:9}); f.t(240,500,'quiet air',{s:32}); f.t(816,500,'quiet air',{s:32}); f.t(528,820,'two sheets of paper, seen from the side',{s:28}); }),
 
@@ -205,7 +205,7 @@ export default {
     {extra:true,topic:'Laminar and turbulent flow',eq:'Re=\\frac{\\rho\\,\\V v\\,\\L d}{\\eta}',es:56,un:'A pure number; {L:*d*} is the width of the pipe. Below about 1000 smooth, above about 2000 turbulent.'},
     f=>{ f.ground(850); f.path('M470 850Q480 800 528 800Q576 800 586 850Z',{f:'g4'}); f.line(528,806,528,640,{s:'#8A5A2B',w:10}); f.circ(528,636,9,{f:'#E5532D'}); smoke(f); f.t(800,540,'smooth: laminar',{s:32,b:true}); f.t(868,200,'wild: turbulent',{s:32,b:true}); f.line(600,436,990,436,{s:'K',w:3,d:true}); }),
 
-  think('9.6','A steel needle floats on water. What holds it up?',
+  think('9.6','A steel needle floats. What holds it up?',
     'Steel is eight times as dense as water. Yet a dry needle, laid down gently, stays on top.|- the buoyancy, as for a boat|- the surface, like a stretched skin|- it is hollow inside',
     'The surface. It bends under the needle and pulls it up on both sides. Make the needle wet, and it sinks at once.',
     f=>{ const d='M0 330H250Q420 330 474 398Q528 452 582 398Q636 330 806 330H1056'; f.path(d+'V944H0Z',{f:W}); f.path(d,{s:W3,w:9}); f.ball(528,378,58); f.t(528,232,'the needle, seen from its end',{s:30,b:true}); f.line(528,256,528,316,{s:'g3',w:3}); f.t(528,640,'water',{s:36,b:true}); f.t(200,286,'surface',{s:30}); }),

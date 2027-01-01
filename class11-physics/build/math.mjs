@@ -31,14 +31,28 @@ const docs = {light: await make(LIGHT), dark: await make(DARK)};
 const r1 = n => Math.round(n*10)/10;
 
 // readable text for screen readers
+const UP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','−':'⁻','+':'⁺',n:'ⁿ'}, LOW = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+const small = (T,a) => [...a].every(c=>T[c]) ? [...a].map(c=>T[c]).join('') : null;
+// ^{-1} -> ⁻¹ and _{0} -> ₀ wherever Unicode has the small sign; else x^(…) and x_ext
+export function scripts(s) {
+  const once = s => s.replace(/\s*([\^_])\s*(?:\{\s*([^{}]*?)\s*\}|(\S))/g,(_,k,a,b)=>{ const t=(a??b).replace(/\s+/g,' '); return small(k==='^'?UP:LOW,t) ?? (t==='°'?t:(k==='^'?'\x01':'\x02')+(k==='^'&&t.length>1?`(${t})`:t.replace(/ /g,''))+(a==null?' ':'')); });
+  return once(once(s)).replace(/\x01/g,'^').replace(/\x02/g,'_'); // twice, for a script inside a script
+}
 export function say(t) {
-  const G = {alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Omega:'Ω',eta:'η',epsilon:'ε',varepsilon:'ε',kappa:'κ',Sigma:'Σ',sum:'∑',int:'∫',times:'×',cdot:'·',approx:'≈',propto:'∝',le:'≤',ge:'≥',leq:'≤',geq:'≥',ne:'≠',pm:'±',mp:'∓',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',infty:'∞',deg:'°',half:'½',third:'⅓',sixth:'⅙',parallel:'∥',dd:'d',ll:'≪',gg:'≫',quad:' ',qquad:' ',ldots:'…',cdots:'…',partial:'∂',degree:'°',circ:'°',lim:'lim ',sin:'sin ',cos:'cos ',tan:'tan ',ln:'ln ',log:'log ',dots:'…',oint:'∮',therefore:'so'};
+  const G = {alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Omega:'Ω',eta:'η',epsilon:'ε',varepsilon:'ε',kappa:'κ',Sigma:'Σ',sum:'∑',int:'∫',times:'×',cdot:'·',approx:'≈',propto:'∝',le:'≤',ge:'≥',leq:'≤',geq:'≥',ne:'≠',pm:'±',mp:'∓',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',infty:'∞',deg:'°',half:'½',third:'⅓',sixth:'⅙',parallel:'∥',dd:'d',ll:'≪',gg:'≫',quad:', ',qquad:', ',ldots:'…',cdots:'…',partial:'∂',degree:'°',circ:'°',varphi:'φ',perp:'⊥',uparrow:'↑',downarrow:'↓',lim:'lim ',min:'min',max:'max',sin:' sin ',cos:' cos ',tan:' tan ',ln:' ln ',log:' log ',dots:'…',oint:'∮',therefore:'so'};
   let s = t.replace(/\\begin\{[a-z]*\}|\\end\{[a-z]*\}/g,' ').replace(/\\\\/g,' ; ').replace(/&/g,' ');
   const M = '(?:b|g|L|V|A|F|E|K|u|hat|bar|mathbf|mathrm|text|textbf|vec|overline|cancel|boxed)(?![A-Za-z])';
   const B = '\\{((?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*)\\}';
+  s = s.replace(/\\([dt]?frac)\s*(?:([^\s{\\])|(\\(?![LVAFEKbgu](?![A-Za-z]))[A-Za-z]+))\s*/g,(_,k,a,b)=>`\\${k}{${a??b}}`).replace(new RegExp('(\\\\[dt]?frac\\s*\\{(?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*\\})\\s*([^\\s{\\\\]|\\\\[A-Za-z]+)','g'),'$1{$2}').replace(/\\(?:bar|overline)(?![A-Za-z])/g,' mean\\text');
   for (let i=0;i<8;i++) s = s.replace(new RegExp('\\\\'+M+'\\s*'+B,'g'),' $1 ').replace(new RegExp('\\\\[dt]?frac\\s*'+B+'\\s*'+B,'g'),' ($1)/($2) ').replace(new RegExp('\\\\sqrt\\s*'+B,'g'),' √($1) ');
-  s = s.replace(new RegExp('\\\\'+M+'\\s*','g'),' ').replace(/\\(?:left|right|bigl|bigr|big|Big|bigg|limits|displaystyle|tfrac|dfrac)(?![A-Za-z])/g,' ').replace(/\\[,;!: ]/g,' ').replace(/\\([A-Za-z]+)/g,(_,k)=>G[k]??' ').replace(/[{}]/g,'').replace(/\s+/g,' ').replace(/ ([,;)^_])/g,'$1').replace(/\( /g,'(').trim();
-  return s.replace(/"/g,'”');
+  s = s.replace(new RegExp('\\\\'+M+'\\s*','g'),' ').replace(/\\(?:left|right|bigl|bigr|big|Big|bigg|limits|displaystyle|tfrac|dfrac)(?![A-Za-z])/g,' ').replace(/\\[,;!: ]/g,' ').replace(/\\%/g,'%').replace(/\\([A-Za-z]+)/g,(_,k)=>G[k]??' ');
+  const lim = '\\s*(?:\\{\\s*([^{}]*?)\\s*\\}|(\\S))';
+  s = s.replace(new RegExp('([∫∑])\\s*_'+lim+'\\s*\\^'+lim,'g'),(_,o,a,b,c,d)=>`${o} from ${a??b} to ${c??d} of `);
+  s = scripts(s).replace(/[{}]/g,'').replace(/\s+/g,' ').replace(/ ([,;)\]])/g,'$1').replace(/([([]) /g,'$1').replace(/Δ /g,'Δ').replace(/(^|[\s(])d (?=[A-Za-zα-ω][₀-₉]?(?:[\s)=]|$))/g,'$1d');
+  s = s.replace(/(?<![\wα-ω√)])\(([^\s()+\-−=×]+)\)\//g,'$1/').replace(/\/\(([^\s()+\-−=×]+)\)/g,'/$1');
+  s = s.replace(/-/g,'−').replace(/(?<=[^\s=(\[<>≈≤≥∝⇒⇔→,;×·±+−*/])\s*([−+])\s*/g,' $1 ').replace(/(^|[=(\[<>≈≤≥∝⇒⇔→,;×·±])\s*([−+])\s*/g,'$1 $2').replace(/([(\[]) (?=[−+])/g,'$1');
+  s = s.replace(/ ?([=≈≤≥≪≫<>∝⇒⇔→×≠·]) ?/g,' $1 ').replace(/,?\s*([⇒⇔→])\s*,?/g,' $1 ').replace(/([,;])(?:\s*,)+/g,'$1').replace(/° (?=[CF](?![A-Za-z]))/g,'°').replace(/(_\S+) (?=[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ])/g,'$1').replace(/:\s*,/g,':').replace(/((?:sin|cos|tan)[⁻¹²]+)(?=[^\s⁻¹²])/g,'$1 ').replace(/\s+/g,' ').replace(/ ([,;)\]])/g,'$1');
+  return s.replace(/^[\s,]+|[\s,]+$/g,'').replace(/"/g,'”');
 }
 const cache = new Map();
 // returns {svg,w,h,d}: markup, size in px, and depth below the baseline

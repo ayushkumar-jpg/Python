@@ -3,7 +3,7 @@
 import fs from 'fs';
 import opentype from 'opentype.js';
 import {LIGHT, DARK, mix} from './colors.mjs';
-import {tex} from './math.mjs';
+import {tex, scripts} from './math.mjs';
 const F = Object.fromEntries(['400','400i','600','600i','700'].map(k=>[k,opentype.parse(new Uint8Array(fs.readFileSync(new URL(`../.fonts/FiraSans-${k}.ttf`,import.meta.url))).buffer)]));
 const n = v => { const r=Math.round(v*10)/10; return Object.is(r,-0)?0:r; };
 const rad = d => d*Math.PI/180;
@@ -25,6 +25,13 @@ export function mk(s) {
   s = s.replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/_(\w)/g,'<sub>$1</sub>');
   s = s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
   return s;
+}
+// the same phrase without its marks, for picture descriptions
+export function plain(s) {
+  s = String(s).replace(/<br\s*\/?>/g,' ').replace(/<\/?[a-z][^>]*>/g,'');
+  for (let i=0;i<3;i++) s = s.replace(/\{[LVAFEKS]:((?:[^{}]|\{[^{}]*\})*)\}/g,'$1');
+  s = scripts(s.replace(/\*/g,'').replace(/\^([−-]?\w+)/g,'^{$1}'));
+  return s.replace(/<->/g,'↔').replace(/->/g,'→').replace(/[~¦\u00a0]/g,' ').replace(/\u2060/g,'').replace(/'/g,'’').replace(/"/g,'”').replace(/\s+/g,' ').trim();
 }
 export function textWidth(html, size, weight=400) {
   let w=0, b=weight>=600, it=false, k=1; const big=weight>=700;
@@ -157,6 +164,7 @@ export class Fig {
     else if (p==='pull') { this.circ(14,-132,17,{f:c}); L([[6,-106],[-4,-60]],26); L([[2,-102],[-22,-86],[-46,-74]],11); L([[8,-102],[22,-82],[12,-62]],11); L([[-4,-60],[18,-34],[20,0],[30,0]]); L([[-4,-60],[-16,-30],[-38,-4],[-28,0]]); }
     else if (p==='out'||p==='in') { this.circ(0,-133,17,{f:c}); L([[0,-106],[0,-62]],26); if (p==='out') { L([[-8,-101],[-58,-104]],11); L([[8,-101],[58,-104]],11); } else { L([[-9,-103],[-23,-82],[2,-76]],11); L([[9,-103],[23,-82],[-2,-76]],11); } L([[-6,-62],[-6,0],[-13,0]]); L([[6,-62],[6,0],[13,0]]); }
     else if (p==='sit') { this.circ(0,-112,17,{f:c}); L([[0,-86],[-2,-42]],26); L([[-2,-40],[36,-40],[38,0],[48,0]]); L([[0,-82],[26,-62],[40,-66]],11); }
+    else if (p==='ski') { this.line(54,-70,-46,-22,{s:c,w:4}); this.circ(40,-112,17,{f:c}); L([[20,-90],[-20,-58]],25); L([[20,-86],[32,-60],[54,-70]],11); L([[-20,-56],[20,-38],[0,0],[12,0]]); L([[-20,-56],[10,-34],[-12,0],[0,0]]); }
     else if (p==='up') { this.circ(0,-133,17,{f:c}); L([[0,-106],[0,-62]],26); L([[-4,-104],[-30,-130],[-26,-158]],11); L([[4,-104],[30,-130],[26,-158]],11); L([[-5,-62],[-10,0],[-18,0]]); L([[5,-62],[10,0],[18,0]]); }
     else { this.circ(0,-133,17,{f:c}); L([[0,-106],[0,-62]],26); L([[-10,-104],[-22,-62]],11); L([[10,-104],[22,-62]],11); L([[-6,-62],[-9,0],[-16,0]]); L([[6,-62],[9,0],[16,0]]); } }); }
   tree(x,y,h=160,o={}) { this.rect(x-h*.05,y-h*.45,h*.1,h*.45,{f:'g4'}); this.circ(x,y-h*.66,h*.3,{f:o.f||'g3'}); this.circ(x-h*.2,y-h*.52,h*.2,{f:o.f||'g3'}); return this.circ(x+h*.2,y-h*.54,h*.2,{f:o.f||'g3'}); }
@@ -181,7 +189,7 @@ export class Fig {
   // ---- out
   html(cls='fig',style='',label='Diagram') {
     const b=this.box; for(let i=0;i<b.length;i++) { const q=b[i]; if (q.x<8||q.y<8||q.x+q.w>this.w-8||q.y+q.h>this.h-8) this.warn.push(`off the edge: “${q.s}”`); if (q.free) continue; for(let j=i+1;j<b.length;j++){ const p=b[j]; if (p.free) continue; const ox=Math.min(q.x+q.w,p.x+p.w)-Math.max(q.x,p.x), oy=Math.min(q.y+q.h,p.y+p.h)-Math.max(q.y,p.y); if (ox>2&&oy>2) this.warn.push(`labels collide: “${q.s}” and “${p.s}”`); } }
-    return `<div class="${cls}"${style?` style="${style}"`:''}><svg aria-label="${label.replace(/"/g,'”').replace(/<[^>]+>/g,'')}" width="${this.w}" height="${this.h}" viewBox="0 0 ${this.w} ${this.h}" style="position:absolute;left:0;top:0">${this.s.join('')}</svg>${this.l.join('')}</div>`;
+    return `<div class="${cls}"${style?` style="${style}"`:''}><svg aria-label="${plain(label)}" width="${this.w}" height="${this.h}" viewBox="0 0 ${this.w} ${this.h}" style="position:absolute;left:0;top:0">${this.s.join('')}</svg>${this.l.join('')}</div>`;
   }
 }
 export function springPath(x1,y1,x2,y2,o={}) { const N=o.n||10,a=o.a||22,L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,lead=Math.min(o.lead??18,L*.12),b=L-2*lead,pts=[[x1,y1],[x1+ux*lead,y1+uy*lead]]; for(let i=0;i<N;i++) for(const [q,s] of [[.25,1],[.75,-1]]) pts.push([x1+ux*(lead+b*(i+q)/N)-uy*a*s,y1+uy*(lead+b*(i+q)/N)+ux*a*s]); pts.push([x2-ux*lead,y2-uy*lead],[x2,y2]); return 'M'+pts.map(p=>n(p[0])+' '+n(p[1])).join('L'); }
