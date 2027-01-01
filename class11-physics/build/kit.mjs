@@ -1,0 +1,105 @@
+// Slide templates. Every deck is made only from these, so every chapter looks and reads the same.
+import {Fig, mk, textWidth, rng, springPath} from './fig.mjs';
+import {tex} from './math.mjs';
+import {LIGHT, DARK, mix} from './colors.mjs';
+export {Fig, mk, tex, rng, mix, springPath, LIGHT, DARK};
+const arr = x => x==null ? [] : Array.isArray(x) ? x : [x];
+const S = (type,sec,o) => ({type,sec,...o});
+
+// ---- what chapter files call --------------------------------------------------------
+export const cover = (fig,board) => S('cover',null,{fig,board});
+export const map = (title,note) => S('map',null,{title,note});
+// picture right, words left, formula box bottom left
+export const split = (sec,title,text,o,fig) => S('split',sec,{title,text,...(typeof o==='function'?{fig:o}:{...o,fig})});
+// wide picture under the title
+export const wide = (sec,title,text,o,fig) => S('wide',sec,{title,text,...(typeof o==='function'?{fig:o}:{...o,fig})});
+// derivation: [tex, why, 'res'?]
+export const steps = (sec,title,rows,o,fig) => S('steps',sec,{title,rows,...(typeof o==='function'?{fig:o}:{...o,fig})});
+// statement of a law on the chapter's dark ground
+export const law = (sec,title,statement,o={}) => S('law',sec,{title,statement,...o});
+export const table = (sec,title,rows,o={}) => S('table',sec,{title,rows,...o});
+// 2 to 4 panels: {h:'heading', x:'text', eq, fig}
+export const cards = (sec,title,items,o={}) => S('cards',sec,{title,items,...o});
+// solved example: q, figure, solution rows [tex, why], answer, check
+export const ex = (sec,title,q,rows,ans,o={},fig) => S('ex',sec,{title,q,rows,ans,...(typeof o==='function'?{fig:o}:{...o,fig})});
+export const recall = (sec,rows,title='Say the answer, then click') => S('recall',sec,{rows,title});
+export const traps = (rows,title='Where marks usually leak') => S('traps','!',{rows,title});
+export const sheet = (title,cells,o={}) => S('sheet','Σ',{title,cells,...o});
+export const end = (next,o={}) => S('end',null,{next,...o});
+
+// ---- rendering ------------------------------------------------------------------------
+const eqs = (e,size,max,dark) => arr(e).map(x => { const [t,s]=Array.isArray(x)?x:[x,size]; return tex(t,s,{max,dark}).svg('display:block;flex:none'); }).join('');
+const txt = (t,cls='tx') => arr(t).map(p => Array.isArray(p) ? `<ul>${p.map(q=>`<li>${mk(q)}</li>`).join('')}</ul>` : `<p class="${cls}">${mk(p)}</p>`).join('');
+// 'para|para|- point|- point' -> ['para','para',['point','point']]
+const parse = t => { if (typeof t!=='string') return arr(t); const o=[]; for (const p of t.split('|').map(s=>s.trim()).filter(Boolean)) { if (p.startsWith('- ')) { if (!Array.isArray(o.at(-1))) o.push([]); o.at(-1).push(p.slice(2)); } else o.push(p); } return o; };
+
+export function render(ch) {
+  const names = new Map(ch.toc.map(([k,v])=>[k,v])), out=[], warn=[]; let exN=0;
+  const tint = ch.tint, total = ch.slides.length;
+  const first = {}; ch.slides.forEach((s,i)=>{ const k=s.sec&&/^\d/.test(s.sec)?s.sec.split('.').slice(0,2).join('.'):null; if (k&&first[k]==null) first[k]=i; });
+  const main = ch.toc.filter(([k])=>k.split('.').length===2);
+  for (const [k] of ch.toc) { const hit=ch.slides.some(s=>s.sec===k||(s.also||[]).includes(k)||(k.split('.').length===2&&s.sec&&s.sec.startsWith(k+'.'))); if (!hit) warn.push(`NO SLIDE for section ${k} ${names.get(k)}`); }
+  const track = (i,dark) => { const X=j=>26+j/(total-1)*848, c=dark?'#FCFCFA':'#16181D', g=dark?mix(ch.deep,'#FCFCFA',.35):'#CFD0CA', x=X(i);
+    let s=`<line x1="6" y1="16" x2="894" y2="16" stroke="${g}" stroke-width="4"/><line x1="6" y1="16" x2="${x.toFixed(1)}" y2="16" stroke="${c}" stroke-width="4"/>`;
+    for (const [k] of main) if (first[k]!=null) { const q=X(first[k]); s+=`<circle cx="${q.toFixed(1)}" cy="16" r="6" fill="${q<=x?c:(dark?ch.deep:'#FCFCFA')}" stroke="${q<=x?c:g}" stroke-width="3"/>`; }
+    s+=`<rect x="${(x-20).toFixed(1)}" y="5" width="40" height="22" rx="7" fill="#FFCB05" stroke="${dark?'#FFCB05':'#16181D'}" stroke-width="3"/><circle cx="${(x-9).toFixed(1)}" cy="16" r="3.5" fill="#16181D"/><circle cx="${(x+9).toFixed(1)}" cy="16" r="3.5" fill="#16181D"/>`;
+    return `<svg data-alt="decorative" width="900" height="32" viewBox="0 0 900 32" style="position:absolute;left:660px;top:0">${s}</svg>`; };
+  const foot = (i,dark) => `<div class="foot"><p class="nm">Ch ${ch.n}&nbsp; ${ch.short||ch.title}</p>${track(i,dark)}<div class="pg"></div></div>`;
+  const head = (s,extra) => { const sec=s.sec; const x=s.extra; const label=extra||s.topic||names.get(sec)||''; if (sec&&!label&&/^\d/.test(sec)) warn.push('unknown section '+sec); const pl=sec==='!'?'Watch out':sec==='Σ'?'Formulas':sec; return sec?`<div class="head"><p class="plate${x?' x':''}">${x?'Extra':pl}</p>${label||x?`<p class="topic">${mk(x&&!extra?(s.topic||'Beyond the current NCERT book'):label)}</p>`:''}</div>`:''; };
+  const picture = (s,w,h,cls,style,dark) => { if (!s.fig) return ''; const f=new Fig(w,h,{dark}); s.fig(f); const html=f.html(cls,style,s.alt||s.title||'Diagram'); for (const q of f.warn) warn.push(`slide ${s.i+1} (${s.title}): ${q}`); return html; };
+  const box = (s,max=616) => { if (!s.eq&&!s.un) return ''; return `<div class="fx">${eqs(s.eq,s.es||50,max)}${s.un?`<p class="un">${mk(s.un)}</p>`:''}</div>`; };
+  ch.slides.forEach((s,i) => {
+    s.i=i; const id='s'+String(i+1).padStart(2,'0'); let b='', cls='', dark=false;
+    if (s.type==='cover') {
+      const f=new Fig(1920,1080); s.fig(f); warn.push(...f.warn.map(q=>'cover: '+q)); const [x,y,w,h]=s.board||[120,470,1060,360];
+      b=`${f.html('scene','position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden',`Illustration: ${ch.place}`)}<div class="board" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="numbox"><p class="num">${ch.n}</p></div><div class="names"><p class="hi" lang="hi">${ch.hi}</p><h1>${ch.title}</h1><p class="cl">Class 11 Physics</p></div></div>`;
+      cls='scn';
+    } else if (s.type==='map') {
+      const f=new Fig(1920,600); routeMap(f,main,ch); warn.push(...f.warn.map(q=>'map: '+q));
+      b=`<div class="full"><div class="head"><p class="plate">Ch ${ch.n}</p><p class="topic">${ch.place}</p></div><h2>${mk(s.title||`${main.length} stops in this chapter`)}</h2></div>${f.html('field',"left:0;top:250px;width:1920px;height:600px",`Route map of the ${main.length} sections`)}<div style="position:absolute;left:128px;top:880px;width:1664px;height:60px;display:flex;align-items:center;gap:40px">${[['L','position, length'],['V','velocity, momentum'],['A','acceleration'],['F','force, pressure'],['E','energy, work, heat']].map(([k,t])=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:30px;height:30px;border-radius:50%;background:${LIGHT[k]}"></div><p style="font-size:26px;line-height:1.3;font-weight:600" class="c${k}">${t}</p></div>`).join('')}</div>${foot(i)}`;
+    } else if (s.type==='split') {
+      b=`<div class="col">${head(s)}<h2>${mk(s.title)}</h2>${txt(parse(s.text))}${box(s)}</div>${picture(s,1056,944,'field')}${foot(i)}`;
+    } else if (s.type==='wide') {
+      b=`<div class="full" style="height:236px;flex-direction:row;gap:64px"><div style="width:980px;display:flex;flex-direction:column;gap:22px">${head(s)}<h2>${mk(s.title)}</h2></div><div style="flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center">${txt(parse(s.text),'tx')}</div></div>${picture(s,1920,608,'field w')}${foot(i)}`;
+    } else if (s.type==='steps') {
+      const W=s.fig?1092:1664, ew=s.ew||(s.fig?560:760);
+      b=`<div class="full" style="width:${W}px">${head(s)}<h2>${mk(s.title)}</h2>${s.text?txt(parse(s.text)):''}<div class="rows">${s.rows.map(([t,w,r],j)=>{ const e=tex(t,s.es||44,{max:ew}); return `<div class="row${r?' res':''}"><p class="no">${r?'':j+1}</p><div class="eq" style="width:${ew}px">${e.svg('display:block')}</div><p class="why">${mk(w)}</p></div>`; }).join('')}</div></div>${picture(s,640,944,'field n')}${foot(i)}`;
+    } else if (s.type==='law') {
+      cls='dark'; dark=true;
+      b=`<div class="full" style="width:${s.fig?1050:1560}px">${head(s)}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px"><p class="law"${s.size?` style="font-size:${s.size}px"`:''}>${mk(s.statement)}</p>${eqs(s.eq,s.es||84,s.fig?1000:1500,true)}</div>${s.note?`<p class="tx" style="color:#D5D8DE">${mk(s.note)}</p>`:''}</div>${picture(s,700,944,'field',"left:1220px;top:0;width:700px;height:944px;background:none",true)}${foot(i,true)}`;
+    } else if (s.type==='table') {
+      const [h0,...rs]=s.rows, cw=s.cw||[];
+      b=`<div class="full">${head(s)}<h2>${mk(s.title)}</h2>${s.text?txt(parse(s.text)):''}<table${s.fs?` style="font-size:${s.fs}px"`:''}><tr>${h0.map((c,j)=>`<th${cw[j]?` style="width:${cw[j]}%"`:''}>${mk(c)}</th>`).join('')}</tr>${rs.map(r=>`<tr>${r.map((c,j)=>`<td>${j===0&&s.b0!==false?`<b>${mk(c)}</b>`:mk(c)}</td>`).join('')}</tr>`).join('')}</table>${s.after?txt(parse(s.after),'sm'):''}</div>${foot(i)}`;
+    } else if (s.type==='cards') {
+      const k=s.items.length, w=Math.floor((1664-32*(k-1))/k), h=s.h||400;
+      b=`<div class="full">${head(s)}<h2>${mk(s.title)}</h2>${s.text?txt(parse(s.text)):''}<div class="cards">${s.items.map(c=>{ let p=''; if (c.fig) { const f=new Fig(w,h); c.fig(f); for (const q of f.warn) warn.push(`slide ${i+1} (${s.title} / ${c.h}): ${q}`); p=f.html('pic',`width:${w}px;height:${h}px`,c.h||s.title); } return `<div class="card">${p}${c.h?`<h3>${mk(c.h)}</h3>`:''}${c.eq?eqs(c.eq,c.es||s.es||40,w):''}${c.x?`<p>${mk(c.x)}</p>`:''}${c.un?`<p class="un">${mk(c.un)}</p>`:''}</div>`; }).join('')}</div>${s.after?`<p class="tx" style="margin-top:auto">${mk(s.after)}</p>`:''}</div>${foot(i)}`;
+    } else if (s.type==='ex') {
+      exN++; s.no=exN; const fh=s.fh||470, lab=`Example ${exN}`;
+      b=`<div class="field q"></div><div class="col" style="left:96px;width:640px">${head(s,`${lab} · ${names.get(s.sec)||s.topic||''}`)}<h2 style="font-size:46px">${mk(s.title)}</h2>${txt(parse(s.q))}</div>${s.fig?(()=>{ const f=new Fig(800,fh); s.fig(f); for (const q of f.warn) warn.push(`slide ${i+1} (${s.title}): ${q}`); return f.html('exf',`position:absolute;left:0;top:${944-fh}px;width:800px;height:${fh}px`,s.title); })():''}<div class="col" style="left:864px;width:928px"><div class="rows">${s.rows.map(([t,w],j)=>`<div class="row fragment"${j===0?' style="border-top:none"':''}><p class="no">${j+1}</p><div style="flex:1;display:flex;flex-direction:column;gap:10px"><p class="why">${mk(w)}</p>${t?arr(t).map(q=>tex(q,s.es||42,{max:850}).svg('display:block;flex:none')).join(''):''}</div></div>`).join('')}</div><div class="ans fragment"><p>${mk(s.ans)}</p>${s.chk?`<p class="sm">${mk(s.chk)}</p>`:''}</div></div>${foot(i)}`;
+    } else if (s.type==='recall') {
+      cls='dark'; dark=true;
+      b=`<div class="full">${head(s,'Check yourself')}<h2>${mk(s.title)}</h2><div class="rows">${s.rows.map(([q,a])=>`<div class="qa"><p class="q">${mk(q)}</p><p class="a fragment">${mk(a)}</p></div>`).join('')}</div></div>${foot(i,true)}`;
+    } else if (s.type==='traps') {
+      b=`<div class="full">${head(s,'Common mistakes')}<h2>${mk(s.title)}</h2><div class="rows"><div class="two" style="padding-bottom:16px"><p class="bad"><b>It is tempting to say</b></p><p><b>What is true</b></p></div>${s.rows.map(([q,a])=>`<div class="two trap"><p class="bad">${mk(q)}</p><p>${mk(a)}</p></div>`).join('')}</div></div>${foot(i)}`;
+    } else if (s.type==='sheet') {
+      const c=s.cols||3, w=Math.floor((1664-48*(c-1))/c);
+      b=`<div class="full">${head(s,s.topic||'One page to revise from')}<h2>${mk(s.title)}</h2><div class="grid" style="grid-template-columns:repeat(${c}, 1fr)">${s.cells.map(([nm,t,z])=>`<div class="cell"><p>${mk(nm)}</p>${tex(t,z||s.es||38,{max:w-10}).svg('display:block;flex:none')}</div>`).join('')}</div></div>${foot(i)}`;
+    } else if (s.type==='end') {
+      cls='dark'; dark=true;
+      const plan=s.plan||[['Tonight','Close the deck and write the formula page from memory. Then check it.'],['In 3 days','Redo every worked example without looking at the steps.'],['In 7 days','Answer the “Check yourself” slides aloud, out of order.']];
+      b=`<div class="full"><div class="head"><p class="plate">Ch ${ch.n}</p><p class="topic">End of the chapter</p></div><h2>${mk(s.title||'Make it stick: three short visits beat one long one')}</h2><div class="rows">${plan.map(([a,t])=>`<div class="qa"><p class="q" style="width:300px">${a}</p><p class="a" style="color:#FCFCFA">${mk(t)}</p></div>`).join('')}</div><div style="margin-top:auto;display:flex;align-items:center;gap:32px;background:#FFCB05;border-radius:12px;padding:28px 36px"><p style="font-size:30px;font-weight:600;color:#16181D">${s.next?'Next stop':'Last stop'}</p><p style="font-family:'Fira Sans Condensed',Arial,sans-serif;font-size:58px;line-height:1.1;font-weight:700;color:#16181D">${s.next?(ch.nextUrl?`<a href="${ch.nextUrl}">${mk(s.next)}</a>`:mk(s.next)):'You have crossed all 14 chapters'}</p></div></div>${foot(i,true)}`;
+    }
+    out.push([id,`<section id="${id}"${cls?` class="${cls}"`:''} data-transition="fade">\n${b}\n</section>\n`]);
+  });
+  return {slides:out,warn,first,main};
+}
+
+// the chapter as a railway route: stops in rows, running left to right, then back
+function routeMap(f,main,ch) {
+  const N=main.length, per=N<=4?N:N<=6?3:N<=8?4:N<=10?5:N<=12?4:5, rows=Math.ceil(N/per), rh=rows===1?0:rows===2?270:190, y0=rows===1?200:rows===2?118:84, x0=230, x1=1690, gap=per>1?(x1-x0)/(per-1):0, pos=[];
+  for (let i=0;i<N;i++) { const r=Math.floor(i/per), c=i%per; pos.push([r%2?x1-c*gap:x0+c*gap,y0+r*rh]); }
+  let d=`M${x0-120} ${y0}`; for (let r=0;r<rows;r++) { const y=y0+r*rh, last=r===rows-1, l=(N-1)%per, R=r%2===0; const xe=last?(R?x0+l*gap+90:x1-l*gap-90):(R?x1+60:x0-60); d+=`L${xe} ${y}`; if (!last) { const q=rh/2; d+=`A${q} ${q} 0 0 ${R?1:0} ${xe} ${y+rh}`; } }
+  f.path(d,{s:'K',w:18}); f.path(d,{s:'P',w:10}); f.path(d,{s:'K',w:10,d:'4 22',cap:'butt'});
+  main.forEach(([k,t],i)=>{ const [x,y]=pos[i], nt=ch.stops&&ch.stops[k], w=Math.min(gap?gap-30:520,rows>2?350:rows===1?380:400); f.circ(x,y,20,{f:'Y',s:'K',w:6}); f.t(x,y-46,k,{s:30,b:700});
+    const s=per>=5?24:27, L=Math.max(1,Math.ceil(textWidth(t,s,600)/(w*.93))), h1=L*s*1.2; f.t(x,y+34+h1/2,t,{s,w,b:true,free:true}); if (nt) { const M=Math.max(1,Math.ceil(textWidth(mk(nt),24,400)/(w*.92))); f.t(x,y+44+h1+M*14.4,nt,{s:24,w,c:'S',free:true}); } });
+}

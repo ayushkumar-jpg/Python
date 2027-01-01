@@ -1,0 +1,37 @@
+# Class 11 physics decks: progress
+
+Goal: 14 slide decks, one per chapter of the current 14-chapter NCERT Class 11 book. Every section and
+sub-section has at least one slide. All decks share one look and one way of teaching.
+
+| Ch | Title | Status | Deck |
+|---|---|---|---|
+| 1 | Units and Measurements | to do | |
+| 2 | Motion in a Straight Line | writing (pilot) | https://claude.ai/artifact/AwRxeY8dSxSAX4S6ZnscM7 |
+| 3 | Motion in a Plane | to do | |
+| 4 | Laws of Motion | to do | |
+| 5 | Work, Energy and Power | to do | |
+| 6 | System of Particles and Rotational Motion | to do | |
+| 7 | Gravitation | to do | |
+| 8 | Mechanical Properties of Solids | to do | |
+| 9 | Mechanical Properties of Fluids | to do | |
+| 10 | Thermal Properties of Matter | to do | |
+| 11 | Thermodynamics | to do | |
+| 12 | Kinetic Theory | to do | |
+| 13 | Oscillations | to do | |
+| 14 | Waves | to do | |
+
+## Steps for each chapter
+1. Write `chapters/chNN.mjs` (README.md explains the slide functions; ch02 is the model).
+2. `node build/build.mjs N`: no "NO SLIDE" lines, no number-check failures, no label warnings.
+3. `node build/shots.mjs N --per 4`, open every sheet in `shots/`, fix what looks wrong.
+4. Create the deck from the Slides type `3e9dc3d6-8a10-4143-ac0b-5af4f2b03a61`, titled `Physics 11 Ch N: <Title>`, once per chapter.
+   Record slug, url, version and time in `decks.json`.
+5. Publish `out/chNN/project/deck.json`, `deck.css` and every slide (patch mode, served under `project/`).
+6. Check how it looks in the real viewer, then tick it off above, commit and push.
+
+## At the very end
+- Republish the last slide of each deck so its "Next stop" links to the next deck.
+- Put all 14 decks in a folder "Class 11 Physics" on the Artifacts page.
+- Delete the scheduled task "Continue the Class 11 physics decks".
+- Say at handover: section numbers of the book are partly from memory (the NCERT site was unreachable); the
+  saved design system "Verdant" was not used; no speaker notes were added.
