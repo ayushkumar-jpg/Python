@@ -17,7 +17,7 @@ import {LIGHT, DARK} from './colors.mjs';
 
 const ad = liteAdaptor(); RegisterHTMLHandler(ad);
 const macros = C => {
-  const m = {b:['\\mathbf{#1}',1], g:['\\boldsymbol{#1}',1], u:['\\,\\mathrm{#1}',1], hat:['\\widehat{#1}',1], bar:['\\overline{#1}',1], half:'\\tfrac{1}{2}', dd:'\\mathrm{d}', deg:'\\mathord{\\text{°}}'};
+  const m = {b:['\\mathbf{#1}',1], g:['\\boldsymbol{#1}',1], u:['\\,\\mathrm{#1}',1], hat:['\\widehat{#1}',1], bar:['\\overline{#1}',1], half:'\\tfrac{1}{2}', third:'\\tfrac{1}{3}', sixth:'\\tfrac{1}{6}', dd:'\\mathrm{d}', deg:'\\mathord{\\text{°}}'};
   for (const k of 'LVAFEK') m[k] = [`\\textcolor[RGB]{${[1,3,5].map(i=>parseInt(C[k].slice(i,i+2),16)).join(',')}}{#1}`, 1];
   return m;
 };
@@ -32,7 +32,7 @@ const r1 = n => Math.round(n*10)/10;
 
 // readable text for screen readers
 export function say(t) {
-  const G = {alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Omega:'Ω',eta:'η',epsilon:'ε',varepsilon:'ε',kappa:'κ',Sigma:'Σ',sum:'∑',int:'∫',times:'×',cdot:'·',approx:'≈',propto:'∝',le:'≤',ge:'≥',leq:'≤',geq:'≥',ne:'≠',pm:'±',mp:'∓',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',infty:'∞',deg:'°',half:'½',dd:'d',ll:'≪',gg:'≫',quad:' ',qquad:' ',ldots:'…',cdots:'…',partial:'∂',degree:'°',circ:'°',lim:'lim ',sin:'sin ',cos:'cos ',tan:'tan ',ln:'ln ',log:'log ',dots:'…',oint:'∮',therefore:'so'};
+  const G = {alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Omega:'Ω',eta:'η',epsilon:'ε',varepsilon:'ε',kappa:'κ',Sigma:'Σ',sum:'∑',int:'∫',times:'×',cdot:'·',approx:'≈',propto:'∝',le:'≤',ge:'≥',leq:'≤',geq:'≥',ne:'≠',pm:'±',mp:'∓',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',infty:'∞',deg:'°',half:'½',third:'⅓',sixth:'⅙',parallel:'∥',dd:'d',ll:'≪',gg:'≫',quad:' ',qquad:' ',ldots:'…',cdots:'…',partial:'∂',degree:'°',circ:'°',lim:'lim ',sin:'sin ',cos:'cos ',tan:'tan ',ln:'ln ',log:'log ',dots:'…',oint:'∮',therefore:'so'};
   let s = t.replace(/\\begin\{[a-z]*\}|\\end\{[a-z]*\}/g,' ').replace(/\\\\/g,' ; ').replace(/&/g,' ');
   const M = '(?:b|g|L|V|A|F|E|K|u|hat|bar|mathbf|mathrm|text|textbf|vec|overline|cancel|boxed)(?![A-Za-z])';
   const B = '\\{((?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*)\\}';

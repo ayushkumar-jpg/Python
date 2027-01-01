@@ -47,6 +47,9 @@ export function wrap(text,size,weight,width) {
 // seeded random, so a rebuild never changes a picture
 export const rng = (a=1) => () => { a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
 
+// where a planet is, seen from the Sun, when a share M/2π of its year has passed since the nearest point
+export const orbit = (a,e,M) => { let E=M+e*Math.sin(M); for (let i=0;i<14;i++) E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E)); return [a*(Math.cos(E)-e),a*Math.sqrt(1-e*e)*Math.sin(E)]; };
+
 let FID=10;
 export class Fig {
   constructor(w,h,{dark=false}={}) { this.w=w; this.h=h; this.dark=dark; this.C=dark?DARK:LIGHT; this.s=[]; this.l=[]; this.box=[]; this.id='g'+(FID++).toString(36); this.warn=[]; }
@@ -70,6 +73,8 @@ export class Fig {
   swing(cx,cy,a,dur,fn,rest=a) { const v=[]; for(let i=0;i<=24;i++) v.push(`${n(a*Math.cos(i/24*2*Math.PI))} ${n(cx)} ${n(cy)}`); return this.anim('rotate',v,dur,fn,`transform="rotate(${n(rest)} ${n(cx)} ${n(cy)})"`); }
   spin(cx,cy,dur,fn,dir=1) { return this.anim('rotate',[`0 ${n(cx)} ${n(cy)}`,`${360*dir} ${n(cx)} ${n(cy)}`],dur,fn); }
   osc(ax,ay,dur,fn,ph=0) { const v=[]; for(let i=0;i<=24;i++){const c=Math.cos(i/24*2*Math.PI+ph); v.push(`${n(ax*c)} ${n(ay*c)}`);} return this.anim('translate',v,dur,fn,`transform="translate(${v[0].replace(' ',',')})"`); }
+  // a planet on an ellipse with the Sun at (fx,fy), moving with Kepler's true timing; flip puts the near end on the left
+  kepler(fx,fy,a,e,dur,fn,o={}) { const N=o.n||60, v=Array.from({length:N+1},(_,i)=>{ const [x,y]=orbit(a,e,((o.m0??.1)+i/N)*2*Math.PI); return `${n(fx+(o.flip?-x:x))} ${n(fy-y)}`; }); return this.anim('translate',v,dur,fn,`transform="translate(${v[0].replace(' ',',')})"`); }
   // a shape that changes between frames: frames = array of path strings with the same commands
   morph(frames,dur,o={}) { return this.raw(`<path d="${frames[0]}" ${this.st(o,'none','g4')}><animate attributeName="d" values="${[...frames,frames[0]].join(';')}" dur="${dur}s" repeatCount="indefinite"/></path>`); }
   clip(x,y,w,h,fn) { const id=this.id+'c'+this.s.length; this.raw(`<clipPath id="${id}"><rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"/></clipPath>`); return this.g(`clip-path="url(#${id})"`,fn); }
@@ -149,6 +154,8 @@ export class Fig {
   sun(x,y,r,o={}) { for(let i=0;i<12;i++){const a=i*30;this.line(x+r*1.2*Math.cos(rad(a)),y+r*1.2*Math.sin(rad(a)),x+r*1.5*Math.cos(rad(a)),y+r*1.5*Math.sin(rad(a)),{s:'#E5A800',w:r*.1});} return this.circ(x,y,r,{f:'Y'}); }
   moon(x,y,r) { this.circ(x,y,r,{f:'g2'}); this.circ(x-r*.3,y-r*.2,r*.2,{f:'g3',o:.6}); this.circ(x+r*.3,y+r*.25,r*.26,{f:'g3',o:.6}); return this.circ(x+r*.2,y-r*.45,r*.12,{f:'g3',o:.6}); }
   sat(x,y,s=1,o={}) { return this.at(x,y,()=>{ this.rect(-58,-11,40,22,{f:'g3'}); this.rect(18,-11,40,22,{f:'g3'}); this.line(-18,0,18,0,{s:'g4',w:5}); this.rect(-15,-18,30,36,{f:'g5',r:4}); this.path('M-9 18L9 18L0 30Z',{f:'g3'}); },o.deg||0,s); }
+  // rocket standing on (x,y), h tall; fire = length of its flame
+  rocket(x,y,h=200,o={}) { const c=this.c(o.c||'g4'); return this.at(x,y,()=>{ if (o.fire) this.anim('scale',['1 1','1 .84','1 1'],1.4,()=>{ this.path(`M-17 0Q-34 ${o.fire*.4} 0 ${o.fire}Q34 ${o.fire*.4} 17 0Z`,{f:'#E5772A'}); this.path(`M-9 0Q-17 ${o.fire*.26} 0 ${o.fire*.6}Q17 ${o.fire*.26} 9 0Z`,{f:'#FFCB05'}); }); this.path('M-27 -62L-56 -12V10L-27 -14Z',{f:c}); this.path('M27 -62L56 -12V10L27 -14Z',{f:c}); this.path('M-15 -16H15L20 2H-20Z',{f:'#2B2F38'}); this.path('M-27 -14V-132Q-24 -176 0 -200Q24 -176 27 -132V-14Z',{f:o.f||'g2'}); this.path('M-22.5 -150Q-16 -182 0 -200Q16 -182 22.5 -150Z',{f:c}); this.circ(0,-112,13,{f:'#2B2F38',s:o.win||'P',w:5}); this.rect(-4,-66,8,50,{f:c,r:3}); },o.deg||0,h/200); }
   flame(x,y,s=1) { return this.at(x,y,()=>{ this.path('M0 0C-34 0 -40 -30 -22 -54C-18 -40 -10 -40 -8 -46C-12 -72 0 -92 12 -104C10 -78 38 -60 32 -28C30 -10 18 0 0 0Z',{f:'#E5772A'}); this.path('M1 0C-16 0 -20 -16 -10 -30C-6 -22 0 -24 2 -36C14 -26 22 -20 18 -10C16 -3 10 0 1 0Z',{f:'#FFCB05'}); },0,s); }
   thermo(x,y,h,lev,o={}) { const w=o.w||26; this.rect(x-w/2,y-h,w,h,{f:'P',s:'g4',w:4,r:w/2}); this.circ(x,y,w*.95,{f:'P',s:'g4',w:4}); this.circ(x,y,w*.66,{f:o.c||'#C0392B'}); return this.rect(x-w*.2,y-h*lev,w*.4,h*lev,{f:o.c||'#C0392B',r:4}); }
   beaker(x,y,w,h,lev,o={}) { if (lev) this.rect(x-w/2+4,y-h*lev,w-8,h*lev-4,{f:o.f||'#CFE0EA'}); this.path(`M${n(x-w/2-10)} ${n(y-h)}Q${n(x-w/2)} ${n(y-h)} ${n(x-w/2)} ${n(y-h+12)}L${n(x-w/2)} ${n(y-8)}Q${n(x-w/2)} ${n(y)} ${n(x-w/2+10)} ${n(y)}L${n(x+w/2-10)} ${n(y)}Q${n(x+w/2)} ${n(y)} ${n(x+w/2)} ${n(y-8)}L${n(x+w/2)} ${n(y-h)}`,{s:'g4',w:6}); if (lev) this.line(x-w/2+4,y-h*lev,x+w/2-4,y-h*lev,{s:'#8FB2C6',w:4,cap:'butt'}); return this; }
