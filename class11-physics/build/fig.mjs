@@ -51,6 +51,14 @@ export const rng = (a=1) => () => { a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>
 export const orbit = (a,e,M) => { let E=M+e*Math.sin(M); for (let i=0;i<14;i++) E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E)); return [a*(Math.cos(E)-e),a*Math.sqrt(1-e*e)*Math.sin(E)]; };
 
 let FID=10;
+// a point carried by the flow vel(x,y), in px per second: its positions at equal time steps until it passes x1 (4th-order Runge-Kutta)
+export const trace = (vel,x,y,x1,dt=.05,max=1200) => { const p=[[x,y]]; for (let i=0;i<max&&x<x1;i++) { const a=vel(x,y),b=vel(x+a[0]*dt/2,y+a[1]*dt/2),c=vel(x+b[0]*dt/2,y+b[1]*dt/2),d=vel(x+c[0]*dt,y+c[1]*dt); x+=dt*(a[0]+2*b[0]+2*c[0]+d[0])/6; y+=dt*(a[1]+2*b[1]+2*c[1]+d[1])/6; p.push([x,y]); } return p; };
+// 0 before a, 1 after b, smooth in between
+export const ramp = (a,b) => x => { const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
+// top and bottom wall of a tube with centre line yc(x) and width hh(x)
+export const tube = (yc,hh,x0,x1,k=70) => { const a=[],b=[]; for (let i=0;i<=k;i++) { const x=x0+(x1-x0)*i/k, s=(yc(x+1)-yc(x-1))/2, L=Math.hypot(1,s), h=hh(x)/2; a.push([x+s/L*h,yc(x)-h/L]); b.push([x-s/L*h,yc(x)+h/L]); } return [a,b]; };
+// water running through that tube with volume flow q: one line of positions for each fraction of the half width
+export const carry = (yc,hh,q,x0,x1,fr,dt=.05) => fr.map(s=>trace(x=>[q/hh(x),0],x0,0,x1,dt).map(([x])=>[x,yc(x)+s*hh(x)/2]));
 export class Fig {
   constructor(w,h,{dark=false}={}) { this.w=w; this.h=h; this.dark=dark; this.C=dark?DARK:LIGHT; this.s=[]; this.l=[]; this.box=[]; this.id='g'+(FID++).toString(36); this.warn=[]; }
   c(k) { return k==null||k==='none' ? 'none' : (this.C[k]||k); }
@@ -68,13 +76,15 @@ export class Fig {
   g(attr,fn) { const k=this.s; this.s=[]; fn(this); const i=this.s.join(''); this.s=k; return this.raw(`<g ${attr}>${i}</g>`); }
   at(x,y,fn,deg=0,sc=1) { const P=this.T, a=rad(deg), c=Math.cos(a)*sc, q=Math.sin(a)*sc; const map=([u,v])=>[x+u*c-v*q,y+u*q+v*c]; this.T=P?p=>P(map(p)):map; const back=()=>{ this.T=P; }; const inner=fn; fn=f=>{ inner(f); back(); }; return this.g(`transform="translate(${n(x)},${n(y)})${deg?` rotate(${n(deg)})`:''}${sc!==1?` scale(${sc})`:''}"`,fn); }
   move(d,dur,fn,o={}) { const k=this.s; this.s=[]; this.moving=(this.moving||0)+1; fn(this); this.moving--; const i=this.s.join(''); this.s=k; return this.raw(`<g>${i}<animateMotion path="${d.replace(/-?\d+\.\d+/g,m=>n(+m))}" dur="${dur}s" ${o.rot?'rotate="auto" ':''}${o.begin?`begin="${o.begin}s" `:''}repeatCount="indefinite"/></g>`); }
-  anim(type,vals,dur,fn,attr='') { const k=this.s; this.s=[]; this.moving=(this.moving||0)+1; fn(this); this.moving--; const i=this.s.join(''); this.s=k; return this.raw(`<g ${attr}>${i}<animateTransform attributeName="transform" type="${type}" values="${vals.join(';')}" dur="${dur}s" repeatCount="indefinite"/></g>`); }
+  anim(type,vals,dur,fn,attr='',begin) { const k=this.s; this.s=[]; this.moving=(this.moving||0)+1; fn(this); this.moving--; const i=this.s.join(''); this.s=k; return this.raw(`<g ${attr}>${i}<animateTransform attributeName="transform" type="${type}" values="${vals.join(';')}" dur="${dur}s" ${begin?`begin="${begin}s" `:''}repeatCount="indefinite"/></g>`); }
   // swing about (cx,cy) as a pendulum of amplitude `a` degrees
   swing(cx,cy,a,dur,fn,rest=a) { const v=[]; for(let i=0;i<=24;i++) v.push(`${n(a*Math.cos(i/24*2*Math.PI))} ${n(cx)} ${n(cy)}`); return this.anim('rotate',v,dur,fn,`transform="rotate(${n(rest)} ${n(cx)} ${n(cy)})"`); }
   spin(cx,cy,dur,fn,dir=1) { return this.anim('rotate',[`0 ${n(cx)} ${n(cy)}`,`${360*dir} ${n(cx)} ${n(cy)}`],dur,fn); }
   osc(ax,ay,dur,fn,ph=0) { const v=[]; for(let i=0;i<=24;i++){const c=Math.cos(i/24*2*Math.PI+ph); v.push(`${n(ax*c)} ${n(ay*c)}`);} return this.anim('translate',v,dur,fn,`transform="translate(${v[0].replace(' ',',')})"`); }
   // a planet on an ellipse with the Sun at (fx,fy), moving with Kepler's true timing; flip puts the near end on the left
   kepler(fx,fy,a,e,dur,fn,o={}) { const N=o.n||60, v=Array.from({length:N+1},(_,i)=>{ const [x,y]=orbit(a,e,((o.m0??.1)+i/N)*2*Math.PI); return `${n(fx+(o.flip?-x:x))} ${n(fy-y)}`; }); return this.anim('translate',v,dur,fn,`transform="translate(${v[0].replace(' ',',')})"`); }
+  // things carried by a flow. lines = arrays of positions at equal time steps dt; every line sends out a new dot each `every` seconds, all lines in step
+  drift(lines,dt,every,o={}) { const T=Math.max(...lines.map(p=>(p.length-1)*dt)), m=Math.ceil(T/every-1e-9), P=+(m*every).toFixed(3), N=o.n||Math.min(72,Math.round(P/dt)); for (const p of lines) { const at=u=>{ const i=Math.min(p.length-1,u*P/dt), j=Math.floor(i), q=p[Math.min(j+1,p.length-1)], r=i-j; return [p[j][0]+(q[0]-p[j][0])*r,p[j][1]+(q[1]-p[j][1])*r]; }; const v=Array.from({length:N+1},(_,i)=>at(i/N).map(x=>n(x)).join(' ')); for (let k=0;k<m;k++) { const u=(k+(o.ph??.5))/m, s=at(u); this.anim('translate',v,P,()=>o.fn?o.fn(this):this.circ(0,0,o.r||8,{f:o.c||'g4'}),`transform="translate(${n(s[0])},${n(s[1])})"`,-(u*P).toFixed(2)); } } return this; }
   // a shape that changes between frames: frames = array of path strings with the same commands
   morph(frames,dur,o={}) { return this.raw(`<path d="${frames[0]}" ${this.st(o,'none','g4')}><animate attributeName="d" values="${[...frames,frames[0]].join(';')}" dur="${dur}s" repeatCount="indefinite"/></path>`); }
   clip(x,y,w,h,fn) { const id=this.id+'c'+this.s.length; this.raw(`<clipPath id="${id}"><rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"/></clipPath>`); return this.g(`clip-path="url(#${id})"`,fn); }
@@ -160,7 +170,11 @@ export class Fig {
   thermo(x,y,h,lev,o={}) { const w=o.w||26; this.rect(x-w/2,y-h,w,h,{f:'P',s:'g4',w:4,r:w/2}); this.circ(x,y,w*.95,{f:'P',s:'g4',w:4}); this.circ(x,y,w*.66,{f:o.c||'#C0392B'}); return this.rect(x-w*.2,y-h*lev,w*.4,h*lev,{f:o.c||'#C0392B',r:4}); }
   beaker(x,y,w,h,lev,o={}) { if (lev) this.rect(x-w/2+4,y-h*lev,w-8,h*lev-4,{f:o.f||'#CFE0EA'}); this.path(`M${n(x-w/2-10)} ${n(y-h)}Q${n(x-w/2)} ${n(y-h)} ${n(x-w/2)} ${n(y-h+12)}L${n(x-w/2)} ${n(y-8)}Q${n(x-w/2)} ${n(y)} ${n(x-w/2+10)} ${n(y)}L${n(x+w/2-10)} ${n(y)}Q${n(x+w/2)} ${n(y)} ${n(x+w/2)} ${n(y-8)}L${n(x+w/2)} ${n(y-h)}`,{s:'g4',w:6}); if (lev) this.line(x-w/2+4,y-h*lev,x+w/2-4,y-h*lev,{s:'#8FB2C6',w:4,cap:'butt'}); return this; }
   // molecules bouncing in a box (x,y,w,h); each follows a closed, precomputed path
-  gas(x,y,w,h,k,r=9,o={}) { const R=rng(o.seed||7), T=o.T||8; for(let i=0;i<k;i++){ const nx=1+Math.floor(R()*2), ny=1+Math.floor(R()*2), px=R(), py=R(), W=w-2*r, H=h-2*r, tri=u=>{u=((u%1)+1)%1;return u<.5?2*u:2-2*u;}; const X=t=>x+r+W*tri(px+nx*t),Y=t=>y+r+H*tri(py+ny*t); const br=[0,1]; for(const [p,q] of [[px,nx],[py,ny]]) for(let j=1;j<=2*q+2;j++){const t=(j/2-p)/q; if(t>0&&t<1) br.push(t);} br.sort((a,b)=>a-b); const x0=X(0),y0=Y(0), c=o.c||'g4'; if (o.still) { this.circ(x0,y0,r,{f:c}); if (o.arrows) { const a=R()*6.28,l=(o.al||34)*(0.5+R()*.9); this.v(x0,y0,Math.cos(a)*l,Math.sin(a)*l,'V',null,{w:4}); } } else this.move('M0 0L'+br.slice(1).map(t=>n(X(t)-x0)+' '+n(Y(t)-y0)).join('L'),T*(.8+R()*.5),()=>this.circ(x0,y0,r,{f:c})); } return this; }
+  // gas: k moving particles in a box; tries seeds until no two touch in the resting picture
+  gas(x,y,w,h,k,r=9,o={}) { const T=o.T||8, W=w-2*r, H=h-2*r, c=o.c||'g4', tri=u=>{u=((u%1)+1)%1;return u<.5?2*u:2-2*u;};
+    const draw=seed=>{ const R=rng(seed); return Array.from({length:k},()=>{ const nx=1+Math.floor(R()*2), ny=1+Math.floor(R()*2), px=R(), py=R(), q={nx,ny,px,py,X:t=>x+r+W*tri(px+nx*t),Y:t=>y+r+H*tri(py+ny*t)}; if (!o.still) q.d=R(); else if (o.arrows) { q.a=R()*6.28; q.l=(o.al||34)*(.5+R()*.9); } return q; }); };
+    let L, best=-1; for (let s=o.seed||7, e=s+400; s<e&&best<2*r+4; s++) { const M=draw(s); let d=1e9; for (let i=0;i<k;i++) for (let j=0;j<i;j++) d=Math.min(d,Math.hypot(M[i].X(0)-M[j].X(0),M[i].Y(0)-M[j].Y(0))); if (d>best) { best=d; L=M; } }
+    for (const {nx,ny,px,py,X,Y,d,a,l} of L) { const x0=X(0), y0=Y(0); if (o.still) { this.circ(x0,y0,r,{f:c}); if (o.arrows) this.v(x0,y0,Math.cos(a)*l,Math.sin(a)*l,'V',null,{w:4}); continue; } const br=[0,1]; for(const [p,q] of [[px,nx],[py,ny]]) for(let j=1;j<=2*q+2;j++){const t=(j/2-p)/q; if(t>0&&t<1) br.push(t);} br.sort((a,b)=>a-b); this.move('M0 0L'+br.slice(1).map(t=>n(X(t)-x0)+' '+n(Y(t)-y0)).join('L'),T*(.8+d*.5),()=>this.circ(x0,y0,r,{f:c})); } return this; }
   // cylinder with piston at fraction p of its height (0 bottom .. 1 top)
   cyl(x,y,w,h,p,o={}) { const py=y-h*p; this.rect(x-w/2,py,w,h*p,{f:o.f||'#E6ECEF'}); this.path(`M${n(x-w/2)} ${n(y-h)}L${n(x-w/2)} ${n(y)}L${n(x+w/2)} ${n(y)}L${n(x+w/2)} ${n(y-h)}`,{s:'g4',w:9}); this.rect(x-w/2+6,py-24,w-12,24,{f:'g3'}); return this.rect(x-8,py-24-(o.rod||70),16,o.rod||70,{f:'g3'}); }
   // ---- out
