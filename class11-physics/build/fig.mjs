@@ -129,7 +129,7 @@ export class Fig {
   v(x,y,dx,dy,c='F',lab,o={}) {
     const L=Math.hypot(dx,dy); if (L<1) return this; const ux=dx/L, uy=dy/L, w=o.w||8, sz=Math.min(o.h||w*1.9,L*.45);
     this.line(x,y,x+dx-ux*sz*1.5,y+dy-uy*sz*1.5,{s:c,w,d:o.d,cap:'butt',o:o.o}); if (!o.nohead) this.head(x+dx,y+dy,Math.atan2(dy,dx)*180/Math.PI,c,sz);
-    if (lab) { const sgn=o.side||1, s=o.s||32, hw=textWidth(mk(lab),s,600)/2; let lx,ly; if (o.at==='m') { const off=Math.max(14,w*1.9-1)+Math.abs(uy)*hw+Math.abs(ux)*s*.55; lx=x+dx/2+uy*off*sgn; ly=y+dy/2-ux*off*sgn; } else { const off=10+Math.abs(ux)*hw+Math.abs(uy)*s*.55; lx=x+dx+ux*off; ly=y+dy+uy*off; } if (o.dx) lx+=o.dx; if (o.dy) ly+=o.dy; this.t(lx,ly,lab,{c:o.lc||c,s,b:true}); }
+    if (lab) { const sgn=o.side||1, s=o.s||32, hw=textWidth(mk(lab),s,600)/2; let lx,ly; if (o.at==='m') { const beside=L/2-sz*2<Math.abs(ux)*hw+Math.abs(uy)*s*.5+2 /* a short arrow: the label stands next to the head, which is wider than the shaft */, off=Math.max(14,w*1.9-1)+(beside&&!o.nohead?8:0)+Math.abs(uy)*hw+Math.abs(ux)*s*.55; lx=x+dx/2+uy*off*sgn; ly=y+dy/2-ux*off*sgn; } else { const off=10+Math.abs(ux)*hw+Math.abs(uy)*s*.55; lx=x+dx+ux*off; ly=y+dy+uy*off; } if (o.dx) lx+=o.dx; if (o.dy) ly+=o.dy; this.t(lx,ly,lab,{c:o.lc||c,s,b:true}); }
     return this;
   }
   // curved arrow on a circle, angles in degrees, anticlockwise positive
