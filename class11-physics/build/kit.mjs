@@ -31,9 +31,9 @@ export const end = (next,o={}) => S('end',null,{next,...o});
 
 // ---- rendering ------------------------------------------------------------------------
 const eqs = (e,size,max,dark) => arr(e).map(x => { const [t,s]=Array.isArray(x)?x:[x,size]; return tex(t,s,{max,dark}).svg('display:block;flex:none'); }).join('');
-const txt = (t,cls='tx') => arr(t).map(p => Array.isArray(p) ? `<ul>${p.map(q=>`<li>${mk(q)}</li>`).join('')}</ul>` : `<p class="${cls}">${mk(p)}</p>`).join('');
+const txt = (t,cls='tx') => arr(t).map(p => Array.isArray(p) ? `<${p.ol?'ol':'ul'}>${p.map(q=>`<li>${mk(q)}</li>`).join('')}</${p.ol?'ol':'ul'}>` : `<p class="${cls}">${mk(p)}</p>`).join('');
 // 'para|para|- point|- point' -> ['para','para',['point','point']]
-const parse = t => { if (typeof t!=='string') return arr(t); const o=[]; for (const p of t.split('|').map(s=>s.trim()).filter(Boolean)) { if (p.startsWith('- ')) { if (!Array.isArray(o.at(-1))) o.push([]); o.at(-1).push(p.slice(2)); } else o.push(p); } return o; };
+const parse = t => { if (typeof t!=='string') return arr(t); const o=[]; for (const p of t.split('|').map(s=>s.trim()).filter(Boolean)) { const q=p.match(/^(-|\d+\.) /); if (q) { const ol=q[1]!=='-'; if (!Array.isArray(o.at(-1))||!!o.at(-1).ol!==ol) { o.push([]); o.at(-1).ol=ol; } o.at(-1).push(p.slice(q[0].length)); } else o.push(p); } return o; };
 
 export function render(ch) {
   const names = new Map(ch.toc.map(([k,v,sh])=>[k,sh||v])), out=[], warn=[]; let exN=0;
