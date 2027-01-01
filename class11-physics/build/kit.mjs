@@ -1,5 +1,5 @@
 // Slide templates. Every deck is made only from these, so every chapter looks and reads the same.
-import {Fig, mk, textWidth, rng, springPath} from './fig.mjs';
+import {Fig, mk, textWidth, wrap, rng, springPath} from './fig.mjs';
 import {tex} from './math.mjs';
 import {LIGHT, DARK, mix} from './colors.mjs';
 export {Fig, mk, tex, rng, mix, springPath, LIGHT, DARK};
@@ -109,10 +109,10 @@ function bookLine(ch) {
 }
 // the chapter as a railway route: stops in rows, running left to right, then back
 function routeMap(f,main,ch) {
-  const N=main.length, per=N<=4?N:N<=6?3:N<=8?4:N<=10?5:N<=12?4:5, rows=Math.ceil(N/per), rh=rows===1?0:rows===2?270:190, y0=rows===1?215:rows===2?118:84, x0=230, x1=1690, gap=per>1?(x1-x0)/(per-1):0, pos=[];
+  const N=main.length, per=N<=4?N:N<=6?3:N<=8?4:N<=10?5:N<=12?6:5, rows=Math.ceil(N/per), rh=rows===1?0:rows===2?270:190, y0=rows===1?215:rows===2?118:84, x0=230, x1=1690, gap=per>1?(x1-x0)/(per-1):0, pos=[];
   for (let i=0;i<N;i++) { const r=Math.floor(i/per), c=i%per; pos.push([r%2?x1-c*gap:x0+c*gap,y0+r*rh]); }
   let d=`M${x0-120} ${y0}`; for (let r=0;r<rows;r++) { const y=y0+r*rh, last=r===rows-1, l=(N-1)%per, R=r%2===0; const xe=last?(R?x0+l*gap+90:x1-l*gap-90):(R?x1+60:x0-60); d+=`L${xe} ${y}`; if (!last) { const q=rh/2; d+=`A${q} ${q} 0 0 ${R?1:0} ${xe} ${y+rh}`; } }
   f.path(d,{s:'K',w:18}); f.path(d,{s:'P',w:10}); f.path(d,{s:'K',w:10,d:'4 22',cap:'butt'});
   main.forEach(([k,t],i)=>{ const [x,y]=pos[i], nt=ch.stops&&ch.stops[k], w=Math.min(gap?gap-30:520,rows>2?350:rows===1?380:400); f.circ(x,y,20,{f:'Y',s:'K',w:6}); f.t(x,y-46,k,{s:30,b:700});
-    const s=per>=5?24:rows===1?32:27, z=rows===1?28:24, L=Math.max(1,Math.ceil(textWidth(t,s,600)/(w*.93))), h1=L*s*1.2; f.t(x,y+34+h1/2,t,{s,w,b:true,free:true}); if (nt) { const M=Math.max(1,Math.ceil(textWidth(mk(nt),z,400)/(w*.92))); f.t(x,y+46+h1+M*z*.6,nt,{s:z,w,c:'S',free:true}); } });
+    const s=per>=5?24:rows===1?32:27, z=rows===1?28:24, A=wrap(t,s,600,w*.94), B=nt?wrap(nt,z,400,w*.94):[]; f.t(x,y+34+A.length*s*.6,A.join('<br>'),{s,b:true}); if (nt) f.t(x,y+44+A.length*s*1.2+B.length*z*.6,B.join('<br>'),{s:z,c:'S'}); });
 }

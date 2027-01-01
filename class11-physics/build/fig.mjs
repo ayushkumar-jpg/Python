@@ -15,6 +15,7 @@ export function mk(s) {
   s = String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/<(?!\/?(?:b|i|u|sup|sub|br|span|a)\b)/g,'&lt;');
   // keep a number with its unit, and the parts of a unit together
   s = s.replace(/([\d}]) (?=(?:km|kg|cm|mm|nm|μm|ms|min|mol|rad|rev|kJ|kW|MW|MJ|kPa|MPa|GPa|kcal|cal|atm|Pa|Hz|eV|°C|[msNJWKhgLuF%°])(?![A-Za-zα-ω(]))/g,'$1\u00a0').replace(/(?<![A-Za-z*])(m|s|km|kg|cm|N|J|W|K|Pa|rad|mol) (?=(?:s|m|h|kg|K|mol|rad|J|N)\^)/g,'$1\u00a0');
+  s = s.replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0');
   s = s.replace(/(\d) ± (?=\d)/g,'$1\u00a0±\u00a0').replace(/(\d) × (?=10\^)/g,'$1\u00a0×\u00a0');
   s = s.replace(/(\*\w{1,2}\*(?:_\w)?\}?) = (?=[\d½−√])/g,'$1\u00a0=\u00a0');
   s = s.replace(/<->/g,'↔').replace(/->/g,'→').replace(/(^|[\s(“])"([^"]*)"/g,'$1“$2”').replace(/'/g,'’').replace(/~/g,'\u00a0');
@@ -36,11 +37,19 @@ export function textWidth(html, size, weight=400) {
   }
   return w;
 }
+// break a phrase into the fewest lines that fit, as even as possible
+export function wrap(text,size,weight,width) {
+  const W=String(text).split(' ').map(q=>textWidth(mk(q),size,weight)), sp=size*.27, words=String(text).split(' ');
+  const fit=w=>{ const L=[[]]; let c=0; W.forEach((x,i)=>{ if (c&&c+sp+x>w) { L.push([]); c=0; } L.at(-1).push(words[i]); c+=(c?sp:0)+x; }); return L; };
+  const n0=fit(width).length; let w=width; while (w>Math.max(...W)&&fit(w-4).length===n0) w-=4;
+  return fit(w).map(l=>l.join(' '));
+}
 // seeded random, so a rebuild never changes a picture
 export const rng = (a=1) => () => { a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
 
+let FID=10;
 export class Fig {
-  constructor(w,h,{dark=false}={}) { this.w=w; this.h=h; this.dark=dark; this.C=dark?DARK:LIGHT; this.s=[]; this.l=[]; this.box=[]; this.id='g'+Math.random().toString(36).slice(2,7); this.warn=[]; }
+  constructor(w,h,{dark=false}={}) { this.w=w; this.h=h; this.dark=dark; this.C=dark?DARK:LIGHT; this.s=[]; this.l=[]; this.box=[]; this.id='g'+(FID++).toString(36); this.warn=[]; }
   c(k) { return k==null||k==='none' ? 'none' : (this.C[k]||k); }
   st(o={},f='none',s='none',w=4) { const a=[`fill="${this.c(o.f??f)}"`]; const sk=o.s??s; if (sk!=='none'&&sk!=null) { a.push(`stroke="${this.c(sk)}" stroke-width="${o.w??w}"`); if (o.d) a.push(`stroke-dasharray="${o.d===true?'12 10':o.d}"`); a.push(`stroke-linecap="${o.cap||(o.d?'butt':'round')}" stroke-linejoin="round"`); } if (o.o!=null) a.push(`opacity="${o.o}"`); if (o.fo!=null) a.push(`fill-opacity="${o.fo}"`); if (o.tr) a.push(`transform="${o.tr}"`); return a.join(' '); }
   raw(x) { this.s.push(x); return this; }
@@ -54,9 +63,9 @@ export class Fig {
   curve(p,o={}) { return this.poly(p,{...o,open:true}); }
   // ---- groups and motion (loops are plain SMIL; a still shows the resting picture)
   g(attr,fn) { const k=this.s; this.s=[]; fn(this); const i=this.s.join(''); this.s=k; return this.raw(`<g ${attr}>${i}</g>`); }
-  at(x,y,fn,deg=0,sc=1) { return this.g(`transform="translate(${n(x)},${n(y)})${deg?` rotate(${n(deg)})`:''}${sc!==1?` scale(${sc})`:''}"`,fn); }
-  move(d,dur,fn,o={}) { const k=this.s; this.s=[]; fn(this); const i=this.s.join(''); this.s=k; return this.raw(`<g>${i}<animateMotion path="${d.replace(/-?\d+\.\d+/g,m=>n(+m))}" dur="${dur}s" ${o.rot?'rotate="auto" ':''}${o.begin?`begin="${o.begin}s" `:''}repeatCount="indefinite"/></g>`); }
-  anim(type,vals,dur,fn,attr='') { const k=this.s; this.s=[]; fn(this); const i=this.s.join(''); this.s=k; return this.raw(`<g ${attr}>${i}<animateTransform attributeName="transform" type="${type}" values="${vals.join(';')}" dur="${dur}s" repeatCount="indefinite"/></g>`); }
+  at(x,y,fn,deg=0,sc=1) { const P=this.T, a=rad(deg), c=Math.cos(a)*sc, q=Math.sin(a)*sc; const map=([u,v])=>[x+u*c-v*q,y+u*q+v*c]; this.T=P?p=>P(map(p)):map; const back=()=>{ this.T=P; }; const inner=fn; fn=f=>{ inner(f); back(); }; return this.g(`transform="translate(${n(x)},${n(y)})${deg?` rotate(${n(deg)})`:''}${sc!==1?` scale(${sc})`:''}"`,fn); }
+  move(d,dur,fn,o={}) { const k=this.s; this.s=[]; this.moving=(this.moving||0)+1; fn(this); this.moving--; const i=this.s.join(''); this.s=k; return this.raw(`<g>${i}<animateMotion path="${d.replace(/-?\d+\.\d+/g,m=>n(+m))}" dur="${dur}s" ${o.rot?'rotate="auto" ':''}${o.begin?`begin="${o.begin}s" `:''}repeatCount="indefinite"/></g>`); }
+  anim(type,vals,dur,fn,attr='') { const k=this.s; this.s=[]; this.moving=(this.moving||0)+1; fn(this); this.moving--; const i=this.s.join(''); this.s=k; return this.raw(`<g ${attr}>${i}<animateTransform attributeName="transform" type="${type}" values="${vals.join(';')}" dur="${dur}s" repeatCount="indefinite"/></g>`); }
   // swing about (cx,cy) as a pendulum of amplitude `a` degrees
   swing(cx,cy,a,dur,fn,rest=a) { const v=[]; for(let i=0;i<=24;i++) v.push(`${n(a*Math.cos(i/24*2*Math.PI))} ${n(cx)} ${n(cy)}`); return this.anim('rotate',v,dur,fn,`transform="rotate(${n(rest)} ${n(cx)} ${n(cy)})"`); }
   spin(cx,cy,dur,fn,dir=1) { return this.anim('rotate',[`0 ${n(cx)} ${n(cy)}`,`${360*dir} ${n(cx)} ${n(cy)}`],dur,fn); }
@@ -66,6 +75,8 @@ export class Fig {
   clip(x,y,w,h,fn) { const id=this.id+'c'+this.s.length; this.raw(`<clipPath id="${id}"><rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"/></clipPath>`); return this.g(`clip-path="url(#${id})"`,fn); }
   // ---- words
   t(x,y,s,o={}) {
+    if (this.T) [x,y]=this.T([x,y]);
+    if (this.moving) this.warn.push(`label in a moving group stays behind: “${String(s).slice(0,30)}”`);
     const size=o.s||28, html=mk(s), wt=o.b?(o.b===true?600:o.b):400, lh=o.lh||1.2;
     let w, lines=1, nowrap=true;
     if (o.w) { w=o.w; nowrap=false; const words=html.replace(/<br>/g,' \n ').split(' '); let cur=0; for (const q of words) { if (q==='\n') { lines++; cur=0; continue; } const ww=textWidth(q,size,wt), sp=size*.27; if (cur&&cur+sp+ww>w*.985) { lines++; cur=ww; } else cur+=(cur?sp:0)+ww; } }
@@ -86,7 +97,7 @@ export class Fig {
   v(x,y,dx,dy,c='F',lab,o={}) {
     const L=Math.hypot(dx,dy); if (L<1) return this; const ux=dx/L, uy=dy/L, w=o.w||8, sz=Math.min(o.h||w*1.9,L*.45);
     this.line(x,y,x+dx-ux*sz*1.5,y+dy-uy*sz*1.5,{s:c,w,d:o.d,cap:'butt',o:o.o}); if (!o.nohead) this.head(x+dx,y+dy,Math.atan2(dy,dx)*180/Math.PI,c,sz);
-    if (lab) { const sgn=o.side||1, s=o.s||32, hw=textWidth(mk(lab),s,600)/2; let lx,ly; if (o.at==='m') { const off=14+Math.abs(uy)*hw+Math.abs(ux)*s*.55; lx=x+dx/2+uy*off*sgn; ly=y+dy/2-ux*off*sgn; } else { const off=10+Math.abs(ux)*hw+Math.abs(uy)*s*.55; lx=x+dx+ux*off; ly=y+dy+uy*off; } if (o.dx) lx+=o.dx; if (o.dy) ly+=o.dy; this.t(lx,ly,lab,{c:o.lc||c,s,b:true}); }
+    if (lab) { const sgn=o.side||1, s=o.s||32, hw=textWidth(mk(lab),s,600)/2; let lx,ly; if (o.at==='m') { const off=Math.max(14,w*1.9-1)+Math.abs(uy)*hw+Math.abs(ux)*s*.55; lx=x+dx/2+uy*off*sgn; ly=y+dy/2-ux*off*sgn; } else { const off=10+Math.abs(ux)*hw+Math.abs(uy)*s*.55; lx=x+dx+ux*off; ly=y+dy+uy*off; } if (o.dx) lx+=o.dx; if (o.dy) ly+=o.dy; this.t(lx,ly,lab,{c:o.lc||c,s,b:true}); }
     return this;
   }
   // curved arrow on a circle, angles in degrees, anticlockwise positive

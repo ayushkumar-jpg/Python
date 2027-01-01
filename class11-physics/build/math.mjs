@@ -16,7 +16,7 @@ import {LIGHT, DARK} from './colors.mjs';
 
 const ad = liteAdaptor(); RegisterHTMLHandler(ad);
 const macros = C => {
-  const m = {b:['\\mathbf{#1}',1], u:['\\,\\mathrm{#1}',1], hat:['\\widehat{#1}',1], bar:['\\overline{#1}',1], half:'\\tfrac{1}{2}', dd:'\\mathrm{d}', deg:'^{\\circ}'};
+  const m = {b:['\\mathbf{#1}',1], u:['\\,\\mathrm{#1}',1], hat:['\\widehat{#1}',1], bar:['\\overline{#1}',1], half:'\\tfrac{1}{2}', dd:'\\mathrm{d}', deg:'\\mathord{\\text{°}}'};
   for (const k of 'LVAFEK') m[k] = [`\\textcolor[RGB]{${[1,3,5].map(i=>parseInt(C[k].slice(i,i+2),16)).join(',')}}{#1}`, 1];
   return m;
 };
