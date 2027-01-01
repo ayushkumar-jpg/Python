@@ -5,7 +5,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 
 | Ch | Title | Status | Deck |
 |---|---|---|---|
-| 1 | Units and Measurements | to do | |
+| 1 | Units and Measurement | done | |
 | 2 | Motion in a Straight Line | done, checked in the viewer | https://claude.ai/artifact/AwRxeY8dSxSAX4S6ZnscM7 |
 | 3 | Motion in a Plane | to do | |
 | 4 | Laws of Motion | to do | |
@@ -30,6 +30,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 6. Check how it looks in the real viewer, then tick it off above, commit and push.
 
 ## At the very end
+- Ask to allow ncert.nic.in for this environment (network card), then compare every section list with the official book and fix any difference.
 - Republish the last slide of each deck so its "Next stop" links to the next deck.
 - Put all 14 decks in a folder "Class 11 Physics" on the Artifacts page.
 - Delete the scheduled task "Continue the Class 11 physics decks".

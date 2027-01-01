@@ -14,6 +14,8 @@ export function mk(s) {
   s = String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/<(?!\/?(?:b|i|u|sup|sub|br|span|a)\b)/g,'&lt;');
   // keep a number with its unit, and the parts of a unit together
   s = s.replace(/([\d}]) (?=(?:km|kg|cm|mm|nm|μm|ms|min|mol|rad|rev|kJ|kW|MW|MJ|kPa|MPa|GPa|kcal|cal|atm|Pa|Hz|eV|°C|[msNJWKhgLuF%°])(?![A-Za-zα-ω(]))/g,'$1\u00a0').replace(/(?<![A-Za-z*])(m|s|km|kg|cm|N|J|W|K|Pa|rad|mol) (?=(?:s|m|h|kg|K|mol|rad|J|N)\^)/g,'$1\u00a0');
+  s = s.replace(/(\d) ± (?=\d)/g,'$1\u00a0±\u00a0').replace(/(\d) × (?=10\^)/g,'$1\u00a0×\u00a0');
+  s = s.replace(/(\*\w{1,2}\*(?:_\w)?\}?) = (?=[\d½−√])/g,'$1\u00a0=\u00a0');
   s = s.replace(/<->/g,'↔').replace(/->/g,'→').replace(/(^|[\s(“])"([^"]*)"/g,'$1“$2”').replace(/'/g,'’').replace(/~/g,'\u00a0');
   for (let i=0;i<3;i++) s = s.replace(/\{([LVAFEKS]):((?:[^{}]|\{[^{}]*\})*)\}/g,'<span class="c$1">$2</span>');
   s = s.replace(/\^\{([^}]*)\}/g,(_,a)=>`<sup>${a.replace(/-/g,'−')}</sup>`).replace(/\^([−-]?\w+|°)/g,(_,a)=>`<sup>${a.replace(/-/g,'−')}</sup>`);
