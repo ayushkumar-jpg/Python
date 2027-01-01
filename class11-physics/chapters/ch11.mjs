@@ -187,8 +187,8 @@ export default {
     {h:364,topic:'Isochoric and isobaric processes',also:['11.8.5'],es:44}),
 
   ex('11.8.5','Nitrogen under a free piston','3.0 moles of nitrogen are heated from 300 K to 340 K at constant pressure. *C_p*~=~29.1 J mol^-1 K^-1.|How much heat goes in? How much of it becomes work?',
-    [['\\E Q=\\mu C_p\\,'+dT+'=(3.0)(29.1)(40)=\\E{3490\\u J}','Pressure fixed, so *C_p*.'],['\\E W=\\mu R\\,'+dT+'=(3.0)(8.31)(40)=\\E{1000\\u J}','From {F:*p*}{L:Δ*V*} = *μR*Δ*T*.'],[dU+'=3490-1000=\\E{2490\\u J}','']],
-    '3.5 kJ goes in, 1.0 kJ of it becomes work.',{num:[[3*29.1*40,3490,.001],[3*8.31*40,1000,.003],[8.31/29.1,2/7,.002]],chk:'Two parts of seven do work, five stay in the gas. It is always so for nitrogen and oxygen.',es:40,fh:440},
+    [['\\E Q=\\mu C_p\\,'+dT+'=(3.0)(29.1)(40)=\\E{3490\\u J}','Pressure fixed, so *C_p*.'],['\\E W=\\mu R\\,'+dT+'=(3.0)(8.31)(40)=\\E{997\\u J}','From {F:*p*}{L:Δ*V*} = *μR*Δ*T*.'],[dU+'=3490-997\\approx\\E{2490\\u J}','']],
+    '3.5 kJ goes in, 1.0 kJ of it becomes work.',{num:[[3*29.1*40,3490,.001],[3*8.31*40,997,.001],[3490-997,2490,.002],[8.31/29.1,2/7,.002]],chk:'Two parts of seven do work, five stay in the gas. It is always so for nitrogen and oxygen.',es:40,fh:440},
     f=>{ f.cyl(250,330,230,290,.66,{rod:1}); f.gas(142,146,216,178,14,10,{seed:6,T:3.6}); f.block(170,66,160,48,''); f.flame(250,432,.85); f.v(420,200,0,-110,'K',null,{w:12}); const k=.085; f.rect(520,70,110,2490*k,{f:'E'}); f.rect(520,70+2490*k+4,110,1000*k,{f:'E',o:.45}); f.t(646,70+1245*k,'warms',{s:28,b:true,a:'s'}); f.t(646,76+2990*k,'work',{s:28,b:true,a:'s'}); f.t(575,412,'3490 J',{s:28,b:true}); }),
 
   split('11.8.6','Round trip',

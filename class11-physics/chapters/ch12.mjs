@@ -205,7 +205,7 @@ export default {
     f=>{ f.spin(528,240,7,()=>dumb(f,528,240,190,52)); f.arc(528,240,182,20,84,'V',{w:12}); f.arc(528,240,182,200,264,'V',{w:12}); cups(f,80,680,[...full(5),'empty','empty'],104,150,28); f.brace(84,444,700,'travel: 3',{s:32,b:true}); f.brace(480,708,700,'turn: 2',{s:32,b:true}); f.brace(744,972,700,'vibrate: 2',{s:32,b:true}); f.t(858,830,'only when<br>very hot',{s:28}); }),
 
   split('12.6.3','More atoms: six cups and up',
-    'A bent molecule can turn about all three axes. So water and methane have six cups at least.|Every kind of vibration that is at work adds two more. If there are *f* of them, the gas has 6~+~2*f* cups.',
+    'A molecule that is not straight can turn about all three axes. So water and methane have six cups at least.|Every kind of vibration that is at work adds two more. If there are *f* of them, the gas has 6~+~2*f* cups.',
     {eq:['C_V=(3+f)R','C_p=(4+f)R'],es:48,un:'γ = (4 + *f*)/(3 + *f*). The more cups, the closer γ comes to 1.'},
     f=>{ f.swing(528,220,16,4,()=>water(f,528,200,2),0); curl(f,528,70,70,0,10); curl(f,800,220,70,90,10); f.at(0,0,()=>f.arc(528,230,210,200,246,'V',{w:11})); cups(f,64,680,[...full(6),'full','pale'],92,136,26); f.brace(66,392,700,'travel: 3',{s:32,b:true}); f.brace(420,746,700,'turn: 3',{s:32,b:true}); f.brace(776,992,700,'+ 2',{s:32,b:true}); f.t(884,836,'for each kind<br>of vibration',{s:28}); }),
 

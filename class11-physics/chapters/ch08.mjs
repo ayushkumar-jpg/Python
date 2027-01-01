@@ -62,7 +62,7 @@ export default {
       fig:f=>{ const b=[130,250],h=160,d=62; f.poly([b,[b[0]+230,b[1]],[b[0]+230+d,b[1]-h],[b[0]+d,b[1]-h]],{f:'g3'}); f.path(`M${b[0]} ${b[1]}V${b[1]-h}H${b[0]+230}V${b[1]}`,{s:'g4',w:4,d:true}); f.dim(b[0],62,b[0]+d,62,'Δ*x*',{s:32,tick:false}); f.dim(88,b[1]-h,88,b[1],'*L*',{s:34,side:-1}); f.ang(...b,74,69,90,'θ',{off:26,s:30}); }},
     {h:'Volume strain',eq:'\\frac{\\L{\\Delta V}}{\\L V}',x:'The lost volume, compared with the whole.',
       fig:f=>{ f.circ(266,160,122,{f:'none',s:'g4',w:4,d:true}); f.ball(266,160,94); f.note(446,60,'{L:Δ*V*}',266+108*C(32),160-108*S(32),{s:34,b:true,lx:418,ly:70}); f.t(266,160,'{L:*V*}',{s:38,b:true,free:true}); }}],
-    {h:310,es:42,after:'A strain has no unit, because it is a length over a length. In metals it stays below about 0.001. These pictures exaggerate wildly.'}),
+    {h:310,es:42,after:'A strain has no unit: like is divided by like. In metals that spring back it is only about 0.001, so these pictures exaggerate wildly.'}),
 
   ex('8.2','The cable of a lift','A lift with people in it has a mass of 800 kg. It hangs at rest on a steel cable with a cross-section of 2.0 cm^2.|Find the stress in the cable.',
     [['\\F F=m\\A g=800\\times 9.8=\\F{7840\\u N}','At rest, the cable pulls as hard as the weight.'],['\\L A=2.0\\u{cm^2}=\\L{2.0\\times 10^{-4}\\u{m^2}}','Remember: 1 m^2 = 10^4 cm^2.'],[st+'=\\frac{7840}{2.0\\times 10^{-4}}=\\F{3.9\\times 10^7\\u{Pa}}','']],

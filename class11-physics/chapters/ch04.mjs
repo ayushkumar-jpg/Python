@@ -71,7 +71,7 @@ export default {
     fig:f=>{ [[90,120],[300,70],[560,150],[640,330],[120,420],[420,300],[250,600],[620,620],[80,760],[480,840],[330,880],[600,470]].forEach(([x,y],i)=>f.circ(x,y,i%3?4:6,{f:'#F3D7A9'})); const d=()=>{ f.rect(-34,-30,68,60,{f:'g2',r:6}); f.rect(-112,-18,66,36,{f:'g3'}); f.rect(46,-18,66,36,{f:'g3'}); f.path('M-22 -30Q0 -76 22 -30Z',{f:'P'}); f.v(124,0,150,0,'V',null,{w:9}); }; f.anim('translate',['60 500','420 500'],9,d,'transform="translate(260,500)"'); f.t(350,700,'engine off, no star near:<br>it drifts on at the same velocity',{s:28}); }}),
 
   cards('4.4','Zero net force does not mean no force',[
-    {h:'At rest: two forces cancel',x:'The floor pushes up exactly as hard as gravity pulls down.',
+    {h:'At rest: two forces cancel',x:'The table pushes up exactly as hard as gravity pulls down.',
       fig:f=>{ f.line(0,350,533,350,{s:'g4',w:5}); f.rect(110,232,313,18,{f:'g4'}); for (const x of [126,391]) f.rect(x,250,16,100,{f:'g3'}); f.block(186,140,160,92); f.v(266,186,0,-140,'F','*N*',{s:34,at:'m',side:-1}); f.v(266,186,0,140,'F','*W*',{s:34,at:'m',dy:24,dx:8}); }},
     {h:'Steady speed: still in balance',x:'Pull forward equals friction backward, so the velocity stays.',
       fig:f=>{ rail(f,320); wagon(f,166,320,200,110); f.v(366,256,130,0,'F','pull',{at:'m',s:28}); f.v(166,256,-130,0,'F','friction',{at:'m',s:28,side:-1}); f.v(190,130,150,0,'V','**v**',{s:32}); }},
