@@ -55,3 +55,16 @@ export function angle(f,p,a,b,r,lab,o={}) { let A=dir(p,a), B=dir(p,b); let d=((
 export function ticks(f,a,b,n=1,o={}) { const L=dist(a,b), u=[(b[0]-a[0])/L,(b[1]-a[1])/L], m=mid(a,b,o.at??.5), h=o.h||14; for (let i=0;i<n;i++) { const s=(i-(n-1)/2)*10; f.line(m[0]+u[0]*s-u[1]*h,m[1]+u[1]*s+u[0]*h,m[0]+u[0]*s+u[1]*h,m[1]+u[1]*s-u[0]*h,{s:o.c||'K',w:4,cap:'butt'}); } return f; }
 // label beside the middle of a side, on the side away from the point q
 export function side(f,a,b,q,lab,o={}) { const m=mid(a,b,o.at??.5), L=dist(a,b); let n=[-(b[1]-a[1])/L,(b[0]-a[0])/L]; if ((q[0]-m[0])*n[0]+(q[1]-m[1])*n[1]>0) n=[-n[0],-n[1]]; const k=o.off??34; return f.t(m[0]+n[0]*k,m[1]+n[1]*k,lab,{s:o.s||34,b:o.b??true,c:o.c}); }
+
+// ---- graphs and motion ---------------------------------------------------------------------
+const d1 = s => s.replace(/-?\d+\.\d+/g,m=>String(+(+m).toFixed(1)));
+// small bare axes with one curve; o: xr,yr ranges, from/to, c, parts
+export function mini(f,x,y,w,h,fn,o={}) { const xr=o.xr||[-2,2], yr=o.yr||[-2,2], X=v=>x+(v-xr[0])/(xr[1]-xr[0])*w, Y=v=>y+h-(v-yr[0])/(yr[1]-yr[0])*h; if (!o.bare) { f.line(x-6,Y(0),x+w+4,Y(0),{s:'K',w:3}); f.head(x+w+12,Y(0),0,'K',7); f.line(X(0),y+h+6,X(0),y-4,{s:'K',w:3}); f.head(X(0),y-12,-90,'K',7); } if (fn) for (const [a,b] of o.parts||[[o.from??xr[0],o.to??xr[1]]]) { const p=[]; for (let i=0;i<=60;i++) { const v=a+(b-a)*i/60; p.push([X(v),Y(fn(v))]); } f.curve(p,{s:o.c||'F',w:o.w||7,d:o.d}); } return {X,Y}; }
+// an outline that changes all the time: fn(u) is its path at the phase u = 0..1 of one round, still = the phase of the resting picture
+export const live = (f,still,fn,dur,o={}) => f.raw(`<path d="${d1(fn(still))}" ${f.st(o,'none','g4')}><animate attributeName="d" values="${Array.from({length:(o.n||48)+1},(_,i)=>d1(fn(i/(o.n||48)))).join(';')}" dur="${dur}s" repeatCount="indefinite"/></path>`);
+// a thing drawn at (0,0) that travels along pos(u) = [x,y]
+export const ride = (f,still,pos,dur,draw,n=48) => f.anim('translate',Array.from({length:n+1},(_,i)=>d1(pos(i/n).join(' '))),dur,draw,`transform="translate(${d1(pos(still).join(','))})"`);
+// outline of a toothed wheel with N teeth of module m around (x,y); a0 = direction of one tooth in degrees
+export const gear = (x,y,N,m,a0=0) => { const r=m*N/2, a=360/N, p=[]; for (let i=0;i<N;i++) for (const [q,k] of [[-.28,r-m*1.1],[-.13,r+m*.85],[.13,r+m*.85],[.28,r-m*1.1]]) { const w=rad(a0+(i+q)*a); p.push([x+k*Math.cos(w),y-k*Math.sin(w)]); } return p; };
+// a round window that shows only what is drawn inside it
+export function lens(f,cx,cy,r,draw,o={}) { const id='w'+f.id+(VID++); f.circ(cx,cy,r,{f:'P'}); f.raw(`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>`); f.g(`clip-path="url(#${id})"`,draw); return f.circ(cx,cy,r,{f:'none',s:o.s||'g4',w:o.w||7}); }

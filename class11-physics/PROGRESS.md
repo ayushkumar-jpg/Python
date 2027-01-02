@@ -5,6 +5,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 
 | Ch | Title | Status | Deck |
 |---|---|---|---|
+| 0 | Basic Mathematics (20 stops, from counting to calculus) | done | https://claude.ai/artifact/B1KFmsxQVSkLVfsKJLGYef |
 | 1 | Units and Measurement | done | https://claude.ai/artifact/KC6rgtCDdiRVDRmtuFD7WE |
 | 2 | Motion in a Straight Line | done | https://claude.ai/artifact/AwRxeY8dSxSAX4S6ZnscM7 |
 | 3 | Motion in a Plane | done | https://claude.ai/artifact/Xnp2SLeRrH6o4awmJrJVo9 |

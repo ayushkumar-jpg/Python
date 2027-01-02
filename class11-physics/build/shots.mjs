@@ -1,4 +1,5 @@
 // node build/shots.mjs 2 [all | 3,7-9] [--per 6]   -> shots/ch02-*.png contact sheets, plus layout checks
+// a long deck in parts side by side: for r in 1-60 61-120 121-999; do node build/shots.mjs 0 $r --check & done; wait
 import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url'; import {createRequire} from 'module';
 const require=createRequire(import.meta.url); let pw; try { pw=require('playwright'); } catch { pw=require('/opt/node-tools/node_modules/playwright'); }
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'), a=process.argv.slice(2), nn=String(a[0]).padStart(2,'0');
@@ -7,7 +8,7 @@ const dir=`${root}/out/ch${nn}/project`, deck=JSON.parse(fs.readFileSync(dir+'/d
 let ids=deck.order; if (pick!=='all') { const s=new Set(); for (const p of pick.split(',')) { const [x,y]=p.split('-').map(Number); for(let i=x;i<=(y||x);i++) s.add(i); } ids=ids.filter((_,i)=>s.has(i+1)); }
 const faces=fs.readdirSync(root+'/.fonts').filter(f=>f.endsWith('.ttf')).map(f=>{ const m=f.match(/^(.*)-(\d+)(i?)\.ttf$/); const fam=m[1].replace(/([a-z])([A-Z])/g,'$1 $2'); return `@font-face{font-family:'${fam}';font-weight:${m[2]};font-style:${m[3]?'italic':'normal'};src:url(data:font/ttf;base64,${fs.readFileSync(`${root}/.fonts/${f}`).toString('base64')})}`; }).join('');
 const base=`*{margin:0}body{font:32px/1.2 sans-serif}body>section{width:1920px!important;height:1080px!important;overflow:hidden!important;box-sizing:border-box!important;position:relative;isolation:isolate}section[hidden],aside{display:none!important}h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}h3{font-size:44px;font-weight:600}p,li,h1,h2,h3,td,th{overflow-wrap:break-word;text-wrap:pretty}table{width:100%;border-collapse:separate;border-spacing:0;border:solid #0003;border-width:2px 0 0 2px}th,td{padding:.35em .6em;text-align:left;border:solid #0003;border-width:0 2px 2px 0}x-shape,x-icon{display:block}`;
-const all=deck.order.map(id=>({id,h:fs.readFileSync(`${dir}/slides/${id}.html`,'utf8').replace(/class="([^"]*\bfragment\b)/g,'class="$1 visible')}));
+const all=ids.map(id=>({id,h:fs.readFileSync(`${dir}/slides/${id}.html`,'utf8').replace(/class="([^"]*\bfragment\b)/g,'class="$1 visible')}));
 const html=`<!doctype html><meta charset="utf-8"><style>${faces}${base}${fs.readFileSync(dir+'/deck.css','utf8')}</style><body>${all.map(s=>s.h).join('')}`;
 const br=await pw.chromium.launch({args:['--host-resolver-rules=MAP * ^NOTFOUND']}); const pg=await br.newPage({viewport:{width:1920,height:1080}});
 await pg.setContent(html,{waitUntil:'load'}); await pg.evaluate(()=>document.fonts.ready);
