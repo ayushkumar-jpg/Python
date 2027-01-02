@@ -13,3 +13,5 @@ h3.hook { font-family:'Fira Sans Condensed',Arial,sans-serif; font-size:48px; li
 .ck .q { width:860px; }
 .ck .go { width:130px; font-size:30px; line-height:1.36; font-weight:600; text-align:right; }
 .ck .go a { color:#FCFCFA; }
+
+.used a{white-space:nowrap}

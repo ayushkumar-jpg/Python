@@ -10,7 +10,8 @@ const rad = d => d*Math.PI/180;
 
 // a short sum stays on one line, a long one breaks only in front of = (maths deck; the kit switches it on)
 const OP='(?:[×÷+−=≈<>≤≥±:∪∩∈∉≠∝]|->|→)', CHAIN=new RegExp(`[^\\s|]+(?: ${OP} [^\\s|]+)+`,'g');
-const glue = s => s.replace(CHAIN, m => { const len=q=>q.replace(/\*|[{}_^]|<[^>]*>|[LVAFEKS]:/g,'').length, nb=q=>q.replace(/ /g,'\u00a0'); if (len(m)<=24) return nb(m);
+const FN=/(?<![A-Za-z])(log(?:_(?:\w+|\{[^}]*\}|\*\w\*))?|ln|sin|cos|tan|cot|sec|cosec|HCF|LCM)(\^(?:\w+|\{[^}]*\}))? (?=[\w*({√−])/g;
+const glue = s => s.replace(/(\S) …/g,'$1\u00a0…').replace(FN,'$1$2\u00a0').replace(CHAIN, m => { const len=q=>q.replace(/\*|[{}_^]|<[^>]*>|[LVAFEKS]:/g,'').length, nb=q=>q.replace(/ /g,'\u00a0'); if (len(m)<=24) return nb(m);
   return m.split(/ (?=(?:=|≈|->|→) )/).map(p=>{ const q=p.replace(/^(=|≈|->|→) /,'$1\u00a0'); return len(q)<=24?nb(q):q.replace(/ ([×÷]) /g,'\u00a0$1\u00a0'); }).join(' '); });
 // light markup -> HTML:  *x* italic  **F** bold  _{i} ^{-1} scripts  {V:v} quantity colour  -> arrow
 export function mk(s) {

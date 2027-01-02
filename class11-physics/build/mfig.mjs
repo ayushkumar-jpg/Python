@@ -37,3 +37,21 @@ export function bars(f,x,y,w,gap,hs,c='L',o={}) { hs.forEach((h,i)=>{ const X=x+
 export function bubble(f,x,y,w,h,tx,ty,o={}) { const r=22, m=Math.max(x+r+20,Math.min(x+w-r-60,tx-20)); f.path(`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${m+44}L${tx} ${ty}L${m} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`,{f:o.f||'P',s:o.s||'g4',w:4}); return f; }
 // lamp on a wire that is lit for a moment every `dur` seconds (one short flash per round)
 export function lamp(f,x,y,dur,c='#FFCB05') { f.line(x,y-150,x,y-70,{s:'g4',w:5}); f.rect(x-26,y-78,52,34,{f:'g4',r:6}); const fl=(el)=>f.raw(el.replace('/>',`><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;${(.5/dur).toFixed(3)};${(.9/dur).toFixed(3)};${(1-.35/dur).toFixed(3)};1" dur="${dur}s" repeatCount="indefinite"/></circle>`)); f.circ(x,y,62,{f:'P',s:'g4',w:5}); fl(`<circle cx="${x}" cy="${y}" r="104" fill="${c}" fill-opacity=".3"/>`); fl(`<circle cx="${x}" cy="${y}" r="59" fill="${c}"/>`); return f; }
+
+// ---- plane geometry: points are [x,y] on the screen --------------------------------------
+export const mid = (a,b,t=.5) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+export const dist = (a,b) => Math.hypot(b[0]-a[0],b[1]-a[1]);
+// foot of the perpendicular from p on the line ab
+export const foot = (p,a,b) => { const d=[b[0]-a[0],b[1]-a[1]], t=((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/(d[0]**2+d[1]**2); return [a[0]+t*d[0],a[1]+t*d[1]]; };
+// point where the lines ab and cd cross
+export const cross = (a,b,c,d) => { const r=[b[0]-a[0],b[1]-a[1]], s=[d[0]-c[0],d[1]-c[1]], k=r[0]*s[1]-r[1]*s[0], t=((c[0]-a[0])*s[1]-(c[1]-a[1])*s[0])/k; return [a[0]+t*r[0],a[1]+t*r[1]]; };
+// direction from p to a in degrees, anticlockwise, 0 = right
+export const dir = (p,a) => Math.atan2(p[1]-a[1],a[0]-p[0])/rad(1);
+export const seg = (f,a,b,o={}) => f.line(a[0],a[1],b[0],b[1],{s:o.c||'g5',w:o.w||6,d:o.d});
+export const tri = (f,a,b,c,o={}) => f.poly([a,b,c],{f:o.f||'P',s:o.s||'g4',w:o.w||6});
+// angle at p between the rays to a and b, filled slice with a label
+export function angle(f,p,a,b,r,lab,o={}) { let A=dir(p,a), B=dir(p,b); let d=((B-A)%360+360)%360; if (d>180&&!o.reflex) { [A,B]=[B,A]; d=360-d; } B=A+d; const c=o.c||'A'; if (Math.abs(d-90)<.5&&!o.round) f.poly([p,[p[0]+r*.7*Math.cos(rad(A)),p[1]-r*.7*Math.sin(rad(A))],[p[0]+r*.7*(Math.cos(rad(A))+Math.cos(rad(B))),p[1]-r*.7*(Math.sin(rad(A))+Math.sin(rad(B)))],[p[0]+r*.7*Math.cos(rad(B)),p[1]-r*.7*Math.sin(rad(B))]],{f:pale(c,o.t??.55),s:c,w:4}); else f.path(`M${p[0]} ${p[1]}L${p[0]+r*Math.cos(rad(A))} ${p[1]-r*Math.sin(rad(A))}A${r} ${r} 0 ${d>180?1:0} 0 ${p[0]+r*Math.cos(rad(B))} ${p[1]-r*Math.sin(rad(B))}Z`,{f:pale(c,o.t??.55),s:c,w:4}); if (lab) { const m=rad((A+B)/2), q=r+(o.off??30); f.t(p[0]+q*Math.cos(m),p[1]-q*Math.sin(m),lab,{s:o.s||32,b:o.b??true,c}); } return f; }
+// n short ticks in the middle of a side: sides with the same number of ticks are equal
+export function ticks(f,a,b,n=1,o={}) { const L=dist(a,b), u=[(b[0]-a[0])/L,(b[1]-a[1])/L], m=mid(a,b,o.at??.5), h=o.h||14; for (let i=0;i<n;i++) { const s=(i-(n-1)/2)*10; f.line(m[0]+u[0]*s-u[1]*h,m[1]+u[1]*s+u[0]*h,m[0]+u[0]*s+u[1]*h,m[1]+u[1]*s-u[0]*h,{s:o.c||'K',w:4,cap:'butt'}); } return f; }
+// label beside the middle of a side, on the side away from the point q
+export function side(f,a,b,q,lab,o={}) { const m=mid(a,b,o.at??.5), L=dist(a,b); let n=[-(b[1]-a[1])/L,(b[0]-a[0])/L]; if ((q[0]-m[0])*n[0]+(q[1]-m[1])*n[1]>0) n=[-n[0],-n[1]]; const k=o.off??34; return f.t(m[0]+n[0]*k,m[1]+n[1]*k,lab,{s:o.s||34,b:o.b??true,c:o.c}); }
