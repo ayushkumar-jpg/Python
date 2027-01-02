@@ -52,7 +52,7 @@ export default {
     {h:'Solid: keeps its shape',x:'Push it sideways and it pushes back.',
       fig:f=>{ f.beaker(266,296,230,230,0); for (let r=0;r<4;r++) for (let c=0;c<4;c++) f.circ(219+c*31,272-r*31,15,{f:'g4'}); }},
     {h:'Liquid: keeps its volume',x:'It takes the shape of its cup and ends in a flat surface. You can hardly squeeze it.',
-      fig:f=>{ f.beaker(266,296,230,230,.6,{f:W}); const R=rng(5),p=[]; for (let i=0;i<9000;i++) { const x=170+R()*192,y=176+R()*100; if (p.every(q=>Math.hypot(q[0]-x,q[1]-y)>30.5)) p.push([x,y]); } for (const [x,y] of p) f.circ(x,y,15,{f:'g4'}); }},
+      fig:f=>{ f.beaker(266,296,230,230,.6,{f:W}); f.liquid(156,66,220,226,24,15,{seed:4,loose:.15,flow:100,heat:10,sink:60}); }},
     {h:'Gas: keeps neither',x:'It fills every corner of its box, and you can squeeze it easily.',
       fig:f=>{ f.rect(151,66,230,230,{f:'P',s:'g4',w:7,r:4}); f.gas(156,71,220,220,9,15,{seed:23,T:9}); }}],
     {h:360,topic:'Solids, liquids and gases',after:'Liquids and gases flow, so both are **fluids**. A fluid at rest cannot hold a sideways push. That one fact leads to this whole chapter.'}),

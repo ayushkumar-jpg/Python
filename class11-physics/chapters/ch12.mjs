@@ -68,8 +68,8 @@ export default {
     f=>{ const ap=(x,y,r,c,l)=>{ f.path(`M${x} ${y-r*.8}Q${x+r*.05} ${y-r*1.15} ${x+r*.22} ${y-r*1.34}`,{s:'#6B3A20',w:r*.09}); f.path(`M${x+r*.14} ${y-r*1.08}Q${x+r*.34} ${y-r*1.48} ${x+r*.78} ${y-r*1.36}Q${x+r*.6} ${y-r*1.02} ${x+r*.14} ${y-r*1.08}Z`,{f:l}); }; f.circ(150,760,52,{f:RED}); ap(150,762,52,RED,'#5E8A3A'); f.t(150,860,'8 cm',{s:32,b:true}); f.path('M216 706Q280 640 352 616',{s:'K',w:6,d:true}); f.head(364,612,-18,'K',14); ap(660,490,300,'#8FB8CE','#5E8A3A'); f.earth(660,490,300,{f:'#8FB8CE',land:'#7FA650'}); f.t(660,860,'12 700 km',{s:32,b:true}); f.tag(660,560,'one atom = ?',{s:40}); }),
 
   cards('12.2','Same balls, three ways to live',[
-    {h:'Solid',x:'Every atom has its own place. It only trembles there.',fig:f=>{ const R=rng(8); for (let j=0;j<5;j++) for (let i=0;i<7;i++) { const a=R()*360; f.osc(4*C(a),4*S(a),.9+.5*R(),()=>f.circ(122+i*48,68+j*48,21,{f:'g4'}),R()*6); } }},
-    {h:'Liquid',x:'Just as close together, but they slide past each other.',fig:f=>{ const R=rng(3); f.path('M84 60V302H448V60',{s:'g3',w:8}); for (let j=0;j<4;j++) for (let i=0;i<7;i++) { if ((i*3+j*5)%11===4) continue; const a=R()*360; f.osc(9*C(a),7*S(a),2.2+1.4*R(),()=>f.circ(122+i*48+(j%2?9:-9)+5*R(),270-j*47+6*R(),21,{f:'g4'}),R()*6); } }},
+    {h:'Solid',x:'Every atom has its own place. It only trembles there.',fig:f=>{ const R=rng(8); for (let j=0;j<5;j++) for (let i=0;i<7;i++) { const a=R()*360; f.osc(3*C(a),3*S(a),.9+.5*R(),()=>f.circ(122+i*48,68+j*48,21,{f:'g4'}),R()*6); } }},
+    {h:'Liquid',x:'Just as close together, but they slide past each other.',fig:f=>{ f.path('M84 60V302H448V60',{s:'g3',w:8}); f.liquid(88,60,356,238,27,21,{seed:3,loose:.15,flow:110,heat:18,sink:40}); }},
     {h:'Gas',x:'About ten times as far apart. They fly straight until they hit something.',fig:f=>{ f.rect(66,34,400,268,{s:'g3',w:8,f:'none'}); f.gas(74,42,384,252,5,21,{seed:5,T:5}); }}],
     {h:372,after:'In solids and liquids the atoms are about 2 × 10^-10 m apart. In a gas they have plenty of room.'}),
 
@@ -86,7 +86,7 @@ export default {
   split('12.2','A grain that never rests',
     'In 1827 Robert Brown watched tiny grains in water. They danced for ever, although they were not alive.|Water molecules hit each grain from all sides. At any moment one side gets a few more hits, and the grain jerks away.',
     {extra:true,topic:'Brownian motion',un:'Einstein calculated the dance in 1905, Jean Perrin measured it in 1908. After that nobody doubted atoms.'},
-    f=>{ f.rect(40,40,976,760,{f:'#DCE9EF',r:20}); f.gas(52,52,952,736,34,10,{seed:12,T:6,c:W2}); const R=rng(21), p=[[230,560]]; for (let i=1;i<34;i++) { const t=i/34*360, a=R()*360, l=40+75*R(), q=p[p.length-1], g=[528-300*C(t)+40*S(3*t),420+150*C(t)*.9-190*S(t)]; p.push([Math.min(900,Math.max(140,q[0]+l*C(a)+(g[0]-q[0])*.55)),Math.min(690,Math.max(130,q[1]+l*S(a)+(g[1]-q[1])*.55))]); } p.push(p[0]); f.path(zig(p),{s:'g3',w:5}); f.move(rel(p),20,()=>f.circ(...p[0],58,{f:'#B98A55',s:'#8A6238',w:6})); f.t(528,862,'one grain under the microscope, and its path',{s:32,b:true}); }),
+    f=>{ f.rect(40,40,976,760,{f:'#DCE9EF',r:20}); f.gas(46,46,964,748,64,9,{seed:53,v:260,c:W2,and:[1,58,'#B98A55',3,'#8A6238'],F:20,keys:2000,trace:'g3'}); f.t(528,862,'one grain under the microscope, and its path',{s:32,b:true}); }),
 
   think('12.3','Two equal balloons. Which~has more molecules?',
     'One is full of helium, the other of carbon dioxide. Pressure and temperature are the same.|- the helium balloon|- the carbon dioxide balloon|- both the same',
@@ -101,9 +101,9 @@ export default {
 
   cards('12.3','Two old laws inside it',[
     {h:'Boyle: the temperature stays',eq:pV+'=\\text{constant}',x:'Half the volume, twice the pressure.',
-      fig:f=>{ const a=f.axes({x:90,y:56,w:330,h:210,xr:[0,10],yr:[0,10],xt:[[4,'1'],[8,'2']],yt:[[4,'1'],[8,'2']],xl:'volume *V*',xc:'L',yl:'pressure *p*',yc:'F',grid:false}); a.seg(4,0,4,8); a.seg(0,8,4,8); a.seg(8,0,8,4); a.seg(0,4,8,4); a.fn(v=>32/v,{from:3.5,to:9.8,w:9}); a.dot(4,8); a.dot(8,4); for (const [x,p,s] of [[560,.72,4],[712,.36,8]]) { f.cyl(x,290,116,210,p,{rod:20}); f.gas(x-52,292-210*p,104,210*p-8,8,9,{seed:s,T:3.5}); } }},
+      fig:f=>{ const a=f.axes({x:90,y:56,w:330,h:210,xr:[0,10],yr:[0,10],xt:[[4,'1'],[8,'2']],yt:[[4,'1'],[8,'2']],xl:'volume *V*',xc:'L',yl:'pressure *p*',yc:'F',grid:false}); a.seg(4,0,4,8); a.seg(0,8,4,8); a.seg(8,0,8,4); a.seg(0,4,8,4); a.fn(v=>32/v,{from:3.5,to:9.8,w:9}); a.dot(4,8); a.dot(8,4); for (const [x,p,s] of [[560,.72,4],[712,.36,8]]) { f.cyl(x,290,116,210,p,{rod:20}); f.gas(x-52,292-210*p,104,210*p-8,8,9,{seed:s,v:110}); } }},
     {h:'Charles: the pressure stays',eq:'\\frac{\\L V}{T}=\\text{constant}',x:'Twice the temperature in kelvin, twice the volume.',
-      fig:f=>{ const a=f.axes({x:90,y:56,w:330,h:210,xr:[0,700],yr:[0,7.6],xt:[300,600],yt:[[3,'1'],[6,'2']],xl:'*T* in K',yl:'volume *V*',yc:'L',grid:false}); a.seg(300,0,300,3); a.seg(0,3,300,3); a.seg(600,0,600,6); a.seg(0,6,600,6); a.fn(t=>t/100,{from:150,to:690,w:9}); a.seg(0,0,150,1.5,{c:'K',w:6}); a.dot(300,3); a.dot(600,6); for (const [x,p,s,t] of [[560,.36,8,5],[712,.72,4,2.6]]) { f.cyl(x,290,116,210,p,{rod:20}); f.gas(x-52,292-210*p,104,210*p-8,8,9,{seed:s,T:t}); } }}],
+      fig:f=>{ const a=f.axes({x:90,y:56,w:330,h:210,xr:[0,700],yr:[0,7.6],xt:[300,600],yt:[[3,'1'],[6,'2']],xl:'*T* in K',yl:'volume *V*',yc:'L',grid:false}); a.seg(300,0,300,3); a.seg(0,3,300,3); a.seg(600,0,600,6); a.seg(0,6,600,6); a.fn(t=>t/100,{from:150,to:690,w:9}); a.seg(0,0,150,1.5,{c:'K',w:6}); a.dot(300,3); a.dot(600,6); for (const [x,p,s,v] of [[560,.36,8,110],[712,.72,4,110*Math.SQRT2]]) { f.cyl(x,290,116,210,p,{rod:20}); f.gas(x-52,292-210*p,104,210*p-8,8,9,{seed:s,v}); } }}],
     {h:340,after:'Both follow from '+'{F:*p*}{L:*V*} = *Nk*_B*T*. Keep one quantity fixed and watch the other two.'}),
 
   split('12.3','Nearly ideal',
@@ -114,7 +114,7 @@ export default {
   split('12.3','Each gas pushes alone',
     'Mix two gases that do not react. Each one pushes on the walls as if it had the box to itself. Its share is called its **partial pressure**.',
     {topic:'Dalton’s law of partial pressures',eq:'\\F p=\\F{p_1}+\\F{p_2}+\\dots',es:56,un:'In the air nitrogen gives 78% of the pressure, oxygen 21% and argon 1%.'},
-    f=>{ const g=(x,n,o,t,l)=>{ box(f,x,300,270,270); if (n) f.gas(x+6,306,258,258,n,12,{seed:3,T:5,c:'g5'}); if (o) f.gas(x+6,306,258,258,o,17,{seed:9,T:6,c:'g3',mix:true}); f.t(x+135,250,t,{s:32,b:true}); f.t(x+135,620,l,{s:36,b:true}); }; g(46,12,0,'nitrogen alone','{F:0.8 bar}'); f.t(355,435,'+',{s:64,b:true}); g(393,0,3,'oxygen alone','{F:0.2 bar}'); f.t(701,435,'=',{s:64,b:true}); g(740,12,3,'both together','{F:1.0 bar}'); f.t(528,760,'the same box and the same temperature each time',{s:32}); }),
+    f=>{ const g=(x,n,o,t,l)=>{ box(f,x,300,270,270); f.at(x,0,()=>{ if (n) f.gas(6,306,258,258,n,11,{seed:2,T:7,c:'g5'}); if (o) f.gas(6,306,258,258,o,15,{seed:22,c:'g3',mix:true}); }); f.t(x+135,250,t,{s:32,b:true}); f.t(x+135,620,l,{s:36,b:true}); }; g(46,8,0,'nitrogen alone','{F:0.8 bar}'); f.t(355,435,'+',{s:64,b:true}); g(393,0,2,'oxygen alone','{F:0.2 bar}'); f.t(701,435,'=',{s:64,b:true}); g(740,8,2,'both together','{F:1.0 bar}'); f.t(528,760,'the same box and the same temperature each time',{s:32}); }),
 
   ex('12.3','How empty is the air?','A room has air at 1.0 × 10^5 Pa and 300 K. A molecule is about 3 × 10^-10 m across.|How many molecules are there in 1 cm^3? How far is it from one to the next?',
     [['n=\\frac{N}{\\L V}=\\frac{\\F p}{k_BT}=\\frac{1.0\\times 10^5}{(1.38\\times 10^{-23})(300)}=2.4\\times 10^{25}\\u{m^{-3}}','The gas law, for 1 m^3.'],['N=2.4\\times 10^{25}\\times 10^{-6}=2.4\\times 10^{19}','1 cm^3 is 10^-6 m^3.'],['\\L a=\\frac{1}{\\sqrt[3]{n}}=\\L{3.5\\times 10^{-9}\\u m}','Each molecule has a little cube with sides {L:*a*} for itself.']],
@@ -157,7 +157,7 @@ export default {
   think('12.4.2','Helium meets CO_2. Who is faster?',
     'Both gases share one box. They have been together for hours and are at the same temperature.|- helium, because it is light|- carbon dioxide, because it is heavy|- both are equally fast',
     'Helium, more than three times as fast. At the same temperature both have the same mean kinetic energy. So the light ones must fly faster.',
-    f=>{ box(f,88,70,880,600); f.gas(96,78,864,584,8,38,{seed:6,T:13,c:'g5'}); f.gas(96,78,864,584,11,15,{seed:15,T:4,c:'g3',mix:true}); f.circ(150,762,15,{f:'g3'}); f.t(186,762,'helium, mass 4 u',{s:32,b:true,a:'s'}); f.circ(150,844,34,{f:'g5'}); f.t(206,844,'carbon dioxide, mass 44 u',{s:32,b:true,a:'s'}); }),
+    f=>{ box(f,88,70,880,600); f.gas(96,78,864,584,8,38,{seed:6,v:150,c:'g5',m:44,and:[11,15,'g3',4],F:20}); f.circ(150,762,15,{f:'g3'}); f.t(186,762,'helium, mass 4 u',{s:32,b:true,a:'s'}); f.circ(150,844,34,{f:'g5'}); f.t(206,844,'carbon dioxide, mass 44 u',{s:32,b:true,a:'s'}); }),
 
   steps('12.4.2','What temperature really is',[[pV+'=\\third Nm\\,'+v2,'The pressure formula, with *n*~=~*N*/{L:*V*}.'],[pV+'=\\tfrac23N\\left('+KE+'\\right)','In the brackets: the mean kinetic energy of one molecule.'],[pV+'=Nk_BT','The gas law, found by experiment.'],[KE+'=\\tfrac32k_BT','Compare the last two lines.','res']],{ew:560,es:50},
     f=>{ const a=f.axes({x:120,y:200,w:400,h:420,xr:[0,700],yr:[0,15],xt:[300,600],yt:[5,10],xl:'*T* in K',yl:'energy in 10^-21 J',yc:'E',grid:false}); a.seg(300,0,300,6.21); a.seg(0,6.21,300,6.21); a.fn(t=>.0207*t,{from:0,to:690,w:10}); a.dot(300,6.21,{r:13}); f.tag(a.X(300)+104,a.Y(6.21)+30,'room: 6.2',{s:28}); f.t(320,790,'the same line<br>for every gas',{s:34,b:true}); }),
