@@ -1,0 +1,18 @@
+/* only in the maths deck */
+.sboard { display:flex; background:#FFCB05; border:6px solid #16181D; border-radius:12px; box-sizing:border-box; width:672px; height:172px; }
+.sn { background:#16181D; width:168px; display:flex; flex-direction:column; justify-content:center; }
+.sn p { font-family:'Fira Sans Condensed',Arial,sans-serif; font-size:104px; line-height:1; font-weight:800; color:#FFCB05; text-align:center; }
+.sname { flex:1; display:flex; flex-direction:column; justify-content:center; gap:2px; padding:8px 24px 12px; }
+.sname .hi { font-family:'Mukta','Nirmala UI',Arial,sans-serif; font-size:36px; line-height:1.3; font-weight:700; color:#16181D; }
+.sname h2 { font-size:54px; line-height:1.04; font-weight:800; color:#16181D; }
+.used { font-size:24px; line-height:1.35; color:var(--soft); }
+.used a, .foot a, .field a { color:#16181D; }
+.dark .foot a { color:#FCFCFA; }
+h3.hook { font-family:'Fira Sans Condensed',Arial,sans-serif; font-size:48px; line-height:1.1; font-weight:700; letter-spacing:-0.3px; }
+.ck { padding:12px 0; align-items:center; }
+.ck .q { width:860px; }
+.ck .go { width:130px; font-size:30px; line-height:1.36; font-weight:600; text-align:right; }
+.ck .go a { color:#FCFCFA; }
+
+.used a{white-space:nowrap}
+.cell { padding:12px 0 12px; gap:6px; }

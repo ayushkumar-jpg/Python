@@ -1,0 +1,47 @@
+import {stop,split,wide,table,cards,ex} from '../../build/kit.mjs';
+import {tiles,bar,bars,pale} from '../../build/mfig.mjs';
+export default {
+  hindi:{'4':'अनुपात और प्रतिशत'}, stops:{'4':'sharing, interest'},
+  toc:[['4','Ratio and percentage'],['4.1','Ratio and proportion'],['4.2','Direct and inverse proportion'],['4.3','Percentage'],['4.4','Percentage change'],['4.5','Profit, loss and discount'],['4.6','Simple and compound interest'],['4.7','Averages of rates']],
+  slides:[
+  stop('4','A price goes up 20%, then down 20%. Is it back where it started?','The shoes cost ₹100 at first.|- yes, exactly|- no, it ends higher|- no, it ends lower',
+    'Lower. ₹100 becomes ₹120, and 20% of ₹120 is ₹24, so it ends at ₹96. The second 20% is taken from a bigger price.',{used:[1,5,8,10]},
+    f=>{ const y=720; f.ground(y); const B=(x,h,t,c,l)=>{ f.rect(x,y-h,180,h,{f:pale(c,.5),s:c,w:5}); f.t(x+90,y-h-34,t,{s:40,b:true,c}); f.t(x+90,y+48,l,{s:30}); }; B(96,400,'₹100','L','at first'); B(438,480,'₹120','F','after +20%'); f.rect(780,y-440,180,440,{f:'none',s:'g4',w:5,d:true}); f.t(870,y-220,'?',{s:110,b:true}); f.t(870,y+48,'after −20%',{s:30}); f.v(292,180,130,-44,'F'); f.v(634,140,130,44,'L'); }),
+
+  split('4.1','A ratio shares a whole in equal parts',
+    'Asha and Ravi share ₹600 in the ratio 3 : 2. Count the parts: 3 + 2 = 5. One part is 600 ÷ 5 = ₹120.|So Asha gets 3 × 120 = ₹360 and Ravi 2 × 120 = ₹240.|A ratio compares two amounts of the same kind, so it has no unit. Like a fraction, it can be scaled: 3 : 2 = 6 : 4 = 9 : 6.',
+    {eq:'\\frac{a}{b}=\\frac{c}{d}\\iff ad=bc',es:46,un:'Two equal ratios are a **proportion**. To find one missing number, multiply crosswise.'},
+    f=>{ bar(f,96,144,864,120,5,i=>i<3?'L':'F','L',{lab:()=>'₹120',ls:34}); f.brace(96,96+864*.6,280,'Asha: 3 parts, ₹360',{c:'L',s:32,b:true}); f.brace(96+864*.6,960,280,'Ravi: 2 parts, ₹240',{c:'F',s:32,b:true}); f.t(528,92,'₹600',{s:38,b:true}); f.line(96,420,960,420,{s:'g3',w:3,d:true});
+      f.t(528,480,'the same ratio, three sizes',{s:30}); const D=(x,k,t)=>{ for (let r=0;r<k;r++) for (let c=0;c<5;c++) f.circ(x+c*44,560+r*50,17,{f:c<3?'L':'F'}); f.t(x+88,560+k*50+26,t,{s:34,b:true}); }; D(110,1,'3 : 2'); D(440,2,'6 : 4'); D(770,3,'9 : 6'); }),
+
+  cards('4.2','Two ways to depend on each other',[
+    {h:'Direct: double one, and the other doubles',eq:'\\F y=k\\,\\L x',x:'Rice at ₹40 per kg. The quotient *y*/*x* never changes, and the graph is a straight line through zero.',fig:f=>{ const A=f.axes({x:168,y:48,w:480,h:240,xr:[0,5],yr:[0,200],xt:[1,2,3,4,5],yt:[40,80,120,160,200],xl:'{L:rice in kg}',yl:'{F:cost in ₹}',grid:false}); A.fn(x=>40*x,{c:'V'}); A.seg(2,0,2,80); A.seg(0,80,2,80); A.seg(4,0,4,160); A.seg(0,160,4,160); A.dot(2,80); A.dot(4,160); }},
+    {h:'Inverse: double one, and the other halves',eq:'\\L x\\,\\F y=k',x:'A trip of 120 km. Speed times time never changes, and the graph bends towards both axes.',fig:f=>{ const A=f.axes({x:168,y:48,w:576,h:240,xr:[0,120],yr:[0,5],xt:[20,40,60,80,100,120],yt:[1,2,3,4,5],xl:'{L:speed in km/h}',yl:'{F:time in h}',grid:false}); A.fn(x=>120/x,{from:24,to:120,c:'V'}); A.seg(30,0,30,4); A.seg(0,4,30,4); A.seg(60,0,60,2); A.seg(0,2,60,2); A.dot(30,4); A.dot(60,2); }}],{es:46}),
+
+  table('4.2','What does *y* ∝ *x* tell you?',[['Read it as','Double *x*, and *y* becomes','Triple *x*','You will meet it in'],['*y* ∝ *x*','2 times as large','3 times','the force of a spring and its stretch'],['*y* ∝ *x*^2','4 times as large','9 times','kinetic energy and speed'],['*y* ∝ *x*^3','8 times as large','27 times','the mass of a ball and its radius'],['*y* ∝ √*x*','1.41 times as large','1.73 times','the time of a swing and the length of the pendulum'],['*y* ∝ 1/*x*','half','one third','the pressure and the volume of a gas'],['*y* ∝ 1/*x*^2','a quarter','one ninth','gravity and distance']],
+    {topic:'The sign ∝, “is proportional to”',fs:30,cw:[14,26,15,45],text:'You do not need the constant. The sign ∝ already says what happens when something doubles.',after:'To turn ∝ into an equation, put in a constant: *y* = *kx*^2. One known pair of values gives you *k*.'}),
+
+  split('4.3','Per cent means “out of 100”',
+    '37% is 37 small squares out of 100. So it is also the fraction 37/100 and the decimal 0.37.|**To get a percentage,** divide the part by the whole and multiply by 100: 18 marks out of 25 are 18/25 × 100 = 72%.|**To use a percentage,** turn it into a decimal and multiply: 15% of 240 is 0.15 × 240 = 36.',
+    {eq:'\\text{percentage}=\\frac{\\text{part}}{\\text{whole}}\\times100',es:42},
+    f=>{ tiles(f,96,144,10,10,48,(c,r)=>r<3||(r===3&&c<7)?'E':'#FFFFFF',{s:'g2',w:2,t:.5}); f.t(336,680,'37% = 37/100 = 0.37',{s:38,b:true,c:'E'}); f.t(812,120,'know these',{s:30,b:true}); [['½','50%'],['¼','25%'],['¾','75%'],['1/5','20%'],['1/8','12.5%'],['1/10','10%'],['⅓','33.3%'],['⅔','66.7%']].forEach(([a,b],i)=>{ const y=186+i*66; f.line(680,y+33,944,y+33,{s:'#C9D6E4',w:3}); f.t(700,y,a,{s:36,b:true,a:'s'}); f.t(930,y,b,{s:36,a:'e'}); }); f.t(528,800,'15% of 240 equals 240% of 15. Swap when it helps.',{s:30}); }),
+
+  split('4.4','A change by a percentage is one multiplication',
+    'After a rise of 20% you have 120% of the old value: multiply by 1.20. After a fall of 20%, multiply by 0.80.|Several changes? Multiply their factors: 1.20 × 0.80 = 0.96, a loss of 4%.|**Going back:** a shirt costs ₹640 after 20% off. The old price was 640 ÷ 0.80 = ₹800. Adding 20% to 640 would be wrong.',
+    {eq:'\\text{change in }\\%=\\frac{\\text{new}-\\text{old}}{\\text{old}}\\times100',es:38},
+    f=>{ const B=(x,y,t)=>f.tag(x,y,t,{s:40,w:190,h:88}), A=(x,y,t,c)=>{ f.v(x,y,140,0,c); f.t(x+66,y-38,t,{s:32,b:true,c}); }; B(151,200,'₹500'); A(260,200,'× 1.10','F'); B(528,200,'₹550'); A(637,200,'× 0.90','L'); B(905,200,'₹495'); f.t(528,104,'up 10%, then down 10%',{s:32,b:true}); f.t(528,296,'1.10 × 0.90 = 0.99, so 1% is lost',{s:32});
+      f.line(96,376,960,376,{s:'g3',w:3,d:true}); f.t(528,434,'from per cent to factor',{s:32,b:true}); [['+ 5%','1.05'],['+ 100%','2'],['− 12%','0.88'],['− 50%','0.5']].forEach(([a,b],i)=>{ const x=180+i*232; f.rect(x-100,480,200,150,{f:'P',s:i<2?'F':'L',w:4,r:12}); f.t(x,524,a,{s:34,b:true,c:i<2?'F':'L'}); f.t(x,586,'× '+b,{s:38,b:true}); }); f.t(528,744,'₹640  ÷ 0.80  =  ₹800',{s:44,b:true}); f.t(528,806,'the price before 20% was taken off',{s:30}); }),
+
+  split('4.5','Profit is measured against what you paid',
+    'A trader buys a bag for ₹400, the **cost price**. The label says ₹600, the **marked price**. After a discount of 20% it sells for ₹480, the **selling price**.|The discount is 20% of the marked price: ₹120. The profit is 480 − 400 = ₹80, and that is 20% of the cost price.|If it sells below ₹400, the difference is a **loss**.',
+    {eq:'\\text{profit in }\\%=\\frac{\\text{selling}-\\text{cost}}{\\text{cost}}\\times100',es:38},
+    f=>{ const y=768,k=1; f.ground(y); [['cost price',400,'L'],['marked price',600,'K'],['selling price',480,'F']].forEach(([t,v,c],i)=>{ const x=120+i*312; f.rect(x,y-v*k,192,v*k,{f:c==='K'?'g1':pale(c,.55),s:c==='K'?'g4':c,w:5}); f.t(x+96,y-350,'₹'+v,{s:42,b:true,c}); f.t(x+96,y+48,t,{s:30,b:true}); }); f.line(312,368,1000,368,{s:'L',w:4,d:true}); f.line(624,168,1000,168,{s:'g4',w:4,d:true}); f.dim(976,368,976,288,'',{c:'V',tick:false}); f.t(840,228,'discount ₹120',{s:30,b:true}); f.dim(976,288,976,168,'',{c:'K',tick:false}); f.t(840,328,'profit ₹80',{s:30,b:true,c:'V'}); }),
+
+  wide('4.6','Simple interest walks, compound interest runs','₹10~000 at 10% a year. **Simple** interest adds the same ₹1000 every year. **Compound** interest is paid on the interest too.',{topic:'₹10 000 for ten years'},
+    f=>{ const y=540,k=.0178; f.line(64,y,1800,y,{s:'g4',w:5,cap:'butt'}); for (let n=0;n<=10;n++) { const x=76+n*156, a=10000+1000*n, b=10000*1.1**n; f.rect(x,y-a*k,56,a*k,{f:pale('L',.5),s:'L',w:3}); f.rect(x+62,y-b*k,56,b*k,{f:pale('E',.5),s:'E',w:3}); f.t(x+59,y+34,n?String(n):'start',{s:26,b:true}); if (n===10) { f.line(x+56,y-a*k,x+142,y-a*k,{s:'L',w:4,d:true}); f.t(x+150,y-a*k,'₹20 000',{s:26,b:true,c:'L',a:'s'}); f.t(x+130,y-b*k+16,'₹25 937',{s:26,b:true,c:'E',a:'s'}); } } f.m(76,74,'\\L{A=P\\left(1+\\frac{rt}{100}\\right)}',{s:40,a:'s'}); f.t(470,74,'{L:simple}',{s:30,b:true,a:'s'}); f.m(76,172,'\\E{A=P\\left(1+\\frac{r}{100}\\right)^{t}}',{s:40,a:'s'}); f.t(470,172,'{E:compound}',{s:30,b:true,a:'s'}); f.t(76,250,'*P* at the start, *r* per cent a year, *t* years',{s:26,a:'s'}); }),
+
+  ex('4.7','The trap of the average speed','You cycle 24 km to a friend at 12 km/h and come back the same way at 24 km/h.|Is your average speed 18 km/h?',
+    [['t_1=\\frac{24}{12}=2\\u h,\\qquad t_2=\\frac{24}{24}=1\\u h','Find the time for each part first.'],['\\V{v}=\\frac{\\L{24+24}}{2+1}=\\frac{\\L{48}}{3}=\\V{16\\u{km/h}}','Average speed is total distance divided by total time.'],['\\V v=\\frac{2\\times12\\times24}{12+24}=16','For two equal distances there is a shortcut: twice the product over the sum.']],
+    'No. The average speed is 16 km/h',{es:40,chk:'You spend twice as long at the low speed, so it pulls the average down. This kind of average is the **harmonic mean**.',num:[[48/3,16],[2*12*24/36,16]]},
+    f=>{ const y=190,x=90,w=620; bar(f,x,y,w,90,3,i=>i<2?'L':'F','L',{lab:i=>i<2?'12 km':'24 km',ls:30}); f.dim(x,y-26,x+w,y-26,'3 h on the road',{c:'K'}); f.t(x+w/3,y+132,'there, at 12 km/h',{s:30,c:'L',b:true}); f.t(x+w*5/6,y+132,'back',{s:30,c:'F',b:true}); f.t(400,400,'Two thirds of the time is slow.',{s:30}); })
+  ]};
