@@ -1,13 +1,14 @@
 # Class 11 physics decks
 
-Source of 14 slide decks, one per chapter of the current NCERT book. The links are in `PROGRESS.md`.
-A chapter is a short spec in `chapters/`; the build turns it into slide files.
+Source of 15 slide decks: one per chapter of the current NCERT book, and the maths deck, which is chapter 0.
+The links are in `PROGRESS.md`. A chapter is a short spec in `chapters/`; the build turns it into slide files.
 
     npm install && bash build/fonts.sh          # once
     node build/build.mjs 2                      # -> out/ch02/project/   (no number: all chapters)
     node build/shots.mjs 2 all --per 4          # -> shots/ch02-*.png, plus layout checks (--check: checks only)
     node build/frame.mjs a.png 12:6:0 12:6:4    # chosen slides frozen at chosen seconds
     node build/collide.mjs 12                   # moving balls that run through each other
+    python3 build/sums.py out/ch00/project/slides   # recalculates every sum written on the slides
 
 ## The look
 - One colour per physical quantity in every deck: L blue (position, length, area, volume), V green (velocity,
@@ -46,6 +47,21 @@ Every picture is a `Fig`; the comments in the file explain each tool. Worth know
   with its own mass, `trace` draws the path of the last ball (Brownian motion).
 - `liquid`: atoms that squeeze past each other under a level surface. `stroll`: molecules that leave their places.
 - `com` marks a centre of mass, `tan` a tangent, `tag` a label on a plate. A label beside a short arrow needs `at:'m'`.
+
+## The maths deck (chapter 0)
+One big deck with 20 stops, from counting to calculus. Each stop is a file in `chapters/maths/` (`m01.mjs` to `m20.mjs`, each with
+its own `toc`, `stops`, `hindi` and `slides`); `chapters/ch00.mjs` holds the cover, the map and the self-check and joins them,
+`back.mjs` is the closing part. `lv:1` makes the stops the top level of the map and the footer.
+- The physics look with its own touches: a blackboard as dark ground, pictures on squared paper (48 px), `build/maths.css`.
+- Colours by role: L blue input, x, across; F maroon output, y, up; V green slope and rate; E purple area and total; A orange angle.
+- Three more slide functions: `stop(...)` opens a stop (station board, question with a hidden answer, `used:[chapters]` = where
+  physics needs it), `check(title,rows)` is the self-check whose lines lead to the stops, `times(title,names)` is the timetable,
+  drawn from the `used` lists.
+- `build/mfig.mjs` has the drawing helpers: number lines, fraction bars, scales, geometry with angles and tick marks, small graphs,
+  gears, a magnifying glass, things that change shape.
+- The slide files have fixed numbers, so a new slide shifts all the later ones, their links and their footers: send them all again.
+- Check it in parts at the same time: `for r in 1-64 65-128 129-192 193-999; do node build/shots.mjs 0 $r --check & done; wait`.
+- It has 260 files and one update takes 256 at most: send the new slides with `deck.json` and `deck.css` first, then the rest.
 
 ## Updating a deck
 Build, run the checks, look at the sheets. Then send only the changed slides (`project/slides/sNN.html`) to the deck,

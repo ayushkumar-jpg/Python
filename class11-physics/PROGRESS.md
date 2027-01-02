@@ -1,7 +1,9 @@
 # Class 11 physics decks: progress
 
-Goal: 14 slide decks, one per chapter of the current 14-chapter NCERT Class 11 book. Every section and
+Goal 1: 14 slide decks, one per chapter of the current 14-chapter NCERT Class 11 book. Every section and
 sub-section has at least one slide. All decks share one look and one way of teaching.
+
+Goal 2: one deck on basic mathematics, every topic from the very beginning to calculus. It is chapter 0 of the same line.
 
 | Ch | Title | Status | Deck |
 |---|---|---|---|
@@ -34,6 +36,10 @@ sub-section has at least one slide. All decks share one look and one way of teac
 - All 14 decks are finished, proofread slide by slide and opened in the real viewer. 637 slides, 111 worked examples.
 - They are in the folder "Class 11 Physics": https://claude.ai/artifacts?folder=eceffe0e-e776-4023-89ce-f5635e696df5
 - The last slide of each deck links to the other 13.
+- The maths deck is finished: 20 stops, 258 slides, 25 worked examples, in the same folder. All slides were looked at, every sum was
+  recalculated, the deck was opened in the real viewer (cover after about 1 s, all slides after about 18 s on a slow machine).
+- Left out of the maths deck: constructions with compasses, lines and planes in space, linear programming, partial fractions, and
+  matrices beyond a first look.
 
 ## Section numbers
 - Compared with NCERT's own contents pages (reprint 2026-27: https://ncert.nic.in/textbook/pdf/keph1ps.pdf and

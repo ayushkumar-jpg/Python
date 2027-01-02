@@ -39,9 +39,9 @@ export function scripts(s) {
   return once(once(s)).replace(/\x01/g,'^').replace(/\x02/g,'_'); // twice, for a script inside a script
 }
 export function say(t) {
-  const G = {alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Omega:'Ω',eta:'η',epsilon:'ε',varepsilon:'ε',kappa:'κ',Sigma:'Σ',sum:'∑',int:'∫',times:'×',cdot:'·',approx:'≈',propto:'∝',le:'≤',ge:'≥',leq:'≤',geq:'≥',ne:'≠',pm:'±',mp:'∓',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',infty:'∞',deg:'°',half:'½',third:'⅓',sixth:'⅙',parallel:'∥',dd:'d',ll:'≪',gg:'≫',quad:', ',qquad:', ',ldots:'…',cdots:'…',partial:'∂',degree:'°',circ:'°',varphi:'φ',perp:'⊥',uparrow:'↑',downarrow:'↓',lim:'lim ',min:'min',max:'max',sin:' sin ',cos:' cos ',tan:' tan ',ln:' ln ',log:' log ',dots:'…',oint:'∮',therefore:'so'};
-  let s = t.replace(/\\begin\{[a-z]*\}|\\end\{[a-z]*\}/g,' ').replace(/\\\\/g,' ; ').replace(/&/g,' ');
-  s = s.replace(/\\rec\{([^{}]*)\}/g,'$1 recurring').replace(/\\Lim\{([^{}]*)\}/g,' limit as $1 of ').replace(/\\sqrt\[([^\]]*)\]/g,(_,k)=>`\x04${k}\x05\\sqrt`).replace(/\\binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,' ($1 choose $2) ');
+  const G = {alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Omega:'Ω',eta:'η',epsilon:'ε',varepsilon:'ε',kappa:'κ',Sigma:'Σ',sum:'∑',int:'∫',times:'×',cdot:'·',approx:'≈',propto:'∝',le:'≤',ge:'≥',leq:'≤',geq:'≥',ne:'≠',pm:'±',mp:'∓',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',infty:'∞',deg:'°',half:'½',third:'⅓',sixth:'⅙',parallel:'∥',dd:' d',ll:'≪',gg:'≫',quad:', ',qquad:', ',ldots:'…',cdots:'…',partial:'∂',degree:'°',circ:'°',varphi:'φ',perp:'⊥',uparrow:'↑',downarrow:'↓',lim:'lim ',min:'min',max:'max',sin:' sin ',cos:' cos ',tan:' tan ',ln:' ln ',log:' log ',dots:'…',oint:'∮',therefore:'so',because:'because ',iff:'⇔',in:'∈',cup:'∪',cap:'∩',div:'÷',triangle:' triangle ',cong:' is congruent to ',sim:' is similar to ',sec:' sec ',cot:' cot ',cosec:' cosec ',mid:' given '};
+  let s = t.replace(/\\begin\{([pbv])matrix\}([\s\S]*?)\\end\{\1matrix\}/g,(_,k,b)=>` ${k==='v'?'determinant ':''}[${b.replace(/&/g,', ').replace(/\\\\/g,'; ')}] `).replace(/\\begin\{[a-z]*\}|\\end\{[a-z]*\}/g,' ').replace(/\\\\/g,' ; ').replace(/&/g,' ');
+  s = s.replace(/\\rec\{([^{}]*)\}/g,'$1 recurring').replace(/\\Lim\{([^{}]*)\}/g,' limit as $1 of ').replace(/\\sqrt\[([^\]]*)\]/g,(_,k)=>`\x04${k}\x05\\sqrt`).replace(/\\sqrt\s*(?:([^\s{\\])|(\\[A-Za-z]+)(?!\s*\{|[A-Za-z]))/g,(_,a,b)=>` √${a??b} `).replace(/\\binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,' ($1 choose $2) ').replace(/\\binom\s*([^\s{\\])\s*([^\s{\\])/g,' ($1 choose $2) ');
   const M = '(?:b|g|L|V|A|F|E|K|u|hat|bar|mathbf|mathrm|text|textbf|vec|overline|cancel|boxed)(?![A-Za-z])';
   const B = '\\{((?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*)\\}';
   s = s.replace(/\\([dt]?frac)\s*(?:([^\s{\\])|(\\(?![LVAFEKbgu](?![A-Za-z]))[A-Za-z]+))\s*/g,(_,k,a,b)=>`\\${k}{${a??b}}`).replace(new RegExp('(\\\\[dt]?frac\\s*\\{(?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*\\})\\s*([^\\s{\\\\]|\\\\[A-Za-z]+)','g'),'$1{$2}').replace(/\\(?:bar|overline)(?![A-Za-z])/g,' mean\\text');
@@ -50,9 +50,9 @@ export function say(t) {
   const lim = '\\s*(?:\\{\\s*([^{}]*?)\\s*\\}|(\\S))';
   s = s.replace(new RegExp('([∫∑])\\s*_'+lim+'\\s*\\^'+lim,'g'),(_,o,a,b,c,d)=>`${o} from ${a??b} to ${c??d} of `);
   s = scripts(s).replace(/[{}]/g,'').replace(/\s+/g,' ').replace(/ ([,;)\]])/g,'$1').replace(/([([]) /g,'$1').replace(/Δ /g,'Δ').replace(/(^|[\s(])d (?=[A-Za-zα-ω][₀-₉]?(?:[\s)=]|$))/g,'$1d');
-  s = s.replace(/(?<![\wα-ω√)])\(([^\s()+\-−=×]+)\)\//g,'$1/').replace(/\/\(([^\s()+\-−=×]+)\)/g,'/$1');
+  s = s.replace(/(?<![\wα-ω√)])\(([^\s()+\-−=×·]+)\)\//g,'$1/').replace(/\/\(([^\s()+\-−=×·]+)\)/g,'/$1');
   s = s.replace(/-/g,'−').replace(/(?<=[^\s=(\[<>≈≤≥∝⇒⇔→,;×·±+−*/])\s*([−+])\s*/g,' $1 ').replace(/(^|[=(\[<>≈≤≥∝⇒⇔→,;×·±])\s*([−+])\s*/g,'$1 $2').replace(/([(\[]) (?=[−+])/g,'$1');
-  s = s.replace(/ ?([=≈≤≥≪≫<>∝⇒⇔→×≠·]) ?/g,' $1 ').replace(/,?\s*([⇒⇔→])\s*,?/g,' $1 ').replace(/([,;])(?:\s*,)+/g,'$1').replace(/° (?=[CF](?![A-Za-z]))/g,'°').replace(/(_\S+) (?=[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ])/g,'$1').replace(/:\s*,/g,':').replace(/((?:sin|cos|tan)[⁻¹²]+)(?=[^\s⁻¹²])/g,'$1 ').replace(/\s+/g,' ').replace(/ ([,;)\]])/g,'$1');
+  s = s.replace(/ ?([=≈≤≥≪≫<>∝⇒⇔→×≠·÷∪∩∈]) ?/g,' $1 ').replace(/,?\s*([⇒⇔→])\s*,?/g,' $1 ').replace(/([,;])(?:\s*,)+/g,'$1').replace(/° (?=[CF](?![A-Za-z]))/g,'°').replace(/(_\S+) (?=[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ])/g,'$1').replace(/:\s*,/g,':').replace(/((?:sin|cos|tan)[⁻¹²]+)(?=[^\s⁻¹²])/g,'$1 ').replace(/\s+/g,' ').replace(/ ([,;)\]])/g,'$1');
   s = s.replace(/\x04\s*([^\x05]*?)\s*\x05\s*/g,(_,k)=>small(UP,k)??`${k}th root of `);
   return s.replace(/^[\s,]+|[\s,]+$/g,'').replace(/"/g,'”');
 }
