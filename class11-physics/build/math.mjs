@@ -17,7 +17,7 @@ import {LIGHT, DARK} from './colors.mjs';
 
 const ad = liteAdaptor(); RegisterHTMLHandler(ad);
 const macros = C => {
-  const m = {b:['\\mathbf{#1}',1], g:['\\boldsymbol{#1}',1], u:['\\,\\mathrm{#1}',1], hat:['\\widehat{#1}',1], bar:['\\overline{#1}',1], half:'\\tfrac{1}{2}', third:'\\tfrac{1}{3}', sixth:'\\tfrac{1}{6}', dd:'\\mathrm{d}', deg:'\\mathord{\\text{°}}'};
+  const m = {b:['\\mathbf{#1}',1], g:['\\boldsymbol{#1}',1], u:['\\,\\mathrm{#1}',1], hat:['\\widehat{#1}',1], bar:['\\overline{#1}',1], rec:['\\overline{#1}',1], Lim:['\\lim_{#1}\\,',1], half:'\\tfrac{1}{2}', third:'\\tfrac{1}{3}', sixth:'\\tfrac{1}{6}', dd:'\\mathrm{d}', deg:'\\mathord{\\text{°}}'};
   for (const k of 'LVAFEK') m[k] = [`\\textcolor[RGB]{${[1,3,5].map(i=>parseInt(C[k].slice(i,i+2),16)).join(',')}}{#1}`, 1];
   return m;
 };
@@ -41,6 +41,7 @@ export function scripts(s) {
 export function say(t) {
   const G = {alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Omega:'Ω',eta:'η',epsilon:'ε',varepsilon:'ε',kappa:'κ',Sigma:'Σ',sum:'∑',int:'∫',times:'×',cdot:'·',approx:'≈',propto:'∝',le:'≤',ge:'≥',leq:'≤',geq:'≥',ne:'≠',pm:'±',mp:'∓',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',infty:'∞',deg:'°',half:'½',third:'⅓',sixth:'⅙',parallel:'∥',dd:'d',ll:'≪',gg:'≫',quad:', ',qquad:', ',ldots:'…',cdots:'…',partial:'∂',degree:'°',circ:'°',varphi:'φ',perp:'⊥',uparrow:'↑',downarrow:'↓',lim:'lim ',min:'min',max:'max',sin:' sin ',cos:' cos ',tan:' tan ',ln:' ln ',log:' log ',dots:'…',oint:'∮',therefore:'so'};
   let s = t.replace(/\\begin\{[a-z]*\}|\\end\{[a-z]*\}/g,' ').replace(/\\\\/g,' ; ').replace(/&/g,' ');
+  s = s.replace(/\\rec\{([^{}]*)\}/g,'$1 recurring').replace(/\\Lim\{([^{}]*)\}/g,' limit as $1 of ').replace(/\\sqrt\[([^\]]*)\]/g,(_,k)=>`\x04${k}\x05\\sqrt`).replace(/\\binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,' ($1 choose $2) ');
   const M = '(?:b|g|L|V|A|F|E|K|u|hat|bar|mathbf|mathrm|text|textbf|vec|overline|cancel|boxed)(?![A-Za-z])';
   const B = '\\{((?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*)\\}';
   s = s.replace(/\\([dt]?frac)\s*(?:([^\s{\\])|(\\(?![LVAFEKbgu](?![A-Za-z]))[A-Za-z]+))\s*/g,(_,k,a,b)=>`\\${k}{${a??b}}`).replace(new RegExp('(\\\\[dt]?frac\\s*\\{(?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*\\})\\s*([^\\s{\\\\]|\\\\[A-Za-z]+)','g'),'$1{$2}').replace(/\\(?:bar|overline)(?![A-Za-z])/g,' mean\\text');
@@ -52,6 +53,7 @@ export function say(t) {
   s = s.replace(/(?<![\wα-ω√)])\(([^\s()+\-−=×]+)\)\//g,'$1/').replace(/\/\(([^\s()+\-−=×]+)\)/g,'/$1');
   s = s.replace(/-/g,'−').replace(/(?<=[^\s=(\[<>≈≤≥∝⇒⇔→,;×·±+−*/])\s*([−+])\s*/g,' $1 ').replace(/(^|[=(\[<>≈≤≥∝⇒⇔→,;×·±])\s*([−+])\s*/g,'$1 $2').replace(/([(\[]) (?=[−+])/g,'$1');
   s = s.replace(/ ?([=≈≤≥≪≫<>∝⇒⇔→×≠·]) ?/g,' $1 ').replace(/,?\s*([⇒⇔→])\s*,?/g,' $1 ').replace(/([,;])(?:\s*,)+/g,'$1').replace(/° (?=[CF](?![A-Za-z]))/g,'°').replace(/(_\S+) (?=[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ])/g,'$1').replace(/:\s*,/g,':').replace(/((?:sin|cos|tan)[⁻¹²]+)(?=[^\s⁻¹²])/g,'$1 ').replace(/\s+/g,' ').replace(/ ([,;)\]])/g,'$1');
+  s = s.replace(/\x04\s*([^\x05]*?)\s*\x05\s*/g,(_,k)=>small(UP,k)??`${k}th root of `);
   return s.replace(/^[\s,]+|[\s,]+$/g,'').replace(/"/g,'”');
 }
 const cache = new Map();

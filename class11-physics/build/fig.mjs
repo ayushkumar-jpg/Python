@@ -8,11 +8,15 @@ const F = Object.fromEntries(['400','400i','600','600i','700'].map(k=>[k,opentyp
 const n = v => { const r=Math.round(v*10)/10; return Object.is(r,-0)?0:r; };
 const rad = d => d*Math.PI/180;
 
+// a short sum stays on one line, a long one breaks only in front of = (maths deck; the kit switches it on)
+const OP='(?:[×÷+−=≈<>≤≥±:∪∩∈∉≠∝]|->|→)', CHAIN=new RegExp(`[^\\s|]+(?: ${OP} [^\\s|]+)+`,'g');
+const glue = s => s.replace(CHAIN, m => { const len=q=>q.replace(/\*|[{}_^]|<[^>]*>|[LVAFEKS]:/g,'').length, nb=q=>q.replace(/ /g,'\u00a0'); if (len(m)<=24) return nb(m);
+  return m.split(/ (?=(?:=|≈|->|→) )/).map(p=>{ const q=p.replace(/^(=|≈|->|→) /,'$1\u00a0'); return len(q)<=24?nb(q):q.replace(/ ([×÷]) /g,'\u00a0$1\u00a0'); }).join(' '); });
 // light markup -> HTML:  *x* italic  **F** bold  _{i} ^{-1} scripts  {V:v} quantity colour  -> arrow
 export function mk(s) {
   if (s!==null && typeof s==='object') throw new Error('text expected, got an object: '+JSON.stringify(s).slice(0,120));
   if (s==null) return '';
-  s = String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/<(?!\/?(?:b|i|u|sup|sub|br|span|a)\b)/g,'&lt;');
+  s = (mk.glue?glue(String(s)):String(s)).replace(/&(?!#?\w+;)/g,'&amp;').replace(/<(?!\/?(?:b|i|u|sup|sub|br|span|a)\b)/g,'&lt;');
   // keep a number with its unit, and the parts of a unit together
   s = s.replace(/([\d}]) (?=(?:km|kg|cm|mm|nm|μm|ms|min|mol|rad|rev|kJ|kW|MW|MJ|kPa|MPa|GPa|kcal|cal|atm|Pa|Hz|eV|°C|[msNJWKhgLuF%°])(?![A-Za-zα-ω(]))/g,'$1\u00a0').replace(/(?<![A-Za-z*])(m|s|km|kg|cm|N|J|W|K|Pa|rad|mol) (?=(?:s|m|h|kg|K|mol|rad|J|N)\^)/g,'$1\u00a0');
   s = s.replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0');
@@ -53,6 +57,7 @@ export function wrap(text,size,weight,width) {
 }
 // a title in as few lines as fit, as even as possible; the viewer ignores text-wrap:balance, so the breaks are written out
 const C7 = opentype.parse(new Uint8Array(fs.readFileSync(new URL('../.fonts/FiraSansCondensed-700.ttf',import.meta.url))).buffer);
+export const condWidth = (t,size) => C7.getAdvanceWidth(t,size);
 export function titleLines(html,size,width,ls=0) {
   const W=q=>{ let w=0, k=1; for (const p of q.split(/(<[^>]+>)/)) if (/^<su[bp]>/.test(p)) k=.72; else if (/^<\/su[bp]>/.test(p)) k=1; else if (!p.startsWith('<')) { const t=p.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/\u00a0/g,' ').replace(/\u2060/g,''); w+=C7.getAdvanceWidth(t,size*k)+ls*t.length; } return w; };
   const words=html.split(/ (?![^<>]*>)/), w=words.map(W), sp=W(' ');
