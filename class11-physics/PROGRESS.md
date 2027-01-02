@@ -10,7 +10,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
 | 3 | Motion in a Plane | done | https://claude.ai/artifact/Xnp2SLeRrH6o4awmJrJVo9 |
 | 4 | Laws of Motion | done | https://claude.ai/artifact/VufxvmaaRiZAZgx93dEHUr |
 | 5 | Work, Energy and Power | done | https://claude.ai/artifact/G136C7VySYTCXtEmDkGA5o |
-| 6 | System of Particles and Rotational Motion | done | https://claude.ai/artifact/FstvjuxkkjwJtS75jjMfwC |
+| 6 | Systems of Particles and Rotational Motion | done | https://claude.ai/artifact/FstvjuxkkjwJtS75jjMfwC |
 | 7 | Gravitation | done | https://claude.ai/artifact/1fyvWcJ3svdhUsKRpxyGPh |
 | 8 | Mechanical Properties of Solids | done | https://claude.ai/artifact/25B9qk2TiKmbzUYHx8a3c9 |
 | 9 | Mechanical Properties of Fluids | done | https://claude.ai/artifact/4oQE77LzyPBYKXFscRKLx9 |
@@ -39,7 +39,7 @@ sub-section has at least one slide. All decks share one look and one way of teac
   https://ncert.nic.in/textbook/pdf/keph2ps.pdf), read through web search because the site itself could not be opened from here:
   the main sections of all 14 chapters match.
 - Sub-sections compared with the chapter files and with the copy of the book at https://sathee.iitk.ac.in/ncert-books/ :
-  all match, except that no source showed the heading of 9.6.4 (9.6.3 and 9.6.5 were shown).
+  all match. For 6.7.2 the results showed the text of the section but not its number.
 - Regelation and the triple point have no number of their own: they belong to 10.8. 10.8.1 is latent heat.
   "Definition of vector product" has no number either: it belongs to 6.5.
 - NCERT itself writes both "System" and "Systems" of Particles; the decks follow the chapter's own title page.
