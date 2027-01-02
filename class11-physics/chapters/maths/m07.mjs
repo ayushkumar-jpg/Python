@@ -7,7 +7,7 @@ export default {
   toc:[['7','Algebra'],['7.1','Letters and expressions'],['7.2','Multiplying out'],['7.3','Identities'],['7.4','Factorising'],['7.5','Algebraic fractions'],['7.6','Polynomials'],['7.7','Dividing polynomials']],
   slides:[
   stop('7','Think of a number. Why does everybody end at 5?','Double your number. Add 10. Halve the result. Take away the number you started with.|Three friends tried it. Try your own.',
-    'Call the number *x*. You get 2*x* + 10, then *x* + 5, then 5. The *x* has cancelled, so it never mattered.',{used:[2,4]},
+    'Call the number *x*. You get 2*x* + 10, then *x* + 5, then 5. The *x* has cancelled, so it never mattered.',{used:[2,4,7,9]},
     f=>{ const rows=['start','double','add 10','halve','take away the start'], V=[[3,6,16,8,5],[7,14,24,12,5],[20,40,50,25,'?']]; V.forEach((v,j)=>{ const x=500+j*200; f.person(x,178,128,{pose:'out'}); v.forEach((n,i)=>{ const y=262+i*128; if (i===4) f.circ(x,y,50,{f:'Y',s:'K',w:5}); else f.circ(x,y,50,{f:i?'P':pale('L',.7),s:i?'g3':'L',w:4}); f.t(x,y,String(n),{s:42,b:true,c:i?'K':'L'}); if (i<4) f.v(x,y+54,0,20,'g3',null,{w:5}); }); }); rows.forEach((t,i)=>f.t(400,262+i*128,t,{s:32,b:i===4||i===0,a:'e'})); }),
 
   split('7.1','A letter is a box with a number inside',

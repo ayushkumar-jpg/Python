@@ -3,7 +3,7 @@ import {pale,wedge,mid,seg,tri,angle,side} from '../../build/mfig.mjs';
 const R=Math.PI/180, rng=(a,b,s=1)=>{ const q=[]; for (let v=a;v<=b+1e-9;v+=s) q.push(v); return q; };
 const fly=(f,x,y,k=1)=>f.at(x,y,()=>{ f.ell(-17,-12,17,9,{f:'#BFD3E6',s:'g4',w:2}); f.ell(17,-12,17,9,{f:'#BFD3E6',s:'g4',w:2}); for (const s of [-1,1]) for (const d of [-8,2,12]) f.line(s*8,d,s*24,d+10,{s:'g5',w:3}); f.ell(0,4,10,18,{f:'g5'}); f.circ(0,-17,9,{f:'g5'}); f.circ(-5,-20,4,{f:'F'}); f.circ(5,-20,4,{f:'F'}); },18,k);
 export default {
-  hindi:{'14':'निर्देशांक ज्यामिति'}, stops:{'14':'lines and curves by numbers'},
+  hindi:{'14':'निर्देशांक ज्यामिति'}, stops:{'14':'lines and conics'},
   toc:[['14','Coordinate geometry'],['14.1','The coordinate plane'],['14.2','Distance, midpoint, section'],['14.3','Slope'],['14.4','The equation of a line'],['14.5','Parallel and perpendicular'],['14.6','The circle'],['14.7','Conic sections'],['14.8','Making graphs straight']],
   slides:[
   stop('14','A fly sits on the ceiling. How do you say exactly where?','It is somewhere in the middle, a little to the right. That is not good enough to catch it.|How many numbers do you need?',

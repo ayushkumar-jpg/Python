@@ -5,7 +5,7 @@ export default {
   toc:[['4','Ratio and percentage'],['4.1','Ratio and proportion'],['4.2','Direct and inverse proportion'],['4.3','Percentage'],['4.4','Percentage change'],['4.5','Profit, loss and discount'],['4.6','Simple and compound interest'],['4.7','Averages of rates']],
   slides:[
   stop('4','A price goes up 20%, then down 20%. Is it back where it started?','The shoes cost ₹100 at first.|- yes, exactly|- no, it ends higher|- no, it ends lower',
-    'Lower. ₹100 becomes ₹120, and 20% of ₹120 is ₹24, so it ends at ₹96. The second 20% is taken from a bigger price.',{used:[1,5]},
+    'Lower. ₹100 becomes ₹120, and 20% of ₹120 is ₹24, so it ends at ₹96. The second 20% is taken from a bigger price.',{used:[1,5,8,10]},
     f=>{ const y=720; f.ground(y); const B=(x,h,t,c,l)=>{ f.rect(x,y-h,180,h,{f:pale(c,.5),s:c,w:5}); f.t(x+90,y-h-34,t,{s:40,b:true,c}); f.t(x+90,y+48,l,{s:30}); }; B(96,400,'₹100','L','at first'); B(438,480,'₹120','F','after +20%'); f.rect(780,y-440,180,440,{f:'none',s:'g4',w:5,d:true}); f.t(870,y-220,'?',{s:110,b:true}); f.t(870,y+48,'after −20%',{s:30}); f.v(292,180,130,-44,'F'); f.v(634,140,130,44,'L'); }),
 
   split('4.1','A ratio shares a whole in equal parts',

@@ -11,6 +11,8 @@ const S = (type,sec,o) => ({type,sec,...o});
 // ---- what chapter files call --------------------------------------------------------
 export const cover = (fig,board) => S('cover',null,{fig,board});
 export const map = (title,note) => S('map',null,{title,note});
+// maths deck: physics chapters as trains, stops as stations; where a train halts comes from the `used` lists of the stops
+export const times = (title,short,o={}) => S('times',null,{title,short,...o});
 // picture right, words left, formula box bottom left
 export const split = (sec,title,text,o,fig) => S('split',sec,{title,text,...(typeof o==='function'?{fig:o}:{...o,fig})});
 // prediction question; the answer shows on a click
@@ -65,8 +67,8 @@ export function render(ch) {
       b=`${f.html('scene','position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden',`Illustration: ${ch.place}`)}<div class="board" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="numbox"><p class="num">${ch.n}</p></div><div class="names"><p class="hi" lang="hi">${ch.hi}</p><h1${ch.h1fs?` style="font-size:${ch.h1fs}px"`:''}>${(ch.h1||ch.title).replace(/\|/g,'<br>')}</h1><p class="cl">${ch.cl||'Class 11 Physics'}</p></div></div>`;
       cls='scn';
     } else if (s.type==='map') {
-      const f=new Fig(1920,600); routeMap(f,main,ch,jump); warn.push(...f.warn.map(q=>'map: '+q));
-      b=`<div class="full"><div class="head"><p class="plate">${ch.plate||`Ch ${ch.n}`}</p><p class="topic">${ch.place}</p></div><h2>${mk(s.title||`${main.length} stops in this chapter`)}</h2></div>${f.html('field',"left:0;top:250px;width:1920px;height:600px",`Route map of the ${main.length} sections`)}<div style="position:absolute;left:128px;top:880px;width:1664px;height:60px;display:flex;align-items:center;gap:36px"><p style="font-size:26px;line-height:1.3;font-weight:600">Colour code</p>${(ch.legend||[['L','position, length'],['V','velocity, momentum'],['A','acceleration'],['F','force, pressure'],['E','energy, work, heat']]).map(([k,t])=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:30px;height:30px;border-radius:50%;background:${LIGHT[k]}"></div><p style="font-size:26px;line-height:1.3;font-weight:600" class="c${k}">${t}</p></div>`).join('')}</div>${foot(i)}`;
+      const mh=ch.lv===1?620:600, f=new Fig(1920,mh); routeMap(f,main,ch,jump); warn.push(...f.warn.map(q=>'map: '+q));
+      b=`<div class="full"><div class="head"><p class="plate">${ch.plate||`Ch ${ch.n}`}</p><p class="topic">${ch.place}</p></div><h2>${mk(s.title||`${main.length} stops in this chapter`)}</h2></div>${f.html('field',`left:0;top:250px;width:1920px;height:${mh}px`,`Route map of the ${main.length} sections`)}<div style="position:absolute;left:128px;top:880px;width:1664px;height:60px;display:flex;align-items:center;gap:36px"><p style="font-size:26px;line-height:1.3;font-weight:600">Colour code</p>${(ch.legend||[['L','position, length'],['V','velocity, momentum'],['A','acceleration'],['F','force, pressure'],['E','energy, work, heat']]).map(([k,t])=>`<div style="display:flex;align-items:center;gap:14px"><div style="width:30px;height:30px;border-radius:50%;background:${LIGHT[k]}"></div><p style="font-size:26px;line-height:1.3;font-weight:600" class="c${k}">${t}</p></div>`).join('')}</div>${foot(i)}`;
     } else if (s.type==='split') {
       b=`<div class="col">${head(s)}<h2>${tt(s.title,672)}</h2>${txt(parse(s.text))}${box(s)}</div>${picture(s,1056,944,'field')}${foot(i)}`;
     } else if (s.type==='think') {
@@ -79,6 +81,14 @@ export function render(ch) {
     } else if (s.type==='law') {
       cls='dark'; dark=true;
       b=`<div class="full" style="width:${s.fig?1050:1560}px">${head(s)}<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px"><p class="law"${s.size?` style="font-size:${s.size}px"`:''}>${tt(s.statement,s.fig?1050:1560,s.size||72,0)}</p>${eqs(s.eq,s.es||84,s.fig?1000:1500,true)}</div>${s.note?`<p class="tx" style="color:#D5D8DE">${mk(s.note)}</p>`:''}</div>${picture(s,700,944,'field',"left:1220px;top:0;width:700px;height:944px;background:none",true)}${foot(i,true)}`;
+    } else if (s.type==='times') {
+      const H=690, f=new Fig(1920,H), x0=436, dx=72, y0=152, dy=39, X=j=>x0+j*dx, Y=j=>y0+j*dy, lk=(u,t)=>u?`<a href="${u}">${t}</a>`:t;
+      const halts=ch.slides.filter(q=>q.type==='stop').map(q=>[+q.sec,q.used||[]]);
+      main.forEach(([k],j)=>{ const y=32+(j%3)*32; f.line(X(j),y+18,X(j),Y(13),{s:'#C3CAD3',w:2,cap:'butt'}); f.t(X(j),y,lk(jump(k),s.short[j]),{s:24,b:true}); });
+      BOOK.forEach((t,j)=>{ const y=Y(j); f.line(X(0)-34,y,X(main.length-1)+34,y,{s:'#9AA3AF',w:5}); f.t(128,y,lk(ch.links?.[j+1]?.url,`${j+1}&nbsp; ${t}`),{s:26,b:true,a:'s'}); });
+      for (const [k,u] of halts) for (const c of u) { f.circ(X(k-1),Y(c-1),17,{f:'Y',s:'K',w:4}); f.t(X(k-1),Y(c-1),lk(jump(String(k)),k),{s:24,b:700,free:true}); }
+      warn.push(...f.warn.map(q=>'timetable: '+q));
+      b=`<div class="full"><div class="head"><p class="plate">${s.plate||'Physics'}</p><p class="topic">${s.topic||''}</p></div><h2>${tt(s.title)}</h2></div>${f.html('field',`left:0;top:250px;width:1920px;height:${H}px`,'Timetable: which of the 20 stops each physics chapter needs')}${foot(i)}`;
     } else if (s.type==='table') {
       const [h0,...rs]=s.rows, cw=s.cw||[];
       b=`<div class="full">${head(s)}<h2>${tt(s.title)}</h2>${s.text?txt(parse(s.text)):''}<table${s.fs?` style="font-size:${s.fs}px"`:''}><tr>${h0.map((c,j)=>`<th${cw[j]?` style="width:${cw[j]}%"`:''}>${mk(c)}</th>`).join('')}</tr>${rs.map(r=>`<tr>${r.map((c,j)=>`<td>${j===0&&s.b0!==false?`<b>${mk(c)}</b>`:mk(c)}</td>`).join('')}</tr>`).join('')}</table>${s.after?txt(parse(s.after),'sm'):''}</div>${foot(i)}`;
@@ -127,7 +137,7 @@ function bookLine(ch) {
 }
 // the chapter as a railway route: stops in rows, running left to right, then back
 function routeMap(f,main,ch,jump) {
-  const N=main.length, per=N<=4?N:N<=6?3:N<=8?4:N<=10?5:N<=12?6:N<=15?5:7, big=ch.lv===1, rows=Math.ceil(N/per), rh=rows===1?0:rows===2?270:190, y0=rows===1?215:rows===2?118:84, x0=230, x1=1690, gap=per>1?(x1-x0)/(per-1):0, pos=[];
+  const N=main.length, per=N<=4?N:N<=6?3:N<=8?4:N<=10?5:N<=12?6:N<=15?5:7, big=ch.lv===1, rows=Math.ceil(N/per), rh=rows===1?0:rows===2?270:big?196:190, y0=rows===1?215:rows===2?118:big?58:84, x0=230, x1=1690, gap=per>1?(x1-x0)/(per-1):0, pos=[];
   for (let i=0;i<N;i++) { const r=Math.floor(i/per), c=i%per; pos.push([r%2?x1-c*gap:x0+c*gap,y0+r*rh]); }
   let d=`M${x0-120} ${y0}`; for (let r=0;r<rows;r++) { const y=y0+r*rh, last=r===rows-1, l=(N-1)%per, R=r%2===0; const xe=last?(R?x0+l*gap+90:x1-l*gap-90):(R?x1+60:x0-60); d+=`L${xe} ${y}`; if (!last) { const q=rh/2; d+=`A${q} ${q} 0 0 ${R?1:0} ${xe} ${y+rh}`; } }
   f.path(d,{s:'K',w:18}); f.path(d,{s:'P',w:10}); f.path(d,{s:'K',w:10,d:'4 22',cap:'butt'});

@@ -15,3 +15,4 @@ h3.hook { font-family:'Fira Sans Condensed',Arial,sans-serif; font-size:48px; li
 .ck .go a { color:#FCFCFA; }
 
 .used a{white-space:nowrap}
+.cell { padding:12px 0 12px; gap:6px; }

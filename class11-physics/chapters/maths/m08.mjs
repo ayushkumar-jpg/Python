@@ -8,7 +8,7 @@ export default {
   toc:[['8','Linear equations'],['8.1','Solving by balance'],['8.2','From words to equations'],['8.3','Rearranging formulas'],['8.4','Two unknowns'],['8.5','How many solutions?'],['8.6','Determinants'],['8.7','Inequalities']],
   slides:[
   stop('8','A brick weighs 1 kg plus half a brick. How heavy is it?','Most people answer in one second. Most people are wrong.|- 1 kg|- 1.5 kg|- 2 kg',
-    '2 kg. Take half a brick off both pans. Half a brick is left on one side and 1 kg on the other. So half a brick weighs 1 kg.',{used:[1,4]},
+    '2 kg. Take half a brick off both pans. Half a brick is left on one side and 1 kg on the other. So half a brick weighs 1 kg.',{used:[1,4,10]},
     f=>scales(f,528,300,560,0,(x,y)=>brick(f,x,y,184),(x,y)=>{ brick(f,x-52,y,92); wt(f,x+62,y,'1 kg',1.15); },{drop:250,pw:150})),
 
   steps('8.1','Do the same to both sides, and the balance holds',[['5x+3=2x+15','An equation is a balance. Both pans weigh the same.'],['3x+3=15','Take 2*x* away from both sides.'],['3x=12','Take 3 away from both sides.'],['x=4','Divide both sides by 3. Now the unknown stands alone.'],['20+3=23,\\quad 8+15=23','Always test the answer in the **first** line. Both sides agree.','res']],{es:46,ew:580},

@@ -45,7 +45,7 @@ export default {
     ['1/*x*^2','−1/*x*','***a***^{***x***}','*a*^{*x*}/ln *a*'],
     ['sin *x*','−cos *x*','**1/cos^2 *x***','tan *x*'],
     ['cos *x*','sin *x*','**1/(1 + *x*^2)**','arctan *x*']],
-    {topic:'The list read backwards',fs:32,cw:[26,24,26,24],text:'**Power rule backwards:** first one up, then divide by the new power. Sums and factors behave as before.',after:'Add + *C* every time. And check yourself: differentiate your result, and the function must come back.'}),
+    {topic:'The list read backwards',fs:32,cw:[26,24,26,24],text:'**Power rule backwards:** first one up, then divide by the new power. Sums and factors behave as before.',after:'Add + *C* every time. To check, differentiate your result: the function must come back.'}),
 
   split('17.5','With limits the answer is a number',
     'Put in the upper limit, then the lower one, and subtract. The constant *C* drops out.|Area **below** the axis counts as negative. So the sine over a full turn adds up to 0.|Want the real area? Then go piece by piece and add the sizes: 2 + 2 = 4.',

@@ -1,11 +1,11 @@
 import {stop,split,wide,steps,table,cards,ex} from '../../build/kit.mjs';
 import {tiles,cubes,hop,pale} from '../../build/mfig.mjs';
 export default {
-  hindi:{'5':'घात और मूल'}, stops:{'5':'repeated multiplying'},
+  hindi:{'5':'घात और मूल'}, stops:{'5':'quick multiplying'},
   toc:[['5','Powers and roots'],['5.1','What a power is'],['5.2','Laws of exponents'],['5.3','Zero and negative powers'],['5.4','Roots as powers'],['5.5','Working with surds'],['5.6','Scientific notation'],['5.7','Numbers to know by heart']],
   slides:[
   stop('5','Fold a sheet of paper 42 times. How thick is the stack?','The sheet is 0.1 mm thick and every fold doubles it. Nobody can really fold that often, but the arithmetic does not mind.|- as thick as a book|- as high as Mount Everest|- past the Moon',
-    'Past the Moon. 0.1 mm × 2^42 is about 440~000 km. The Moon is 384~000 km away.',{used:[1,7,12]},
+    'Past the Moon. 0.1 mm × 2^42 is about 440~000 km. The Moon is 384~000 km away.',{used:[1,7,10,12]},
     f=>{ f.rect(0,0,1056,944,{f:'#22304A'}); const R=[[80,90],[300,60],[470,190],[930,300],[640,70],[150,300],[980,520],[90,560]]; R.forEach(([x,y])=>f.circ(x,y,4,{f:'P',o:.8})); f.earth(190,800,110,{f:'#6FA8DC',land:'#4E8F5B'}); f.moon(860,150,56); f.line(262,716,818,188,{s:'#FFCB05',w:5,d:true}); f.t(660,470,'384 000 km',{s:36,b:true,c:'Y'}); [[1,'2 layers'],[2,'4'],[3,'8'],[10,'1024'],[42,'?']].forEach(([n,t],i)=>{ const y=560+i*62; f.t(700,y,`${n} fold${n>1?'s':''}`,{s:30,c:'P',a:'e'}); f.t(740,y,t,{s:32,b:true,c:n===42?'Y':'P',a:'s'}); }); }),
 
   cards('5.1','A power counts how often you multiply',[

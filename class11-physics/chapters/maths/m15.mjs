@@ -4,7 +4,7 @@ const E=Math.exp;
 // small bare axes with one curve; o: xr,yr ranges, from/to, c, pieces
 function mini(f,x,y,w,h,fn,o={}) { const xr=o.xr||[-2,2], yr=o.yr||[-2,2], X=v=>x+(v-xr[0])/(xr[1]-xr[0])*w, Y=v=>y+h-(v-yr[0])/(yr[1]-yr[0])*h; if (!o.bare) { f.line(x-6,Y(0),x+w+4,Y(0),{s:'K',w:3}); f.head(x+w+12,Y(0),0,'K',7); f.line(X(0),y+h+6,X(0),y-4,{s:'K',w:3}); f.head(X(0),y-12,-90,'K',7); } for (const [a,b] of o.parts||[[o.from??xr[0],o.to??xr[1]]]) { const p=[]; for (let i=0;i<=60;i++) { const v=a+(b-a)*i/60; p.push([X(v),Y(fn(v))]); } f.curve(p,{s:o.c||'F',w:o.w||7,d:o.d}); } return {X,Y}; }
 export default {
-  hindi:{'15':'फलन और आलेख'}, stops:{'15':'reading pictures of formulas'},
+  hindi:{'15':'फलन और आलेख'}, stops:{'15':'reading curves'},
   toc:[['15','Functions and graphs'],['15.1','What a function is'],['15.2','Ten graphs to know'],['15.3','Shifting and stretching'],['15.4','Composite and inverse'],['15.5','Growth and decay'],['15.6','Reading a graph'],['15.7','Solving with graphs'],['15.8','Drawing a good graph']],
   slides:[
   stop('15','Water runs steadily into a flask. Which graph shows its height?','The tap never changes. The flask is wide at the bottom and narrow at the top.|- A: a straight line|- B: first fast, then slow|- C: first slow, then fast',
