@@ -43,7 +43,7 @@ export function textWidth(html, size, weight=400) {
   for (const p of html.split(/(<[^>]+>)/)) {
     if (/^<b>/.test(p)) b=true; else if (/^<\/b>/.test(p)) b=weight>=600; else if (/^<i>/.test(p)) it=true; else if (/^<\/i>/.test(p)) it=false;
     else if (/^<su[bp]>/.test(p)) k=.72; else if (/^<\/su[bp]>/.test(p)) k=1; else if (!p.startsWith('<')) {
-      const t=p.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&#160;|\u00a0/g,' ');
+      const t=p.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&#160;|\u00a0/g,' ').replace(/&#124;/g,'|');
       w += F[(b?(big&&!it?'700':'600'):'400')+(it?'i':'')].getAdvanceWidth(t,size*k);
     }
   }
