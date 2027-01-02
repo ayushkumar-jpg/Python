@@ -34,8 +34,16 @@ sub-section has at least one slide. All decks share one look and one way of teac
 - They are in the folder "Class 11 Physics": https://claude.ai/artifacts?folder=eceffe0e-e776-4023-89ce-f5635e696df5
 - The last slide of each deck links to the other 13.
 
-## Open
-- Section numbers come partly from memory and partly from public lists of the 2023 syllabus cuts, because the NCERT site could
-  not be reached from here. Compare the `toc` of every chapter with the official book (https://ncert.nic.in/textbook.php).
-  Least certain: the name of 10.8.1, and "System" or "Systems" in the title of Chapter 6.
+## Section numbers
+- Compared with NCERT's own contents pages (reprint 2026-27: https://ncert.nic.in/textbook/pdf/keph1ps.pdf and
+  https://ncert.nic.in/textbook/pdf/keph2ps.pdf), read through web search because the site itself could not be opened from here:
+  the main sections of all 14 chapters match.
+- Sub-sections compared with the chapter files and with the copy of the book at https://sathee.iitk.ac.in/ncert-books/ :
+  all match, except that no source showed the heading of 9.6.4 (9.6.3 and 9.6.5 were shown).
+- Regelation and the triple point have no number of their own: they belong to 10.8. 10.8.1 is latent heat.
+  "Definition of vector product" has no number either: it belongs to 6.5.
+- NCERT itself writes both "System" and "Systems" of Particles; the decks follow the chapter's own title page.
+
+## Good to know
 - The saved design system "Verdant" was not used, and the decks have no speaker notes.
+- Build one chapter per run before you compare it with the live deck: several in one run shift the inner picture ids.
