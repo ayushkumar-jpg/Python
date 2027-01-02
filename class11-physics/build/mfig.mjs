@@ -68,3 +68,5 @@ export const ride = (f,still,pos,dur,draw,n=48) => f.anim('translate',Array.from
 export const gear = (x,y,N,m,a0=0) => { const r=m*N/2, a=360/N, p=[]; for (let i=0;i<N;i++) for (const [q,k] of [[-.28,r-m*1.1],[-.13,r+m*.85],[.13,r+m*.85],[.28,r-m*1.1]]) { const w=rad(a0+(i+q)*a); p.push([x+k*Math.cos(w),y-k*Math.sin(w)]); } return p; };
 // a round window that shows only what is drawn inside it
 export function lens(f,cx,cy,r,draw,o={}) { const id='w'+f.id+(VID++); f.circ(cx,cy,r,{f:'P'}); f.raw(`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>`); f.g(`clip-path="url(#${id})"`,draw); return f.circ(cx,cy,r,{f:'none',s:o.s||'g4',w:o.w||7}); }
+// outline of an arrow from (x,y) by (dx,dy), for arrows that turn and change their length
+export const arrow = (x,y,dx,dy,w=10,h=19) => { const L=Math.hypot(dx,dy)||1e-6, ux=dx/L, uy=dy/L, z=Math.min(h,L*.45), q=w/2*Math.min(1,z/h*1.4), e=[x+dx-ux*z*1.9,y+dy-uy*z*1.9], P=(p,s)=>`${p[0]-uy*s} ${p[1]+ux*s}`; return `M${P([x,y],q)}L${P(e,q)}L${P(e,z)}L${x+dx} ${y+dy}L${P(e,-z)}L${P(e,-q)}L${P([x,y],-q)}Z`; };
