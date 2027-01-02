@@ -1,0 +1,12 @@
+// node build/collide.mjs [9,12]   balls that run through each other at any of 30 moments (marker dots and covers are listed too: look before you fix)
+import fs from 'fs'; import {createRequire} from 'module';
+const require=createRequire(import.meta.url); let pw; try { pw=require('playwright'); } catch { pw=require('/opt/node-tools/node_modules/playwright'); }
+const root=new URL('..',import.meta.url).pathname.replace(/\/$/,''), list=process.argv[2]?process.argv[2].split(',').map(Number):[...Array(14)].map((_,i)=>i+1);
+const br=await pw.chromium.launch(), pg=await br.newPage({viewport:{width:1920,height:1080}});
+for (const c of list) { const d=`${root}/out/ch${String(c).padStart(2,'0')}/project/slides`; for (const f of fs.readdirSync(d).filter(f=>/^s\d+\.html$/.test(f)).sort()) { const h=fs.readFileSync(d+'/'+f,'utf8'); if (!/<animate/.test(h)||!/<circle/.test(h)) continue;
+  await pg.setContent(`<!doctype html><meta charset="utf-8"><style>*{margin:0}body>section{width:1920px;height:1080px;position:relative}</style>${h}`);
+  const r=await pg.evaluate(()=>{ const out=[]; for (const v of document.querySelectorAll('svg')) { if (!v.querySelector('animateTransform,animateMotion,animate')) continue; v.pauseAnimations(); const C=[...v.querySelectorAll('circle')].filter(q=>q.getAttribute('fill')!=='none'&&!q.closest('defs')); if (C.length<2||C.length>120) continue;
+      const mov=q=>{ for (let p=q.parentNode;p&&p!==v;p=p.parentNode) if (p.querySelector(':scope>animateTransform,:scope>animateMotion')) return p; return null; }, M=C.map(mov), pos=[]; for (let k=0;k<30;k++) { v.setCurrentTime(k*.77); pos.push(C.map(q=>{ const b=q.getBoundingClientRect(); return [b.x+b.width/2,b.y+b.height/2,(b.width+b.height)/4]; })); }
+      for (let i=0;i<C.length;i++) for (let j=0;j<i;j++) { if (!M[i]&&!M[j]||M[i]===M[j]) continue; const ov=pos.map(p=>p[i][2]+p[j][2]-Math.hypot(p[i][0]-p[j][0],p[i][1]-p[j][1])), rel=Math.min(pos[0][i][2],pos[0][j][2]); const mx=Math.max(...ov), mn=Math.min(...ov); if (mx>2.5&&mx-mn>4) out.push([+(mx/rel).toFixed(2),+(pos[0][i][2]).toFixed(0),+(pos[0][j][2]).toFixed(0),C[i].getAttribute('fill'),C[j].getAttribute('fill')]); } } return out.sort((a,b)=>b[0]-a[0]); });
+  if (r.length) console.log(`ch${c} ${f.slice(0,-5)}: ${r.length} pairs, worst ${JSON.stringify(r[0])}  ${(h.match(/<h2[^>]*>(.*?)<\/h2>/s)?.[1]||'').replace(/<[^>]+>/g,' ').slice(0,60)}`); } }
+await br.close();

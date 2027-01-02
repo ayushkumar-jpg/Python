@@ -29,10 +29,13 @@ sub-section has at least one slide. All decks share one look and one way of teac
 5. Publish `out/chNN/project/deck.json`, `deck.css` and every slide (patch mode, served under `project/`).
 6. Check how it looks in the real viewer, then tick it off above, commit and push.
 
-## At the very end
-- Ask to allow ncert.nic.in for this environment (network card), then compare every section list with the official book and fix any difference.
-- Republish the last slide of each deck so its "Next stop" links to the next deck.
-- Put all 14 decks in a folder "Class 11 Physics" on the Artifacts page.
-- Delete the scheduled task "Continue the Class 11 physics decks".
-- Say at handover: section numbers of the book are partly from memory (the NCERT site was unreachable); the
-  saved design system "Verdant" was not used; no speaker notes were added.
+## State
+- All 14 decks are finished, proofread slide by slide and opened in the real viewer. 637 slides, 111 worked examples.
+- They are in the folder "Class 11 Physics": https://claude.ai/artifacts?folder=eceffe0e-e776-4023-89ce-f5635e696df5
+- The last slide of each deck links to the other 13.
+
+## Open
+- Section numbers come partly from memory and partly from public lists of the 2023 syllabus cuts, because the NCERT site could
+  not be reached from here. Compare the `toc` of every chapter with the official book (https://ncert.nic.in/textbook.php).
+  Least certain: the name of 10.8.1, and "System" or "Systems" in the title of Chapter 6.
+- The saved design system "Verdant" was not used, and the decks have no speaker notes.
