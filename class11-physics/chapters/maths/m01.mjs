@@ -1,9 +1,11 @@
 import {stop,split,wide,steps,cards,ex} from '../../build/kit.mjs';
 import {tiles,nline,hop,venn,bubble,pale} from '../../build/mfig.mjs';
 const AB=f=>{ f.t(112,88,'*A*',{s:34,b:true,c:'L'}); f.t(280,88,'*B*',{s:34,b:true,c:'F'}); };
+// numbers in two nested circles: ends in 0 -> divisible by 5; k = part that is coloured
+const nest=(f,k)=>{ f.rect(16,16,501,368,{f:k===2?pale('V',.6):'P',s:'g4',w:4,r:12}); f.circ(266,200,160,{f:k===1?pale('F',.6):'P',s:'F',w:5}); f.circ(266,252,88,{f:k===0?pale('L',.5):'P',s:'L',w:5}); f.t(266,88,'multiples of 5',{s:28,b:true,c:'F'}); f.t(266,202,'ends in 0',{s:26,b:true,c:'L'}); if (k===1) f.circ(142,236,30,{f:'Y',s:'K',w:4}); [['10',234,252],['40',298,252],['200',266,300],['15',142,236],['85',390,236],['5',190,142],['25',342,142],['7',56,62],['12',476,62],['23',56,338],['31',476,338]].forEach(([t,x,y])=>f.t(x,y,t,{s:30,b:true})); };
 export default {
   hindi:{'1':'संख्याएँ'}, stops:{'1':'from 0 to √2'},
-  toc:[['1','Numbers'],['1.1','Place value'],['1.2','The four operations'],['1.3','Negative numbers'],['1.4','Minus times minus'],['1.5','Order of operations'],['1.6','The laws of arithmetic'],['1.7','The families of numbers'],['1.8','Sets']],
+  toc:[['1','Numbers'],['1.1','Place value'],['1.2','The four operations'],['1.3','Negative numbers'],['1.4','Minus times minus'],['1.5','Order of operations'],['1.6','The laws of arithmetic'],['1.7','The families of numbers'],['1.8','Sets'],['1.9','Statements and proof']],
   slides:[
   stop('1','What is 6 ÷ 2 × (1 + 2)?','This small sum has started thousands of arguments online. Settle it before you click.|- 1|- 9',
     '9. The bracket first: 6 ÷ 2 × 3. Then × and ÷ have the same rank, so work from left to right: 3 × 3.',{used:[1,2]},
@@ -64,5 +66,14 @@ export default {
   ex('1.8','Tea, coffee, both or neither?','In a class of 40, 26 drink tea, 18 drink coffee and 9 drink both.|How many drink neither?',
     [['n(T\\cup C)=n(T)+n(C)-n(T\\cap C)','Count everybody who drinks something. The 9 were counted twice, so take them off once.'],['n(T\\cup C)=26+18-9=35','Put in the numbers.'],['40-35=5','The rest drink neither.']],
     '5 students drink neither',{es:42,chk:'Fill the picture from the middle: 9 both, 17 only tea, 9 only coffee. And 17~+~9~+~9~+~5~=~40.',num:[[40-(26+18-9),5]]},
-    f=>{ venn(f,310,490,236,150,{a:'L',b:'F',ab:'E'},{box:[48,34,704,404],t:.7,ti:.6}); f.t(230,236,'17',{s:52,b:true,c:'L'}); f.t(400,236,'9',{s:52,b:true,c:'E'}); f.t(570,236,'9',{s:52,b:true,c:'F'}); f.t(690,390,'5',{s:52,b:true}); f.t(150,88,'tea',{s:30,b:true,c:'L'}); f.t(650,88,'coffee',{s:30,b:true,c:'F'}); })
+    f=>{ venn(f,310,490,236,150,{a:'L',b:'F',ab:'E'},{box:[48,34,704,404],t:.7,ti:.6}); f.t(230,236,'17',{s:52,b:true,c:'L'}); f.t(400,236,'9',{s:52,b:true,c:'E'}); f.t(570,236,'9',{s:52,b:true,c:'F'}); f.t(690,390,'5',{s:52,b:true}); f.t(150,88,'tea',{s:30,b:true,c:'L'}); f.t(650,88,'coffee',{s:30,b:true,c:'F'}); }),
+
+  cards('1.9','If … then: never read it backwards',[
+    {h:'The statement is true',x:'“If a number ends in 0, then 5 divides it.” The small circle lies inside the big one.',fig:f=>nest(f,0)},
+    {h:'Read backwards, it is false',x:'“If 5 divides it, then it ends in 0.” No: 15. One **counterexample** is enough to sink this **converse**.',fig:f=>nest(f,1)},
+    {h:'Both parts denied: true again',x:'“If 5 does not divide it, it does not end in 0.” The **contrapositive** holds whenever the statement does.',fig:f=>nest(f,2)}],
+    {after:'Only when both directions are true do we say **if and only if**: a number is even if and only if its last digit is even.'}),
+
+  steps('1.9','Why √2 can never be a fraction',[['\\sqrt2=\\frac ab','Suppose it were a fraction, cancelled as far as possible.'],['a^2=2b^2','Square both sides. So *a*^2 is even. Odd numbers have odd squares, so *a* itself is even.'],['(2k)^2=2b^2','Write *a* as twice another number *k*.'],['b^2=2k^2','Divide by 2. Now *b* is even as well.'],['\\text{both even?}','Then 2 would still cancel, and line 1 said it does not. So no such fraction exists.','res']],{es:46,ew:380,topic:'Proof by contradiction'},
+    f=>{ const x=212,y=310,z=210; f.rect(x,y-z,z,z,{f:pale('L',.8),s:'L',w:5}); f.line(x,y,x+z,y-z,{s:'E',w:9}); f.t(x+z/2,y+34,'1',{s:36,b:true,c:'L'}); f.t(x+z+28,y-z/2,'1',{s:36,b:true,c:'L'}); f.m(x+z/2-40,y-z/2-36,'\\sqrt2',{s:46,c:'E'}); f.t(320,430,'Close, but never there',{s:32,b:true}); [['\\frac75=1.4'],['\\frac{17}{12}=1.41666\\ldots'],['\\frac{41}{29}=1.41379\\ldots'],['\\frac{99}{70}=1.41428\\ldots']].forEach(([a],i)=>f.m(160,508+i*92,a,{s:34,a:'s'})); f.m(160,876,'\\sqrt2=1.41421\\ldots',{s:42,a:'s',c:'E'}); })
   ]};

@@ -17,7 +17,7 @@ export default {
 
   split('14.2','Distance is Pythagoras, the middle is an average',
     'From *A*(1, 1) to *B*(7, 9): 6 steps to the right and 8 up. So the distance is √(36 + 64) = **10**.|It does not matter which point you call the first. The squares kill the sign.|The **midpoint** lies half-way in both directions: average the *x*, average the *y*. Here (4, 5).',
-    {eq:['d=\\sqrt{(\\L{x_2-x_1})^2+(\\F{y_2-y_1})^2}','M=\\left(\\frac{\\L{x_1+x_2}}{2},\\;\\frac{\\F{y_1+y_2}}{2}\\right)'],es:40},
+    {eq:['d=\\sqrt{(\\L{x_2-x_1})^2+(\\F{y_2-y_1})^2}','M=\\left(\\frac{\\L{x_1+x_2}}{2},\\;\\frac{\\F{y_1+y_2}}{2}\\right)'],es:40,un:'In space, add (*z*_2 − *z*_1)^2 under the root.'},
     f=>{ const A=f.axes({x:144,y:96,w:720,h:720,xr:[0,10],yr:[0,10],xt:rng(1,9),yt:rng(1,9),xl:'{L:x}',yl:'{F:y}',grid:false}); const P=(a,b)=>[A.X(a),A.Y(b)]; f.poly([P(1,1),P(7,1),P(7,9)],{f:'P'}); A.seg(1,1,7,1,{c:'L',w:9,d:false}); A.seg(7,1,7,9,{c:'F',w:9,d:false}); A.seg(1,1,7,9,{c:'K',w:10,d:false}); f.right(A.X(7),A.Y(1),90,26); A.dot(1,1,{r:14}); A.dot(7,9,{r:14}); A.dot(4,5,{r:14,c:'V'}); A.t(1,1,'*A*',{dx:-8,dy:-36,s:38,b:true}); A.t(7,9,'*B*',{dx:34,dy:-14,s:38,b:true}); A.t(4,5,'*M*(4, 5)',{dx:26,dy:30,s:34,b:true,c:'V',a:'s'}); A.t(4,1,'6',{dy:-28,s:40,b:true,c:'L'}); A.t(7,4,'8',{dx:30,s:40,b:true,c:'F'}); A.t(3.6,6.4,'10',{dx:-20,s:44,b:true}); }),
 
   split('14.2','Divide a line in any ratio you like',

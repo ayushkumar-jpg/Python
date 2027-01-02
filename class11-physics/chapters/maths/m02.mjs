@@ -29,6 +29,12 @@ export default {
     {eq:'\\text{HCF}\\times\\text{LCM}=a\\times b',es:44,un:'12 × 72 = 864 = 24 × 36. This holds for any two numbers.'},
     f=>{ venn(f,390,666,420,270,{a:'L',b:'F',ab:'E'},{t:.8,ti:.68}); f.t(250,110,'24',{s:56,b:true,c:'L'}); f.t(806,110,'36',{s:56,b:true,c:'F'}); const C=(x,y,v)=>{ f.circ(x,y,46,{f:'Y',s:'K',w:4}); f.t(x,y,String(v),{s:46,b:true}); }; C(246,420,2); C(528,296,2); C(528,420,2); C(528,544,3); C(810,420,3); f.t(528,760,'in both: **HCF** = 2 × 2 × 3 = 12',{s:34,c:'E'}); f.t(528,826,'in the whole picture: **LCM** = 2 × 2 × 2 × 3 × 3 = 72',{s:34}); }),
 
+  split('2.5','Euclid’s trick: cut off¦squares until nothing is left',
+    'What is the HCF of 252 and 105? Take a rectangle of that size and cut off the largest squares you can.|Two squares of 105 fit, and a strip 42 wide remains. Cut squares of 42 from it, then squares of 21. Nothing is left over.|So a tile of side **21** covers the whole rectangle. That is the HCF, and you never needed the prime factors.',
+    {eq:'\\text{HCF}(252,\\,105)=\\V{21}',un:'Divide, keep the remainder, divide again. The last divisor is the HCF.',topic:'HCF without prime factors'},
+    f=>{ const k=3.5,x=116,y=120,q=(a,b,z,c,s)=>{ f.rect(x+a*k,y+b*k,z*k,z*k,{f:pale(c,.55),s:'P',w:5}); f.t(x+(a+z/2)*k,y+(b+z/2)*k,String(z),{s,b:true,c}); }; q(0,0,105,'L',60); q(105,0,105,'L',60); q(210,0,42,'F',44); q(210,42,42,'F',44); q(210,84,21,'V',32); q(231,84,21,'V',32); f.rect(x,y,252*k,105*k,{f:'none',s:'g5',w:6}); f.dim(x,y,x+252*k,y,'252',{c:'K',off:36,s:34}); f.dim(x,y+105*k,x,y,'105',{c:'K',off:34,s:34});
+      ['252=\\L{2\\times105}+\\F{42}','105=\\F{2\\times42}+\\V{21}','42=\\V{2\\times21}+0'].forEach((t,i)=>f.m([300,300,323][i],610+i*92,t,{s:50,a:'s'})); }),
+
   ex('2.5','The largest tile that fits','A floor is 4.2 m long and 3 m wide. What is the largest square tile that covers it without cutting?|How many tiles are needed?',
     [['420=2^2\\times3\\times5\\times7,\\quad 300=2^2\\times3\\times5^2','Work in cm. The side of the tile must divide both 420 and 300.'],['\\text{HCF}=2^2\\times3\\times5=60','Largest side means highest common factor: take the shared primes.'],['\\frac{420}{60}\\times\\frac{300}{60}=7\\times5=35','Count the tiles along each side.']],
     'Tiles of 60 cm × 60 cm, 35 of them',{es:38,chk:'Area check: 35 × 0.36 m^2 = 12.6 m^2 = 4.2 m × 3 m.',num:[[35*.36,12.6],[4.2*3,12.6]]},

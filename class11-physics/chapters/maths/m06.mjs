@@ -7,7 +7,7 @@ export default {
   slides:[
   stop('6','How many digits does 2^100 have?','Writing it out would take a hundred doublings. Look for the pattern instead.|- 31 digits|- 51 digits|- 101 digits',
     '31 digits. Ten doublings add three digits: 4, 7, 10, … 31. A logarithm finds this directly: 100 × 0.3010 = 30.1, so 2^100 is just over 10^30.',{used:[1,11]},
-    f=>{ [['2^10','1 024','4 digits'],['2^20','1 048 576','7 digits'],['2^30','1 073 741 824','10 digits'],['2^40','1 099 511 627 776','13 digits']].forEach(([a,b,c],i)=>{ const y=150+i*128; f.line(96,y+64,960,y+64,{s:'#C9D6E4',w:3}); f.t(96,y,a,{s:44,b:true,a:'s',c:'L'}); f.t(700,y,b,{s:42,a:'e'}); f.t(960,y,c,{s:36,b:true,a:'e',c:'F'}); }); f.t(528,684,'⋮',{s:60}); f.rect(72,748,912,112,{f:'Y',s:'K',w:4,r:12}); f.t(96,804,'2^100',{s:48,b:true,a:'s'}); f.t(960,804,'? digits',{s:44,b:true,a:'e'}); }),
+    f=>{ [['2^10','1 024','4 digits'],['2^20','1 048 576','7 digits'],['2^30','1 073 741 824','10 digits'],['2^40','1 099 511 627 776','13 digits']].forEach(([a,b,c],i)=>{ const y=150+i*128; f.line(96,y+64,960,y+64,{s:'#C9D6E4',w:3}); f.t(96,y,a,{s:44,b:true,a:'s',c:'L'}); f.t(700,y,b,{s:42,a:'e'}); f.t(960,y,c,{s:36,b:true,a:'e',c:'F'}); }); [664,684,704].forEach(y=>f.circ(528,y,5,{f:'K'})); f.rect(72,748,912,112,{f:'Y',s:'K',w:4,r:12}); f.t(96,804,'2^100',{s:48,b:true,a:'s'}); f.t(960,804,'? digits',{s:44,b:true,a:'e'}); }),
 
   split('6.1','A logarithm asks: which power?',
     '10 to which power gives 1000? The third. So the **logarithm** of 1000 is 3.|2 to which power gives 8? Also the third: log_2 8 = 3. The small 2 is the **base**.|One fact, three ways to ask: for the result, for the base, for the exponent.',

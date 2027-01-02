@@ -1,5 +1,5 @@
 import {stop,split,steps,cards,ex} from '../../build/kit.mjs';
-import {bars,tiles,pale} from '../../build/mfig.mjs';
+import {bars,tiles,pale,live} from '../../build/mfig.mjs';
 export default {
   hindi:{'10':'अनुक्रम और श्रेणी'}, stops:{'10':'AP, GP, binomial'},
   toc:[['10','Sequences and series'],['10.1','Arithmetic progression'],['10.2','The sum of an AP'],['10.3','Geometric progression'],['10.4','The sum of a GP'],['10.5','Infinite geometric series'],['10.6','Special sums and means'],['10.7','The binomial theorem'],['10.8','The approximation for small x']],
@@ -36,6 +36,14 @@ export default {
     {h:'A staircase is half a rectangle',eq:'1+2+3+4=\\frac{4\\times5}{2}',x:'In general *n*(*n* + 1)/2.',fig:f=>{ const z=60,x=120,y=62; tiles(f,x,y,5,4,z,(c,r)=>c<=r?'L':'F',{t:.55}); f.dim(x,y+4*z+26,x+5*z,y+4*z+26,'5',{c:'K',side:-1}); f.dim(x-22,y+4*z,x-22,y,'4',{c:'K'}); }},
     {h:'Cubes build a square too',eq:'1^3+2^3+3^3=(1+2+3)^2',x:'In general [*n*(*n* + 1)/2]^2.',fig:f=>{ const z=52,x=110,y=44,B=i=>i<1?0:i<3?1:2,C=['L','V','A']; tiles(f,x,y,6,6,z,(c,r)=>C[Math.max(B(c),B(r))],{t:.5}); f.t(x+z/2,y+z/2,'1',{s:32,b:true}); f.t(x+2*z,y+2*z,'8',{s:36,b:true,bg:pale('V',.5)}); f.t(x+4.5*z,y+4.5*z,'27',{s:36,b:true}); }}],
     {es:38,after:'Squares need their own formula: 1^2 + 2^2 + … + *n*^2 = *n*(*n* + 1)(2*n* + 1)/6. For *n* = 4 it gives 4 × 5 × 9/6 = 30.'}),
+
+  split('10.6','Proof by dominoes:¦true for every number',
+    'Do the first *n* odd numbers always add up to *n*^2? You cannot test endlessly many cases. Two steps are enough.|1. **The first domino falls.** 1 = 1^2.|2. **Each one knocks over the next.** If the first *n* of them make *n*^2, then the next odd number, 2*n* + 1, makes (*n* + 1)^2.|So they all fall. This is **mathematical induction**.',
+    {eq:'n^2+(2n+1)=(n+1)^2',topic:'Mathematical induction'},
+    f=>{ const h=168,w=26,s=88,N=14,x0=118,y=372,H=Math.asin((s-w)/h); // each domino turns about its lower right corner and leans on the next one
+      const row=p=>{ const a=Array(N).fill(0), k=Math.floor(p); if (k<N) a[k]=H*(p-k)**1.6; for (let i=Math.min(k,N)-1;i>=0;i--) { const t=i+1<N?a[i+1]:Math.acos(w/s); a[i]=t+Math.asin(Math.max(-1,(s*Math.cos(t)-w)/h)); } return a.map((t,i)=>{ const X=x0+i*s,S=Math.sin(t),C=Math.cos(t); return `M${X} ${y}L${X+h*S} ${y-h*C}L${X+h*S-w*C} ${y-h*C-w*S}L${X-w*C} ${y-w*S}Z`; }).join(''); };
+      live(f,0,u=>row(Math.max(0,Math.min(N,((u+.34)%1-.08)/.62*N))),8,{f:pale('L',.45),s:'g5',w:4,n:50}); f.line(0,y+3,1056,y+3,{s:'g4',w:6}); for (let i=0;i<10;i++) f.t(x0+i*s-w/2,y+38,i<9?String(i+1):'…',{s:30,b:true}); f.line(96,480,960,480,{s:'g3',w:3,d:true});
+      const z=52; tiles(f,150,560,5,5,z,(c,r)=>c<4&&r>0?'L':'F'); f.t(470,600,'the next odd number: 9 = 2 × 4 + 1',{s:30,b:true,c:'F',a:'s'}); f.t(470,700,'so far: 1 + 3 + 5 + 7 = 4^2',{s:30,b:true,c:'L',a:'s'}); f.t(470,790,'together: 5^2 = 25',{s:34,b:true,a:'s'}); }),
 
   split('10.6','Three ways to be in the middle',
     'Between 16 and 4 lie three different **means**.|- **Arithmetic** mean: half the sum, 10.|- **Geometric** mean: root of the product, √64 = 8.|- **Harmonic** mean: twice the product over the sum, 128/20 = 6.4. You met it with the average speed.|In the semicircle the radius is the longest of the three. So AM ≥ GM ≥ HM, always.',
